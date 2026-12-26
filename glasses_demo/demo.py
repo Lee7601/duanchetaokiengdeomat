@@ -219,22 +219,45 @@ class SimulatedIndustryAI:
             return [Card("Bước 3: Giải pháp", marked, text, [], True)]
         causes = self.diagnose(exam)
         solutions = [f"{cause.solution} ({cause.percent}%)" for cause in causes]
-        return [
+        cards = [
             Card(
                 "Bước 3: Giải pháp",
                 marked,
                 "Theo thứ tự nguyên nhân nghi nhất:",
                 solutions,
                 True,
-            ),
-            Card(
-                "Bước 4: Các bước thực hiện",
-                marked,
-                f"Nghi nhất: {causes[0].name}.",
-                record["steps"],
-                True,
-            ),
+            )
         ]
+        top = next(c for c in record["causes"] if c["cause"] == causes[0].name)
+        return cards + work_cards(marked, top, exam.findings)
+
+
+def work_cards(picture: Picture, cause: dict, findings: list[str]) -> list[Card]:
+    """Review whether to repair or replace, then give the steps for that choice."""
+    title = "Bước 4: Soát xét, sửa hay thay"
+    if "repair" not in cause:
+        text = "Chưa có thao tác cho nguyên nhân này. Hãy tra tài liệu của hãng."
+        return [Card(title, picture, text, [], True)]
+    repair, replace = cause["repair"], cause["replace"]
+    # GUESS: one finding from the replace list is enough to advise replacing.
+    must_replace = any(finding in replace["findings"] for finding in findings)
+    choice, name = (replace, "Thay thế") if must_replace else (repair, "Sửa chữa")
+    return [
+        Card(
+            title,
+            picture,
+            f"Theo kết quả khám, nên: {name}.",
+            [f"Sửa chữa khi {repair['when']}.", f"Thay thế khi {replace['when']}."],
+            False,
+        ),
+        Card(
+            f"Bước 5: Thao tác {name.lower()}",
+            picture,
+            f"{cause['cause']}.",
+            choice["steps"],
+            True,
+        ),
+    ]
 
 
 def examination_card(picture: Picture, exam: Examination) -> Card:

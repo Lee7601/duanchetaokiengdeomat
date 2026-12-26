@@ -15,6 +15,27 @@
           "weight": 4,
           "findings": {
             "Nắp lọc nhiều xơ vải": 3
+          },
+          "repair": {
+            "when": "bộ lọc còn nguyên, ren và gioăng tốt",
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Xoay mở bộ lọc, lấy xơ vải, chải sạch.",
+              "Quay thử cánh bơm, lắp lọc lại chặt.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          },
+          "replace": {
+            "when": "bộ lọc nứt, hỏng ren hoặc rách gioăng",
+            "findings": [
+              "Bộ lọc nứt hoặc hỏng ren"
+            ],
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Tháo bộ lọc, đối chiếu mã phụ tùng.",
+              "Lắp bộ lọc và gioăng mới, siết chặt.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
           }
         },
         {
@@ -38,12 +59,6 @@
           "group": "môi trường",
           "weight": 2
         }
-      ],
-      "steps": [
-        "Ngắt điện, xả nước, làm sạch bộ lọc.",
-        "Xem cánh bơm có kẹt không, quay thử.",
-        "Đo điện trở cuộn bơm, so tài liệu hãng.",
-        "Cuộn bơm đạt: kiểm tra dây và bo mạch."
       ]
     },
     {
@@ -57,6 +72,27 @@
           "weight": 3,
           "findings": {
             "Điện trở cảm biến lệch bảng": 4
+          },
+          "repair": {
+            "when": "cảm biến đo đúng bảng, chỉ giắc lỏng hoặc bẩn",
+            "steps": [
+              "Ngắt điện, tháo nắp che cảm biến.",
+              "Làm sạch giắc, cắm lại cho chặt.",
+              "Đo lại điện trở, so bảng của hãng.",
+              "Lắp lại, xóa mã, theo dõi nhiệt độ."
+            ]
+          },
+          "replace": {
+            "when": "điện trở cảm biến lệch bảng hoặc đứt dây",
+            "findings": [
+              "Điện trở cảm biến lệch bảng"
+            ],
+            "steps": [
+              "Ngắt điện, ghi mã phụ tùng cảm biến.",
+              "Tháo cảm biến cũ, đánh dấu vị trí gắn.",
+              "Gắn cảm biến đúng mã, chống ẩm mối nối.",
+              "Cấp điện, xóa mã, theo dõi nhiệt độ."
+            ]
           }
         },
         {
@@ -80,12 +116,6 @@
           "group": "sử dụng",
           "weight": 2
         }
-      ],
-      "steps": [
-        "Đọc mã lỗi, tra theo đúng đời máy.",
-        "Ngắt điện, đo điện trở cảm biến, so bảng.",
-        "Kiểm tra giắc cắm và dây về bo mạch.",
-        "Thay phần lỗi, xóa mã, theo dõi nhiệt độ."
       ]
     },
     {
@@ -99,6 +129,27 @@
           "weight": 3,
           "findings": {
             "Lỗi có sau khi cập nhật": 4
+          },
+          "repair": {
+            "when": "còn nạp lại được phần mềm, nguồn ổn định",
+            "steps": [
+              "Tải phần mềm của hãng, đúng đời máy.",
+              "Nạp theo hướng dẫn hãng, không ngắt điện.",
+              "Khôi phục cài đặt gốc.",
+              "Bật tắt vài lần, xem còn lỗi không."
+            ]
+          },
+          "replace": {
+            "when": "nạp không được hoặc bo mạch chính hỏng",
+            "findings": [
+              "Nạp phần mềm không thành công"
+            ],
+            "steps": [
+              "Ngắt điện, đo tụ nguồn đã hết điện.",
+              "Ghi mã bo, tháo cáp, tháo bo mạch chính.",
+              "Lắp bo đúng mã, cắm lại cáp.",
+              "Nạp phần mềm, kiểm tra hình và tiếng."
+            ]
           }
         },
         {
@@ -125,12 +176,6 @@
             "Điện áp nguồn ổn định": 0.5
           }
         }
-      ],
-      "steps": [
-        "Rút hết thiết bị ngoài, khởi động lại.",
-        "Khôi phục cài đặt gốc nếu vào được menu.",
-        "Nạp phần mềm hãng, đúng đời máy.",
-        "Vẫn lỗi: kiểm tra nguồn và bo mạch."
       ]
     },
     {
@@ -144,6 +189,28 @@
           "weight": 3,
           "findings": {
             "Nứt ở chỗ dây hay gập": 3
+          },
+          "repair": {
+            "when": "vỏ dây còn nguyên, chỉ kẹp giữ bị lỏng",
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Xem hết chiều dài dây, không có vết nứt.",
+              "Siết lại kẹp giữ dây.",
+              "Đo cách điện rồi mới chạy thử."
+            ]
+          },
+          "replace": {
+            "when": "vỏ dây nứt, giòn hoặc hở lõi, không vá để dùng",
+            "findings": [
+              "Nứt ở chỗ dây hay gập",
+              "Vỏ dây khô, giòn"
+            ],
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Thay cả dây, đúng loại và tiết diện.",
+              "Kẹp chặt dây, nối chắc các đầu.",
+              "Đo thông mạch, cách điện rồi mới cấp điện."
+            ]
           }
         },
         {
@@ -161,12 +228,6 @@
           "group": "vận hành",
           "weight": 2
         }
-      ],
-      "steps": [
-        "Rút phích cắm, thử lại là đã hết điện.",
-        "Thay cả dây, đúng loại và tiết diện.",
-        "Kẹp chặt dây, nối chắc các đầu.",
-        "Đo thông mạch, cách điện rồi mới cấp điện."
       ]
     }
   ]

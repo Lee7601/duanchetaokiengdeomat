@@ -16,6 +16,7 @@ from demo import (
     find_scenes,
     load_scene,
     look_and_help,
+    work_cards,
 )
 
 VIEW = Picture("<svg>view</svg>")
@@ -97,6 +98,25 @@ class DemoTest(unittest.TestCase):
         self.assertEqual((after[0].name, after[0].percent), ("B", 67))
         self.assertEqual(sum(cause.percent for cause in after), 100)
 
+    def test_findings_decide_between_repair_and_replacement(self):
+        cause = {
+            "cause": "Cord",
+            "repair": {"when": "intact", "steps": ["Tighten"]},
+            "replace": {"when": "cracked", "findings": ["Dry"], "steps": ["Swap"]},
+        }
+        for findings, name, steps in (
+            ([], "Sửa chữa", ["Tighten"]),
+            (["Dry"], "Thay thế", ["Swap"]),
+        ):
+            with self.subTest(name):
+                review, work = work_cards(VIEW, cause, findings)
+                self.assertIn(name, review.text)
+                self.assertEqual(len(review.items), 2)
+                self.assertIn(name.lower(), work.title)
+                self.assertEqual(work.items, steps)
+        [unknown] = work_cards(VIEW, {"cause": "Other"}, [])
+        self.assertIn("tài liệu của hãng", unknown.text)
+
     def test_every_scene_has_a_fix_in_its_own_database(self):
         for name, scene in find_scenes().items():
             with self.subTest(name), tempfile.TemporaryDirectory() as folder:
@@ -109,10 +129,11 @@ class DemoTest(unittest.TestCase):
                 self.assertIsNotNone(record)
                 causes = [cause["cause"] for cause in record["causes"]]
                 solutions = [cause["solution"] for cause in record["causes"]]
-                expected = [ai.recognised.fault, *causes, *solutions, *record["steps"]]
+                expected = [ai.recognised.fault, *causes, *solutions]
                 for text in expected:
                     self.assertIn(escape(text), page)
                 self.assertLess(page.index("Bước 3: Giải pháp"), page.index("Bước 4: "))
+                self.assertIn("Bước 5: Thao tác", page)
                 self.assertIn('stroke="#ff9500"', page)
                 # A misspelt finding would silently leave the estimate unchanged.
                 used = {f for cause in record["causes"] for f in cause.get("findings", {})}
