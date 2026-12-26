@@ -28,7 +28,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Người đeo:** thợ sửa chữa. Nguyên tắc là kiến thức phải ở mức sâu nhất, dành cho thợ: sơ đồ mạch, thông số đo, mã lỗi, quy trình tháo lắp và mã linh kiện **[ĐOÁN danh mục]**.
 
-**Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Sau đó phần mềm phỏng đoán nguyên nhân theo phần trăm, rồi hướng dẫn sửa.
+**Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Tiếp theo là ba bước: nguyên nhân có thể (theo phần trăm), giải pháp và bước thực hiện.
 
 **Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng. Kính Meta chỉ để tham khảo trải nghiệm.
 
@@ -116,6 +116,29 @@ Ví dụ với máy giặt không xả nước (**số phần trăm chỉ để 
 - Nguyên nhân đúng nằm trong ba nguyên nhân đầu ở ít nhất 8 trên 10 ca.
 
 **Lưu ý:** phần trăm chỉ đáng tin khi có đủ ca sửa thật để đối chiếu. Vì vậy thợ cần ghi lại nguyên nhân thật sau mỗi ca. Khi dữ liệu còn ít, kính nên ghi rõ đây là ước lượng.
+
+## Bước ba: giải pháp
+
+Với mỗi nguyên nhân có thể, bắt đầu từ phần trăm cao nhất, kính nêu giải pháp. Mỗi giải pháp gồm **[ĐOÁN danh mục]**:
+
+- Cách sửa: vệ sinh, chỉnh lại, sửa hoặc thay linh kiện, cập nhật phần mềm.
+- Dụng cụ, mã linh kiện, thời gian và chi phí ước tính.
+- Lựa chọn khác, kể cả khi sửa không đáng so với thay máy.
+
+## Bước bốn: bước thực hiện
+
+Sau khi thợ chọn giải pháp, kính hiện từng bước trước mắt. Thợ nói "tiếp" để sang bước sau **[ĐOÁN]**. Ví dụ với giải pháp vệ sinh lưới lọc bơm xả:
+
+1. Rút điện, khóa vòi nước.
+2. Chờ nước nguội, đặt khay hứng.
+3. Mở nắp lưới lọc từ từ.
+4. Lấy vật nghẹt, rửa lưới lọc.
+5. Xem cánh bơm có quay được.
+6. Lắp lại, thử xả, xem rò nước.
+
+Nếu máy chưa hết lỗi, phần mềm tính lại phần trăm và chuyển sang nguyên nhân kế tiếp. Khi sửa xong, thợ xác nhận nguyên nhân thật để lưu vào cơ sở dữ liệu.
+
+Các bước trong ví dụ là hướng dẫn chung, **chưa được thợ kiểm tra**. Bản dùng thật phải lấy từ tài liệu của hãng cho đúng đời máy.
 
 ## Câu hỏi cho chủ dự án
 
