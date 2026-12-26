@@ -16,7 +16,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 ---
 
-# 🎯 Mục tiêu dự án: nền tảng kính AI cho từng ngành, kết nối với IoT
+# 🎯 Mục tiêu dự án: nền tảng kính AI cho từng ngành, bắt đầu từ sửa chữa thiết bị gia dụng
 
 > **Bản nháp.** Chỗ nào ghi **[ĐOÁN]** là giả định, chưa được chủ dự án xác nhận.
 
@@ -24,7 +24,9 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Điểm khác biệt:** một nền tảng chung, cài được AI riêng cho từng ngành. Mỗi AI làm việc với cơ sở dữ liệu của ngành đó.
 
-**Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng **[ĐOÁN cách hiểu]**. Kính Meta chỉ để tham khảo trải nghiệm.
+**Ngành đầu tiên:** sửa chữa thiết bị gia dụng. Ví dụ: nhìn vào máy giặt và hỏi "sao máy không xả nước?", kính hiện hình, nguyên nhân có thể và từng bước xử lý.
+
+**Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng. Kính Meta chỉ để tham khảo trải nghiệm.
 
 ## Các thành phần
 
@@ -34,7 +36,8 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 | Điện thoại **[ĐOÁN]** | Chuyển ảnh, câu hỏi và câu trả lời giữa kính và nền tảng |
 | Nền tảng chung | Chọn đúng AI của ngành, quản lý việc cài thêm ngành mới |
 | AI từng ngành | Nhận dạng vật, trả lời và đề xuất hướng giải quyết |
-| Cơ sở dữ liệu ngành | Tài liệu, hướng dẫn, số đo từ thiết bị IoT của ngành đó **[ĐOÁN]** |
+| Cơ sở dữ liệu ngành | Với đồ gia dụng: tài liệu sửa chữa theo hãng và mẫu máy, mã lỗi, ảnh linh kiện **[ĐOÁN]** |
+| Kết nối IoT | Lấy thêm số đo từ thiết bị, ví dụ ổ cắm thông minh đo dòng điện của máy **[ĐOÁN]** |
 
 ## Bản vẽ
 
@@ -46,32 +49,34 @@ Mở [mô hình 3D](docs/ban-ve/mo-hinh-3d.stl) ngay trên GitHub để xoay và
 
 ## Tiêu chuẩn khi đặt làm kính
 
-Các con số là **[ĐOÁN]**, cần chỉnh theo ngành đầu tiên và hỏi lại nhà sản xuất.
+Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
 
 | Hạng mục | Yêu cầu đề xuất |
 |---|---|
 | Quyền cài phần mềm | Được cài phần mềm riêng, được dùng camera, micro và màn hình. **Đây là điều kiện bắt buộc** |
 | Màn hình | Hiện được hình màu và chữ, ít nhất 600 x 600 điểm ảnh |
-| Camera | Ít nhất 12 MP, có đèn báo khi đang chụp |
-| Âm thanh | Có micro và loa, nghe được câu hỏi ở nơi ồn |
+| Camera | Ít nhất 12 MP, chụp rõ ở khoảng cách 20 đến 50 cm để đọc được nhãn máy và mã lỗi, có đèn báo khi đang chụp |
+| Ánh sáng | Chụp được ở góc tối phía sau hoặc bên trong máy |
+| Ra lệnh | Bằng giọng nói tiếng Việt, vì hai tay đang bận sửa. Có micro và loa |
 | Kết nối | Bluetooth và Wi-Fi |
 | Pin | Dùng được 4 giờ làm việc |
 | Khối lượng | Không quá 70 g |
-| Theo ngành | Chống bụi, chống nước hoặc đạt chuẩn kính bảo hộ nếu ngành đó cần |
+| Độ bền | Chịu được nước bắn, bụi và mồ hôi. Cần xem có phải đạt chuẩn kính bảo hộ hay không |
 
 Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray-Ban Display](https://www.meta.com/ai-glasses/meta-ray-ban-display-shiny-black-transitions-and-neural-band-charcoal-black/), để có một mốc so sánh.
 
 ## Thế nào là xong bước đầu
 
-Bước đầu chỉ cần **một ngành** và **một loại vật** **[ĐOÁN]**:
+Bước đầu chỉ cần **một loại máy**, ví dụ máy giặt, và **năm lỗi thường gặp** **[ĐOÁN]**:
 
-- Nhìn vào vật và hỏi, kính nhận dạng đúng ít nhất 8 trên 10 lần.
+- Nhìn vào máy và hỏi, kính nhận dạng đúng loại máy và lỗi ít nhất 8 trên 10 lần.
 - Câu trả lời có hình, thông tin và hướng giải quyết, lấy từ cơ sở dữ liệu của ngành.
 - Câu trả lời hiện trong vòng 10 giây.
 - Khi không chắc, kính nói rõ là không chắc thay vì đoán.
+- **An toàn:** bước ngắt điện, nước hoặc gas luôn hiện trước tiên. Việc nguy hiểm, như phần điện áp cao của lò vi sóng hoặc đường gas, thì kính khuyên gọi thợ chuyên môn.
 
 ## Câu hỏi cho chủ dự án
 
-1. Ngành đầu tiên là ngành nào, và người dùng sẽ nhìn vào vật gì?
-2. Ngành đó đã có sẵn dữ liệu chưa, đang lưu ở đâu?
-3. Tên riêng của kính là gì?
+1. Ai sẽ đeo kính: thợ sửa chữa hay người dùng tại nhà?
+2. Loại máy đầu tiên nên là máy nào: máy giặt, tủ lạnh, máy lạnh hay loại khác?
+3. Bạn đã có tài liệu sửa chữa hoặc dữ liệu nào chưa?
