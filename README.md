@@ -79,6 +79,28 @@ Thợ chỉ cần nhìn vào máy và nói "khám". Kính tự chụp, tự gử
 
 Theo [Qualcomm](https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/snapdragon-ar1-plus-gen-1-platform), chip AR1+ chạy được mô hình AI nhỏ ngay trên kính mà không cần điện thoại, và hỗ trợ camera 12 MP cùng Wi-Fi. Việc nhận dạng hỏng hóc ở mức của thợ có lẽ vẫn cần AI lớn hơn trên nền tảng **[ĐOÁN]**.
 
+### Một phần cứng dùng chung
+
+**Nguyên tắc của chủ dự án:** phần cứng dùng chung cho mọi ngành, mỗi ngành cài phần mềm riêng. Vì vậy chọn một mẫu kính nối được với cơ sở dữ liệu.
+
+![Bản vẽ 2D: một mẫu kính, nền tảng chung, phần mềm từng ngành và cơ sở dữ liệu riêng](docs/ban-ve/mot-phan-cung-2d.svg)
+
+**Đề xuất: Rokid Glasses làm phần cứng chung cho giai đoạn thử [ĐOÁN, chưa thử trên máy thật].**
+
+| Tiêu chí | Rokid Glasses | RayNeo X3 Pro |
+|---|---|---|
+| Cài phần mềm riêng | [Được, có bộ công cụ cho camera, micro và màn hình](https://extentos.com/docs/ecosystem/platforms/rokid) | [Được, sau khi mở khóa](https://extentos.com/docs/ecosystem/platforms/rayneo) |
+| Nối mạng | [Wi-Fi 6, có ứng dụng điện thoại đi kèm](https://vrarwiki.com/wiki/Rokid_Glasses) | [Wi-Fi 6](https://oxivue.com/guides/rayneo-x3-pro) |
+| Pin theo người dùng thử | [4 đến 8 giờ dùng lẫn, gần 2 giờ khi dùng liên tục](https://vrarwiki.com/wiki/Rokid_Glasses) | [Khoảng 1 giờ, 30 phút khi quay nhiều](https://thevirtualreviewer.com/vr-guides/rayneo-x3-pro/) |
+| Khối lượng | 49 g | 76 g |
+| Màn hình | Chỉ màu xanh lá, 480 x 400 | Nhiều màu, 640 x 480 |
+
+Rokid được chọn vì pin, khối lượng và giá. Điểm yếu là không hiện được màu, nên màu dây điện phải ghi bằng chữ, và ảnh y khoa phải xem trên màn hình khác. Cả hai mẫu đều chưa đạt mức 600 x 600 điểm ảnh, và pin khi dùng liên tục chưa đạt 4 giờ, theo bảng tiêu chuẩn bên dưới.
+
+**Cách dùng cơ sở dữ liệu:** kính gửi câu hỏi đến nền tảng chung, nền tảng kiểm tra quyền rồi mới lấy dữ liệu của ngành. Kính không giữ khóa vào cơ sở dữ liệu. Nhờ vậy, khi chuyển sang kính mang tên riêng, dữ liệu và phần mềm ngành vẫn giữ nguyên, chỉ phải chỉnh phần chạy trên kính.
+
+**Phải thử trước khi mua thêm:** phần mềm trên kính Rokid tự gọi được nền tảng qua Wi-Fi hay phải qua điện thoại, camera có đọc rõ nhãn máy ở 20 đến 50 cm không, và pin được bao lâu khi khám liên tục.
+
 ### Nơi đặt thử (tra ngày 26/12/2026)
 
 Giá và tồn kho có thể đổi. Chưa đặt mua và chưa liên hệ nơi nào.
