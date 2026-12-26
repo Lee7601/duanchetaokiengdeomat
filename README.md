@@ -76,10 +76,19 @@ Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray
 | Hỏng khi vận hành | Hỏi người đeo, đọc mã lỗi trên máy, nghe tiếng máy hoặc lấy số đo IoT. Một tấm ảnh thường không đủ |
 | Thương tổn nhìn thấy | Tìm vết nứt, cháy, rỉ sét, rò nước hoặc dây đứt trên ảnh |
 
+Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong các loại:
+
+| Loại hỏng | Ví dụ |
+|---|---|
+| Phần cứng | Bơm nghẹt, dây đứt, động cơ cháy |
+| Phần mềm | Máy treo, lỗi sau khi cập nhật, mất kết nối Wi-Fi do cài đặt |
+| Kết hợp cả hai | Cảm biến hỏng làm chương trình chạy sai |
+| Chưa rõ **[ĐOÁN]** | Chưa đủ dấu hiệu, kính hỏi thêm hoặc đề nghị kiểm tra bước tiếp theo |
+
 **Xong bước này khi** (các con số là **[ĐOÁN]**):
 
 - Đúng thương hiệu ít nhất 9 trên 10 lần, và đúng đời máy ít nhất 9 trên 10 lần khi nhìn rõ nhãn.
-- Nêu được tình trạng hỏng, tách riêng phần vận hành và phần thương tổn.
+- Nêu được dấu hiệu khi vận hành, thương tổn nhìn thấy, và loại hỏng: phần cứng, phần mềm hoặc cả hai.
 - Kết quả hiện trước mắt trong vòng 10 giây.
 - Khi không chắc, kính nói rõ và hỏi thêm thay vì đoán.
 - **An toàn:** nhắc ngắt điện, nước hoặc gas trước khi chạm vào máy. Việc nguy hiểm, như phần điện áp cao của lò vi sóng hoặc đường gas, thì kính khuyên gọi thợ chuyên môn.
