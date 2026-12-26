@@ -62,7 +62,7 @@ Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
 | Camera | Ít nhất 12 MP, chụp rõ ở khoảng cách 20 đến 50 cm để đọc được nhãn máy và mã lỗi, có đèn báo khi đang chụp |
 | Ánh sáng | Chụp được ở góc tối phía sau hoặc bên trong máy |
 | Ra lệnh | Bằng giọng nói tiếng Việt, vì hai tay đang bận sửa. Có micro và loa |
-| Kết nối | Bluetooth và Wi-Fi |
+| Kết nối | Bluetooth và Wi-Fi, nối được với đồng hồ đo |
 | Pin | Dùng được 4 giờ làm việc |
 | Khối lượng | Không quá 70 g |
 | Độ bền | Chịu được nước bắn, bụi và mồ hôi. Cần xem có phải đạt chuẩn kính bảo hộ hay không |
@@ -75,8 +75,18 @@ Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray
 |---|---|
 | Thương hiệu | Đọc logo và kiểu dáng máy |
 | Đời máy | Đọc chữ trên nhãn máy. Nhãn thường ở mặt sau hoặc bên trong cửa, nên kính chỉ chỗ cần nhìn |
-| Hỏng khi vận hành | Hỏi người đeo, đọc mã lỗi trên máy, nghe tiếng máy hoặc lấy số đo IoT. Một tấm ảnh thường không đủ |
+| Hỏng khi vận hành | Kết hợp nhìn, đo và nghe. Một tấm ảnh thường không đủ |
 | Thương tổn nhìn thấy | Tìm vết nứt, cháy, rỉ sét, rò nước hoặc dây đứt trên ảnh |
+
+Thông tin khám đến từ ba nguồn:
+
+| Nguồn | Kính nhận gì | Cách nhận **[ĐOÁN]** |
+|---|---|---|
+| **Mắt nhìn** | Hiện trạng, vết cháy, rò nước, mã lỗi, nhãn máy | Camera trên kính |
+| **Thiết bị đo** | Điện áp, điện trở, dòng điện, nhiệt độ | Đồng hồ đo có Bluetooth, hoặc camera đọc mặt đồng hồ |
+| **Tai nghe** | Tiếng ù, tiếng gõ, tiếng rít hoặc im lặng | Micro trên kính và lời thợ mô tả |
+
+Kính ghép ba nguồn này, báo lại kết quả khám, rồi chuyển sang tìm nguyên nhân. Nếu thiếu số đo, kính nói rõ cần đo chỗ nào và bằng gì.
 
 Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong các loại:
 
@@ -99,7 +109,7 @@ Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong 
 
 ## Bước hai: phỏng đoán nguyên nhân
 
-Sau khi có kết quả khám ban đầu, phần mềm tự tìm trong cơ sở dữ liệu, phỏng đoán máy hỏng do đâu và ghi mỗi nguyên nhân bao nhiêu phần trăm. Phần mềm xét ba nhóm:
+Sau khi có kết quả nhìn, đo và nghe, phần mềm tự tìm trong cơ sở dữ liệu, phỏng đoán máy hỏng do đâu và ghi mỗi nguyên nhân bao nhiêu phần trăm. Phần mềm xét ba nhóm:
 
 | Nhóm | Ví dụ thông tin cần xét **[ĐOÁN]** |
 |---|---|
@@ -118,6 +128,8 @@ Ví dụ với máy giặt không xả nước (**số phần trăm chỉ để 
 **Lưu ý:** phần trăm chỉ đáng tin khi có đủ ca sửa thật để đối chiếu. Vì vậy thợ cần ghi lại nguyên nhân thật sau mỗi ca. Khi dữ liệu còn ít, kính nên ghi rõ đây là ước lượng.
 
 ## Bước ba: giải pháp
+
+**Quy tắc:** mỗi giải pháp luôn đi kèm hướng dẫn thao tác, kể cả khi thay thế. Nếu chưa có hướng dẫn cho đời máy đó, kính nói rõ thay vì tự nghĩ ra.
 
 Với mỗi nguyên nhân có thể, bắt đầu từ phần trăm cao nhất, kính nêu giải pháp. Mỗi giải pháp gồm **[ĐOÁN danh mục]**:
 
@@ -155,7 +167,30 @@ Nên cân nhắc **thay cả máy** khi chi phí vượt khoảng một nửa gi
 | 5. Kiểm tra | Đo lại, chạy thử, xem rò nước, rò điện | Như bên trái, thêm cài đặt linh kiện mới nếu hãng yêu cầu |
 | 6. Ghi lại | Nguyên nhân thật và cách đã sửa | Thêm mã linh kiện và ngày thay |
 
-**Ví dụ bơm xả máy giặt:** nếu bơm chỉ nghẹt và số đo điện đúng chuẩn thì vệ sinh lưới lọc. Nếu bơm cháy, kẹt hoặc số đo sai chuẩn thì thay bơm đúng mã.
+Mỗi thao tác hiện trên kính gồm: việc cần làm, hình chỉ đúng vị trí, dụng cụ, và dấu hiệu cho biết đã làm đúng. Thợ nói "tiếp" để sang thao tác sau **[ĐOÁN]**.
+
+### Ví dụ: bơm xả máy giặt
+
+**Sửa chữa**, khi bơm chỉ nghẹt và số đo điện đúng chuẩn của hãng:
+
+1. Ngắt điện, đo lại cho chắc, khóa vòi nước.
+2. Đặt khay hứng, xả hết nước còn trong máy.
+3. Mở nắp lưới lọc từ từ, lấy vật nghẹt.
+4. Rửa lưới lọc, soi đèn xem khoang bơm.
+5. Xoay thử cánh bơm, phải quay được.
+6. Lắp lại, chạy xả, xem rò nước và nghe tiếng bơm.
+
+**Thay thế**, khi bơm cháy, kẹt, vỡ hoặc số đo điện sai chuẩn của hãng:
+
+1. Ngắt điện, đo lại cho chắc, khóa vòi nước.
+2. Đặt khay hứng, xả hết nước còn trong máy.
+3. Mở tấm che đến bơm theo tài liệu của hãng.
+4. Chụp ảnh vị trí dây và ống, rút giắc điện.
+5. Nới kẹp, tháo ống nước khỏi bơm.
+6. Tháo vít giữ, lấy bơm cũ ra.
+7. So mã, điện áp và giắc của bơm mới với bơm cũ.
+8. Lắp bơm mới: vít, ống, kẹp, giắc điện như ảnh.
+9. Đóng máy, chạy xả, xem rò nước, ghi mã bơm.
 
 Nếu máy chưa hết lỗi, phần mềm tính lại phần trăm và chuyển sang nguyên nhân kế tiếp.
 
