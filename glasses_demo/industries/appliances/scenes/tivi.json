@@ -8,8 +8,9 @@
     "fault_sign": "vận hành",
     "fault": "khởi động lại liên tục",
     "findings": [
-      "Lỗi có sau khi cập nhật",
-      "Điện áp nguồn ổn định"
+      "Mắt nhìn: tắt ngay sau khi cập nhật",
+      "Tai nghe: nguồn không có tiếng rè",
+      "Đo: điện áp nguồn ổn định"
     ]
   },
   "fault_mark": {

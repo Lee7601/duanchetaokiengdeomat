@@ -14,7 +14,7 @@
           "group": "sử dụng",
           "weight": 4,
           "findings": {
-            "Nắp lọc nhiều xơ vải": 3
+            "Mắt nhìn: nắp lọc nhiều xơ vải": 3
           },
           "repair": {
             "when": "bộ lọc còn nguyên, ren và gioăng tốt",
@@ -44,26 +44,86 @@
           "group": "sử dụng",
           "weight": 2,
           "findings": {
-            "Bơm kêu ù, không đẩy nước": 3
+            "Tai nghe: bơm kêu ù, không đẩy nước": 3
+          },
+          "repair": {
+            "when": "cánh bơm còn nguyên, quay trơn sau khi gỡ",
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Tháo bộ lọc, soi đèn vào khoang bơm.",
+              "Gắp vật lạ, quay thử cánh bơm.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          },
+          "replace": {
+            "when": "cánh bơm gãy, mòn hoặc trục rơ",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Chụp vị trí dây, tháo bơm xả cũ.",
+              "Lắp bơm đúng mã, cắm lại dây và ống.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
           }
         },
         {
           "cause": "Cuộn bơm xả hỏng",
           "solution": "Thay bơm xả",
           "group": "vận hành",
-          "weight": 2
+          "weight": 2,
+          "findings": {
+            "Đo: điện trở cuộn bơm đúng chuẩn": 0.5
+          },
+          "repair": {
+            "when": "cuộn bơm đo đúng chuẩn, chỉ giắc lỏng hoặc bẩn",
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Tháo giắc bơm, làm sạch, cắm lại chặt.",
+              "Đo lại điện trở, so tài liệu hãng.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          },
+          "replace": {
+            "when": "cuộn bơm đứt, chập hoặc sai chuẩn",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Chụp vị trí dây, tháo bơm xả cũ.",
+              "Lắp bơm đúng mã, cắm lại dây và ống.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          }
         },
         {
           "cause": "Ống xả gập, đặt sai",
           "solution": "Đặt lại ống xả",
           "group": "môi trường",
-          "weight": 2
+          "weight": 2,
+          "repair": {
+            "when": "ống còn nguyên, chỉ bị gập hoặc đặt sai",
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Kéo máy ra, gỡ chỗ ống bị gập.",
+              "Đặt ống đúng độ cao hãng quy định.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          },
+          "replace": {
+            "when": "ống nứt, xẹp hoặc tắc cứng",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, khóa nước, xả nước ra thau.",
+              "Tháo kẹp, rút ống xả cũ.",
+              "Lắp ống đúng cỡ, siết kẹp hai đầu.",
+              "Cấp điện, chạy xả, xem có rò nước không."
+            ]
+          }
         }
       ]
     },
     {
       "item": "Tủ lạnh",
-      "fault": "kém lạnh, báo lỗi cảm biến",
+      "fault": "kém lạnh, báo lỗi",
       "causes": [
         {
           "cause": "Cảm biến nhiệt sai lệch",
@@ -71,7 +131,7 @@
           "group": "vận hành",
           "weight": 3,
           "findings": {
-            "Điện trở cảm biến lệch bảng": 4
+            "Đo: điện trở cảm biến lệch bảng": 4
           },
           "repair": {
             "when": "cảm biến đo đúng bảng, chỉ giắc lỏng hoặc bẩn",
@@ -85,7 +145,7 @@
           "replace": {
             "when": "điện trở cảm biến lệch bảng hoặc đứt dây",
             "findings": [
-              "Điện trở cảm biến lệch bảng"
+              "Đo: điện trở cảm biến lệch bảng"
             ],
             "steps": [
               "Ngắt điện, ghi mã phụ tùng cảm biến.",
@@ -101,20 +161,80 @@
           "group": "môi trường",
           "weight": 2,
           "findings": {
-            "Chỗ đặt tủ ẩm": 2
+            "Mắt nhìn: chỗ đặt ẩm, giắc có gỉ": 2
+          },
+          "repair": {
+            "when": "chân giắc chỉ xỉn nhẹ, còn chắc",
+            "steps": [
+              "Ngắt điện, tháo giắc cảm biến.",
+              "Làm sạch chân giắc, để thật khô.",
+              "Cắm chặt, chống ẩm cho giắc.",
+              "Cấp điện, xóa mã, theo dõi nhiệt độ."
+            ]
+          },
+          "replace": {
+            "when": "chân giắc mòn, gãy hoặc cháy",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, chụp vị trí từng dây.",
+              "Cắt bỏ giắc cũ, bấm giắc cùng loại.",
+              "Đo thông mạch, chống ẩm mối nối.",
+              "Cấp điện, xóa mã, theo dõi nhiệt độ."
+            ]
           }
         },
         {
           "cause": "Phần mềm bo mạch lỗi",
           "solution": "Nạp phần mềm hoặc thay bo mạch",
           "group": "vận hành",
-          "weight": 2
+          "weight": 2,
+          "findings": {
+            "Tai nghe: máy nén chạy đều": 0.5
+          },
+          "repair": {
+            "when": "bo mạch còn tốt, hãng có bản phần mềm",
+            "steps": [
+              "Ghi mã lỗi và phiên bản đang dùng.",
+              "Nạp phần mềm hãng, đúng đời máy.",
+              "Đặt lại nhiệt độ theo khuyến cáo hãng.",
+              "Cấp điện, xóa mã, theo dõi nhiệt độ."
+            ]
+          },
+          "replace": {
+            "when": "bo mạch cháy, ẩm hỏng hoặc nạp không được",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, đo tụ nguồn đã hết điện.",
+              "Chụp vị trí dây, tháo bo mạch cũ.",
+              "Lắp bo đúng mã, cắm lại đủ giắc.",
+              "Cấp điện, xóa mã, theo dõi nhiệt độ."
+            ]
+          }
         },
         {
           "cause": "Cửa mở nhiều",
           "solution": "Hướng dẫn khách hạn chế mở cửa",
           "group": "sử dụng",
-          "weight": 2
+          "weight": 2,
+          "repair": {
+            "when": "gioăng cửa còn kín, chỉ do cách dùng",
+            "steps": [
+              "Kẹp tờ giấy ở cửa để thử độ kín.",
+              "Lau gioăng, chỉnh lại bản lề.",
+              "Hướng dẫn khách hạn chế mở cửa.",
+              "Theo dõi nhiệt độ trong một ngày."
+            ]
+          },
+          "replace": {
+            "when": "gioăng cửa rách, chai cứng hoặc hở",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, tháo gioăng cửa cũ.",
+              "Lau sạch rãnh, đối chiếu mã gioăng.",
+              "Lắp gioăng mới, thử kín bằng tờ giấy.",
+              "Cấp điện, theo dõi nhiệt độ một ngày."
+            ]
+          }
         }
       ]
     },
@@ -128,7 +248,7 @@
           "group": "vận hành",
           "weight": 3,
           "findings": {
-            "Lỗi có sau khi cập nhật": 4
+            "Mắt nhìn: tắt ngay sau khi cập nhật": 4
           },
           "repair": {
             "when": "còn nạp lại được phần mềm, nguồn ổn định",
@@ -156,7 +276,26 @@
           "cause": "Bộ nhớ đầy, ứng dụng lỗi",
           "solution": "Khôi phục cài đặt gốc",
           "group": "sử dụng",
-          "weight": 3
+          "weight": 3,
+          "repair": {
+            "when": "vào được menu, bộ nhớ còn hoạt động",
+            "steps": [
+              "Gỡ ứng dụng lỗi, xóa dữ liệu tạm.",
+              "Khôi phục cài đặt gốc.",
+              "Cập nhật phần mềm hãng, đúng đời máy.",
+              "Bật tắt vài lần, xem còn lỗi không."
+            ]
+          },
+          "replace": {
+            "when": "chip nhớ hỏng, khôi phục vẫn lỗi",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, đo tụ nguồn đã hết điện.",
+              "Ghi mã bo, tháo cáp, tháo bo mạch chính.",
+              "Lắp bo đúng mã, cắm lại cáp.",
+              "Nạp phần mềm, kiểm tra hình và tiếng."
+            ]
+          }
         },
         {
           "cause": "Bo nguồn suy yếu",
@@ -164,7 +303,27 @@
           "group": "vận hành",
           "weight": 3,
           "findings": {
-            "Điện áp nguồn ổn định": 0.5
+            "Tai nghe: nguồn không có tiếng rè": 0.5,
+            "Đo: điện áp nguồn ổn định": 0.5
+          },
+          "repair": {
+            "when": "chỉ hỏng vài linh kiện, mạch in còn tốt",
+            "steps": [
+              "Ngắt điện, đo tụ nguồn đã hết điện.",
+              "Tìm tụ phồng, mối hàn nứt.",
+              "Thay tụ đúng trị số, hàn lại mối nứt.",
+              "Đo điện áp ra, so tài liệu hãng."
+            ]
+          },
+          "replace": {
+            "when": "bo nguồn cháy hoặc nhiều điện áp sai",
+            "findings": [],
+            "steps": [
+              "Ngắt điện, đo tụ nguồn đã hết điện.",
+              "Chụp vị trí dây, tháo bo nguồn cũ.",
+              "Lắp bo đúng mã, cắm lại đủ dây.",
+              "Đo điện áp ra, so tài liệu hãng."
+            ]
           }
         },
         {
@@ -173,7 +332,26 @@
           "group": "môi trường",
           "weight": 2,
           "findings": {
-            "Điện áp nguồn ổn định": 0.5
+            "Đo: điện áp nguồn ổn định": 0.5
+          },
+          "repair": {
+            "when": "ổ cắm còn tốt, chỉ dây lỏng",
+            "steps": [
+              "Ngắt cầu dao, thử lại là đã hết điện.",
+              "Mở ổ cắm, siết chặt đầu dây.",
+              "Đóng ổ, bật cầu dao, đo điện áp.",
+              "Bật tắt vài lần, xem còn lỗi không."
+            ]
+          },
+          "replace": {
+            "when": "ổ cắm cháy sém, lỏng chân",
+            "findings": [],
+            "steps": [
+              "Ngắt cầu dao, thử lại là đã hết điện.",
+              "Tháo ổ cũ, kiểm tra đầu dây.",
+              "Lắp ổ mới đúng dòng tải, siết chặt.",
+              "Đo điện áp, lắp ổn áp nếu còn chập chờn."
+            ]
           }
         }
       ]
@@ -188,7 +366,8 @@
           "group": "sử dụng",
           "weight": 3,
           "findings": {
-            "Nứt ở chỗ dây hay gập": 3
+            "Mắt nhìn: nứt ở chỗ dây hay gập": 3,
+            "Tai nghe: tiếng lẹt xẹt ở dây": 2
           },
           "repair": {
             "when": "vỏ dây còn nguyên, chỉ kẹp giữ bị lỏng",
@@ -202,8 +381,9 @@
           "replace": {
             "when": "vỏ dây nứt, giòn hoặc hở lõi, không vá để dùng",
             "findings": [
-              "Nứt ở chỗ dây hay gập",
-              "Vỏ dây khô, giòn"
+              "Mắt nhìn: nứt ở chỗ dây hay gập",
+              "Tai nghe: tiếng lẹt xẹt ở dây",
+              "Đo: cách điện của dây dưới chuẩn"
             ],
             "steps": [
               "Rút phích cắm, thử lại là đã hết điện.",
@@ -219,14 +399,60 @@
           "group": "môi trường",
           "weight": 3,
           "findings": {
-            "Vỏ dây khô, giòn": 2
+            "Đo: cách điện của dây dưới chuẩn": 2
+          },
+          "repair": {
+            "when": "vỏ dây còn dẻo, cách điện đúng chuẩn",
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Xem hết chiều dài dây, không có vết nứt.",
+              "Dời quạt và dây xa nguồn nóng.",
+              "Đo cách điện rồi mới chạy thử."
+            ]
+          },
+          "replace": {
+            "when": "vỏ dây giòn, nứt hoặc cách điện kém",
+            "findings": [
+              "Mắt nhìn: nứt ở chỗ dây hay gập",
+              "Tai nghe: tiếng lẹt xẹt ở dây",
+              "Đo: cách điện của dây dưới chuẩn"
+            ],
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Thay cả dây, đúng loại và tiết diện.",
+              "Đi dây mới tránh xa nguồn nóng.",
+              "Đo thông mạch, cách điện rồi mới cấp điện."
+            ]
           }
         },
         {
           "cause": "Dây cọ vào vỏ quạt",
           "solution": "Thay dây, cố định kẹp giữ",
           "group": "vận hành",
-          "weight": 2
+          "weight": 2,
+          "repair": {
+            "when": "vỏ dây chưa xước, chỉ lỏng kẹp giữ",
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Xem hết chiều dài dây, không có vết xước.",
+              "Cố định dây, lắp vòng đệm chống cọ.",
+              "Đo cách điện rồi mới chạy thử."
+            ]
+          },
+          "replace": {
+            "when": "vỏ dây xước sâu, nứt hoặc hở lõi",
+            "findings": [
+              "Mắt nhìn: nứt ở chỗ dây hay gập",
+              "Tai nghe: tiếng lẹt xẹt ở dây",
+              "Đo: cách điện của dây dưới chuẩn"
+            ],
+            "steps": [
+              "Rút phích cắm, thử lại là đã hết điện.",
+              "Thay cả dây, đúng loại và tiết diện.",
+              "Lắp vòng đệm chống cọ, siết kẹp giữ.",
+              "Đo thông mạch, cách điện rồi mới cấp điện."
+            ]
+          }
         }
       ]
     }

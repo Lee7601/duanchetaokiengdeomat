@@ -40,7 +40,8 @@ class Examination:
     fault_part: str  # "Phần cứng", "Phần mềm" or "Phần cứng và phần mềm"
     fault_sign: str  # "vận hành" (how it runs) or "thương tổn" (visible damage)
     fault: str
-    # GUESS: the technician's measurements and observations, spoken or typed in.
+    # What is seen, heard from the machine, and measured, each with its source.
+    # GUESS: the technician speaks or types the last two.
     findings: list[str]
 
 
@@ -70,6 +71,10 @@ class Glasses(Protocol):
 
     def listen(self) -> str: ...
 
+    def choose(self, count: int) -> int:
+        """Return which of the proposed solutions to open, counted from 0."""
+        ...
+
     def show(self, card: Card) -> None: ...
 
 
@@ -86,9 +91,9 @@ class IndustryAI(Protocol):
 
     def diagnose(self, exam: Examination) -> list[Cause]: ...
 
-    def solve(
-        self, picture: Picture, exam: Examination, question: str
-    ) -> list[Card]: ...
+    def propose(self, picture: Picture, exam: Examination, question: str) -> Card: ...
+
+    def guide(self, picture: Picture, exam: Examination, cause: Cause) -> list[Card]: ...
 
 
 STYLE = """
@@ -111,6 +116,7 @@ class SimulatedGlasses:
         self.view = view
         self.question = question
         self.path = path
+        self.choice = 0
         self.frames: list[str] = []
 
     def take_picture(self) -> Picture:
@@ -119,6 +125,10 @@ class SimulatedGlasses:
     def listen(self) -> str:
         # GUESS: the question is asked by voice, in Vietnamese.
         return self.question
+
+    def choose(self, count: int) -> int:
+        # GUESS: the technician says the number; the most likely one is default.
+        return min(self.choice, count - 1)
 
     def show(self, card: Card) -> None:
         tag = "ol" if card.numbered else "ul"
@@ -205,59 +215,61 @@ class SimulatedIndustryAI:
         record = self.database.find(exam)
         return estimate_causes(record["causes"], exam.findings) if record else []
 
-    def solve(
-        self, picture: Picture, exam: Examination, question: str
-    ) -> list[Card]:
+    def marked(self, picture: Picture) -> Picture:
         ring = (
             f'<circle cx="{self.mark["x"]}" cy="{self.mark["y"]}" '
             f'r="{self.mark["radius"]}" fill="none" stroke="#ff9500" stroke-width="5"/>'
         )
-        marked = Picture(picture.svg.replace("<!--mark-->", ring))
-        record = self.database.find(exam)
-        if record is None:
-            text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
-            return [Card("Bước 3: Giải pháp", marked, text, [], True)]
+        return Picture(picture.svg.replace("<!--mark-->", ring))
+
+    def propose(self, picture: Picture, exam: Examination, question: str) -> Card:
         causes = self.diagnose(exam)
-        solutions = [f"{cause.solution} ({cause.percent}%)" for cause in causes]
-        cards = [
-            Card(
-                "Bước 3: Giải pháp",
-                marked,
-                "Theo thứ tự nguyên nhân nghi nhất:",
-                solutions,
-                True,
-            )
-        ]
-        top = next(c for c in record["causes"] if c["cause"] == causes[0].name)
-        return cards + work_cards(marked, top, exam.findings)
+        return Card(
+            "Bước 3: Giải pháp",
+            self.marked(picture),
+            "Nói số để xem thao tác:"
+            if causes
+            else "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng.",
+            [f"{cause.solution} ({cause.percent}%)" for cause in causes],
+            True,
+        )
+
+    def guide(self, picture: Picture, exam: Examination, cause: Cause) -> list[Card]:
+        record = self.database.find(exam)
+        entry = next(c for c in record["causes"] if c["cause"] == cause.name)
+        return work_cards(self.marked(picture), entry, exam.findings)
 
 
 def work_cards(picture: Picture, cause: dict, findings: list[str]) -> list[Card]:
-    """Review whether to repair or replace, then give the steps for that choice."""
-    title = "Bước 4: Soát xét, sửa hay thay"
-    if "repair" not in cause:
-        text = "Chưa có thao tác cho nguyên nhân này. Hãy tra tài liệu của hãng."
-        return [Card(title, picture, text, [], True)]
+    """Review whether to repair or replace, then give the steps.
+
+    When repair is advised, the replacement steps follow in case it fails. When
+    replacement is advised, repair steps are left out: the part is not safe or
+    not worth repairing.
+    """
     repair, replace = cause["repair"], cause["replace"]
     # GUESS: one finding from the replace list is enough to advise replacing.
     must_replace = any(finding in replace["findings"] for finding in findings)
-    choice, name = (replace, "Thay thế") if must_replace else (repair, "Sửa chữa")
-    return [
+    name = f"{cause['cause']}."
+    advice = "Thay thế" if must_replace else "Sửa chữa"
+    cards = [
         Card(
-            title,
+            "Bước 4: Soát xét, sửa hay thay",
             picture,
-            f"Theo kết quả khám, nên: {name}.",
+            f"{name} Theo kết quả khám, nên: {advice}.",
             [f"Sửa chữa khi {repair['when']}.", f"Thay thế khi {replace['when']}."],
             False,
-        ),
-        Card(
-            f"Bước 5: Thao tác {name.lower()}",
-            picture,
-            f"{cause['cause']}.",
-            choice["steps"],
-            True,
-        ),
+        )
     ]
+    if not must_replace:
+        cards.append(
+            Card("Bước 5: Thao tác sửa chữa", picture, name, repair["steps"], True)
+        )
+    title = "Bước 5: Thao tác thay thế"
+    if not must_replace:
+        title = "Nếu sửa không được: Thao tác thay thế"
+    cards.append(Card(title, picture, name, replace["steps"], True))
+    return cards
 
 
 def examination_card(picture: Picture, exam: Examination) -> Card:
@@ -271,7 +283,7 @@ def examination_card(picture: Picture, exam: Examination) -> Card:
             f"Đời máy: {exam.model or unread}",
             f"Loại lỗi: {exam.fault_part}",
             f"Dấu hiệu: {exam.fault_sign}, {exam.fault}",
-            *(f"Khám: {finding}" for finding in exam.findings),
+            *exam.findings,
         ],
         False,
     )
@@ -296,11 +308,15 @@ def look_and_help(glasses: Glasses, ai: IndustryAI) -> None:
     picture = glasses.take_picture()
     exam = ai.examine(picture)
     glasses.show(examination_card(picture, exam))
-    glasses.show(diagnosis_card(picture, ai.diagnose(exam)))
+    causes = ai.diagnose(exam)
+    glasses.show(diagnosis_card(picture, causes))
     question = glasses.listen()
     print(f"[Câu hỏi]   {question}")
-    for card in ai.solve(picture, exam, question):
-        glasses.show(card)
+    glasses.show(ai.propose(picture, exam, question))
+    if causes:
+        chosen = causes[glasses.choose(len(causes))]
+        for card in ai.guide(picture, exam, chosen):
+            glasses.show(card)
 
 
 def find_scenes() -> dict[str, Path]:
@@ -326,7 +342,12 @@ if __name__ == "__main__":
     scenes = find_scenes()
     parser = argparse.ArgumentParser()
     parser.add_argument("scene", nargs="?", choices=list(scenes), default="may-giat")
-    industry, glasses, ai = load_scene(scenes[parser.parse_args().scene])
+    parser.add_argument(
+        "--solution", type=int, choices=range(1, 5), default=1, help="solution to open"
+    )
+    args = parser.parse_args()
+    industry, glasses, ai = load_scene(scenes[args.scene])
+    glasses.choice = args.solution - 1
     print("Bản mô phỏng: chưa có kính thật và chưa nhận dạng ảnh thật.")
     print(f"[Ngành]     {industry}")
     look_and_help(glasses, ai)

@@ -8,8 +8,9 @@
     "fault_sign": "thương tổn",
     "fault": "dây nguồn nứt vỏ",
     "findings": [
-      "Nứt ở chỗ dây hay gập",
-      "Vỏ dây khô, giòn"
+      "Mắt nhìn: nứt ở chỗ dây hay gập",
+      "Tai nghe: tiếng lẹt xẹt ở dây",
+      "Đo: cách điện của dây dưới chuẩn"
     ]
   },
   "fault_mark": {

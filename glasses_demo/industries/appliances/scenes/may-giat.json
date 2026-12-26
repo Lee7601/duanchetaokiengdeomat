@@ -8,8 +8,9 @@
     "fault_sign": "vận hành",
     "fault": "không xả nước",
     "findings": [
-      "Bơm kêu ù, không đẩy nước",
-      "Nắp lọc nhiều xơ vải"
+      "Mắt nhìn: nắp lọc nhiều xơ vải",
+      "Tai nghe: bơm kêu ù, không đẩy nước",
+      "Đo: điện trở cuộn bơm đúng chuẩn"
     ]
   },
   "fault_mark": {

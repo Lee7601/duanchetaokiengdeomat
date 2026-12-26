@@ -3,8 +3,9 @@
 Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt năm bước:
 
 1. **Khám ban đầu:** thương hiệu, đời máy, loại lỗi (phần cứng, phần mềm, hoặc cả
-   hai), dấu hiệu (vận hành sai, hoặc thương tổn nhìn thấy được) và các kết quả
-   khám. Nếu chưa đọc được thương hiệu hay đời máy, kính nhắc xem tem máy.
+   hai), dấu hiệu (vận hành sai, hoặc thương tổn nhìn thấy được) và kết quả khám từ
+   ba nguồn: *mắt nhìn* hiện trạng, *tai nghe* tiếng máy, và *đo* bằng thiết bị. Nếu
+   chưa đọc được thương hiệu hay đời máy, kính nhắc xem tem máy.
 2. **Phỏng đoán nguyên nhân:** AI tra cơ sở dữ liệu và xếp các nguyên nhân theo phần
    trăm. Mỗi nguyên nhân thuộc một nhóm: vận hành, sử dụng, hoặc môi trường.
 3. **Giải pháp:** mỗi nguyên nhân có một giải pháp, xếp từ khả năng cao xuống thấp,
@@ -12,10 +13,9 @@ Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay t
    của hãng.
 4. **Soát xét, sửa hay thay:** nêu khi nào nên sửa chữa, khi nào nên thay thế, và
    chọn một cách theo kết quả khám.
-5. **Thao tác:** các bước sửa chữa, hoặc các bước thay thế, theo lựa chọn ở bước 4.
-
-Trong dữ liệu mẫu, chỉ nguyên nhân nghi nhất của mỗi thiết bị có đủ thao tác cho cả
-sửa chữa và thay thế.
+5. **Thao tác:** mọi giải pháp đều có thao tác sửa chữa và thao tác thay thế. Nếu nên
+   sửa, kính hiện thao tác sửa rồi đến thao tác thay, phòng khi sửa không được. Nếu
+   nên thay, kính chỉ hiện thao tác thay.
 
 **Đây mới là mô phỏng.** Chưa có kính thật, chưa nhận dạng ảnh thật và chưa nối
 với cơ sở dữ liệu thật. Thương hiệu và đời máy là tên bịa.
@@ -50,6 +50,13 @@ Lệnh trên chạy tình huống máy giặt. Thêm tên để xem tình huốn
 | `python glasses_demo/demo.py tu-lanh` | Tủ lạnh kém lạnh, báo lỗi cảm biến: cả hai, vận hành |
 | `python glasses_demo/demo.py quat-dien` | Quạt nứt vỏ dây nguồn: phần cứng, thương tổn, chưa đọc được đời máy |
 
+Kính mở giải pháp của nguyên nhân nghi nhất. Để xem thao tác của giải pháp khác,
+thêm số của nó, ví dụ giải pháp thứ hai của máy giặt:
+
+```bash
+python glasses_demo/demo.py may-giat --solution 2
+```
+
 Trên Mac hoặc Linux, dùng `python3` nếu máy không tìm thấy `python`. Sau mỗi lần
 chạy, mở tệp `glasses_demo/wearer_view.html` bằng trình duyệt trên máy tính để
 xem hình trước mắt người đeo.
@@ -75,7 +82,8 @@ Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `l
 | --- | --- |
 | Phần cứng kính | Mẫu có sẵn, đặt làm theo thương hiệu riêng, có camera, micro và màn hình |
 | Cách đọc đời máy | Đọc chữ trên tem máy |
-| Kết quả khám | Do thợ đo hoặc quan sát rồi đọc cho kính |
+| Kết quả khám | Camera nhìn hiện trạng; thợ đọc cho kính tiếng máy nghe được và số đo |
+| Chọn giải pháp | Thợ nói số của giải pháp |
 | Cách hỏi | Bằng giọng nói, tiếng Việt |
 | Vị trí và độ lớn của màn hình | Nằm bên phải tầm nhìn; hình chỉ để minh họa |
 | Nhận dạng ảnh | Một mô hình AI trực tuyến đọc được hình ảnh |

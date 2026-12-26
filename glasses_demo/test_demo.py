@@ -33,22 +33,30 @@ class FakeGlasses:
     def listen(self):
         return "What is this?"
 
+    def choose(self, count):
+        return count - 1
+
     def show(self, card):
         self.shown.append(card)
 
 
 class FakeAI:
-    reply = Card("Fix", VIEW, "Cause", ["Step"], True)
+    likely = Cause("Bent cord", "use", 60, "Replace cord")
+    unlikely = Cause("Worn cord", "use", 40, "Replace cord")
 
     def examine(self, picture):
         return FAN
 
     def diagnose(self, exam):
-        return [Cause("Bent cord", "use", 100, "Replace cord")]
+        return [self.likely, self.unlikely]
 
-    def solve(self, picture, exam, question):
-        self.received = (picture, exam, question)
-        return [self.reply]
+    def propose(self, picture, exam, question):
+        self.question = question
+        return Card("Propose", picture, "", [], True)
+
+    def guide(self, picture, exam, cause):
+        self.guided = cause
+        return [Card("Guide", picture, "", [], True)]
 
 
 class DemoTest(unittest.TestCase):
@@ -56,15 +64,16 @@ class DemoTest(unittest.TestCase):
         glasses, ai = FakeGlasses(), FakeAI()
         with contextlib.redirect_stdout(io.StringIO()):
             look_and_help(glasses, ai)
-        first, second, third = glasses.shown
+        first, second, third, fourth = glasses.shown
         self.assertIn("Thương hiệu: Brand", first.items)
         self.assertIn("Đời máy: chưa đọc được, xem tem máy", first.items)
         self.assertIn("Loại lỗi: Hardware", first.items)
         self.assertIn("Dấu hiệu: damage, cord", first.items)
-        self.assertIn("Khám: Dry", first.items)
-        self.assertEqual(second.items, ["100% Bent cord (use)"])
-        self.assertEqual(third, FakeAI.reply)
-        self.assertEqual(ai.received, (VIEW, FAN, "What is this?"))
+        self.assertIn("Dry", first.items)
+        self.assertEqual(second.items, ["60% Bent cord (use)", "40% Worn cord (use)"])
+        self.assertEqual([third.title, fourth.title], ["Propose", "Guide"])
+        self.assertEqual(ai.question, "What is this?")
+        self.assertEqual(ai.guided, FakeAI.unlikely)  # the one the wearer chose
 
     def test_record_for_one_model_is_not_used_for_another(self):
         record = {"item": "Fan", "fault": "cord", "brand": "Brand", "model": "X1"}
@@ -75,7 +84,7 @@ class DemoTest(unittest.TestCase):
 
     def test_unknown_fault_points_to_the_maker_documents(self):
         ai = SimulatedIndustryAI(SampleDatabase([]), FAN, {"x": 1, "y": 1, "radius": 1})
-        [card] = ai.solve(VIEW, FAN, "?")
+        card = ai.propose(VIEW, FAN, "?")
         self.assertIn("tài liệu của hãng", card.text)
         self.assertEqual(card.items, [])
         self.assertEqual(ai.diagnose(FAN), [])
@@ -104,18 +113,32 @@ class DemoTest(unittest.TestCase):
             "repair": {"when": "intact", "steps": ["Tighten"]},
             "replace": {"when": "cracked", "findings": ["Dry"], "steps": ["Swap"]},
         }
-        for findings, name, steps in (
-            ([], "Sửa chữa", ["Tighten"]),
-            (["Dry"], "Thay thế", ["Swap"]),
-        ):
+        review, repair, replace = work_cards(VIEW, cause, [])
+        self.assertIn("nên: Sửa chữa", review.text)
+        self.assertEqual(len(review.items), 2)
+        self.assertEqual((repair.items, replace.items), (["Tighten"], ["Swap"]))
+        review, replace = work_cards(VIEW, cause, ["Dry"])
+        self.assertIn("nên: Thay thế", review.text)
+        self.assertEqual(replace.items, ["Swap"])
+
+    def test_every_solution_has_repair_and_replacement_steps(self):
+        for name, scene in find_scenes().items():
+            _, _, ai = load_scene(scene)
+            for cause in ai.database.find(ai.recognised)["causes"]:
+                with self.subTest(name, cause=cause["cause"]):
+                    for way in ("repair", "replace"):
+                        self.assertTrue(cause[way]["when"])
+                        self.assertGreaterEqual(len(cause[way]["steps"]), 3)
+                    known = set(ai.recognised.findings) | {"Bộ lọc nứt hoặc hỏng ren"}
+                    known.add("Nạp phần mềm không thành công")
+                    self.assertLessEqual(set(cause["replace"]["findings"]), known)
+
+    def test_every_examination_uses_eyes_ears_and_instruments(self):
+        for name, scene in find_scenes().items():
             with self.subTest(name):
-                review, work = work_cards(VIEW, cause, findings)
-                self.assertIn(name, review.text)
-                self.assertEqual(len(review.items), 2)
-                self.assertIn(name.lower(), work.title)
-                self.assertEqual(work.items, steps)
-        [unknown] = work_cards(VIEW, {"cause": "Other"}, [])
-        self.assertIn("tài liệu của hãng", unknown.text)
+                findings = load_scene(scene)[2].recognised.findings
+                sources = {finding.split(":")[0] for finding in findings}
+                self.assertEqual(sources, {"Mắt nhìn", "Tai nghe", "Đo"})
 
     def test_every_scene_has_a_fix_in_its_own_database(self):
         for name, scene in find_scenes().items():
