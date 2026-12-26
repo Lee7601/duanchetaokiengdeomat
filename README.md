@@ -121,24 +121,45 @@ Ví dụ với máy giặt không xả nước (**số phần trăm chỉ để 
 
 Với mỗi nguyên nhân có thể, bắt đầu từ phần trăm cao nhất, kính nêu giải pháp. Mỗi giải pháp gồm **[ĐOÁN danh mục]**:
 
-- Cách sửa: vệ sinh, chỉnh lại, sửa hoặc thay linh kiện, cập nhật phần mềm.
+- Hướng xử lý: vệ sinh, chỉnh lại, sửa hoặc thay linh kiện, cập nhật phần mềm.
 - Dụng cụ, mã linh kiện, thời gian và chi phí ước tính.
 - Lựa chọn khác, kể cả khi sửa không đáng so với thay máy.
 
 ## Bước bốn: bước thực hiện
 
-Sau khi thợ chọn giải pháp, kính hiện từng bước trước mắt. Thợ nói "tiếp" để sang bước sau **[ĐOÁN]**. Ví dụ với giải pháp vệ sinh lưới lọc bơm xả:
+Trước khi làm, kính giúp thợ soát xét: hỏng trong hoàn cảnh nào thì **sửa chữa**, hoàn cảnh nào thì **thay thế**. Sau đó kính hiện thao tác cho cách đã chọn. Thợ là người quyết định cuối cùng.
 
-1. Rút điện, khóa vòi nước.
-2. Chờ nước nguội, đặt khay hứng.
-3. Mở nắp lưới lọc từ từ.
-4. Lấy vật nghẹt, rửa lưới lọc.
-5. Xem cánh bơm có quay được.
-6. Lắp lại, thử xả, xem rò nước.
+### Khi nào sửa chữa, khi nào thay thế
 
-Nếu máy chưa hết lỗi, phần mềm tính lại phần trăm và chuyển sang nguyên nhân kế tiếp. Khi sửa xong, thợ xác nhận nguyên nhân thật để lưu vào cơ sở dữ liệu.
+Các điều kiện dưới đây là đề xuất ban đầu **[ĐOÁN]**, cần thợ xem lại.
 
-Các bước trong ví dụ là hướng dẫn chung, **chưa được thợ kiểm tra**. Bản dùng thật phải lấy từ tài liệu của hãng cho đúng đời máy.
+| Xét điều gì | Sửa chữa | Thay thế linh kiện |
+|---|---|---|
+| Mức hỏng | Nghẹt, lỏng, bẩn, lệch, tiếp xúc kém | Cháy, vỡ, kẹt cứng, ăn mòn nặng |
+| Số đo | Đúng chuẩn của hãng | Sai chuẩn của hãng |
+| Phần mềm | Khởi động lại, cài lại hoặc cập nhật được | Bo mạch hỏng, không nạp lại được phần mềm |
+| An toàn | Sửa xong vẫn an toàn như ban đầu | Linh kiện an toàn đã hỏng: cầu chì nhiệt, van gas, dây nguồn |
+| Lặp lại | Hỏng lần đầu | Đã sửa mà lỗi quay lại |
+| Chi phí | Rẻ hơn thay mới rõ rệt | Công sửa gần bằng giá linh kiện mới |
+
+Nên cân nhắc **thay cả máy** khi chi phí vượt khoảng một nửa giá máy mới, hãng không còn linh kiện, hoặc máy không còn an toàn.
+
+### Thao tác
+
+| Bước | Sửa chữa | Thay thế |
+|---|---|---|
+| 1. An toàn | Ngắt điện, nước, gas và đo lại cho chắc | Như bên trái |
+| 2. Chuẩn bị | Dụng cụ, tài liệu đúng đời máy | Thêm linh kiện đúng mã, đối chiếu với linh kiện cũ |
+| 3. Tháo | Mở đến chỗ hỏng | Chụp vị trí dây và ống, rồi tháo linh kiện cũ |
+| 4. Xử lý | Vệ sinh, siết, hàn, chỉnh hoặc cài lại phần mềm | Lắp linh kiện mới, nối lại dây và ống như ảnh |
+| 5. Kiểm tra | Đo lại, chạy thử, xem rò nước, rò điện | Như bên trái, thêm cài đặt linh kiện mới nếu hãng yêu cầu |
+| 6. Ghi lại | Nguyên nhân thật và cách đã sửa | Thêm mã linh kiện và ngày thay |
+
+**Ví dụ bơm xả máy giặt:** nếu bơm chỉ nghẹt và số đo điện đúng chuẩn thì vệ sinh lưới lọc. Nếu bơm cháy, kẹt hoặc số đo sai chuẩn thì thay bơm đúng mã.
+
+Nếu máy chưa hết lỗi, phần mềm tính lại phần trăm và chuyển sang nguyên nhân kế tiếp.
+
+Nội dung trên là hướng dẫn chung, **chưa được thợ kiểm tra**. Bản dùng thật phải lấy từ tài liệu của hãng cho đúng đời máy.
 
 ## Câu hỏi cho chủ dự án
 
