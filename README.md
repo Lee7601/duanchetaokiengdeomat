@@ -28,7 +28,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Người đeo:** thợ sửa chữa. Nguyên tắc là kiến thức phải ở mức sâu nhất, dành cho thợ: sơ đồ mạch, thông số đo, mã lỗi, quy trình tháo lắp và mã linh kiện **[ĐOÁN danh mục]**.
 
-**Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Hướng dẫn sửa từng bước là phần tiếp theo.
+**Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Sau đó phần mềm phỏng đoán nguyên nhân theo phần trăm, rồi hướng dẫn sửa.
 
 **Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng. Kính Meta chỉ để tham khảo trải nghiệm.
 
@@ -45,7 +45,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 ## Bản vẽ
 
-![Bản vẽ 2D: sơ đồ kết nối, mặt trước, mặt bên của kính và hình người đeo thấy](docs/ban-ve/ban-ve-2d.svg)
+![Bản vẽ 2D: sơ đồ kết nối, mặt trước, mặt bên của kính, hình người đeo thấy và quy trình khám](docs/ban-ve/ban-ve-2d.svg)
 
 ![Phối cảnh 3D: kính nhìn vật, gửi qua điện thoại đến nền tảng có AI từng ngành](docs/ban-ve/phoi-canh-3d.png)
 
@@ -97,7 +97,27 @@ Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong 
 
 Đích đến là mọi thiết bị trong nhà. Để thử sớm, nên bắt đầu với vài loại phổ biến như máy giặt, tủ lạnh và máy lạnh, rồi thêm dần **[ĐOÁN]**.
 
+## Bước hai: phỏng đoán nguyên nhân
+
+Sau khi có kết quả khám ban đầu, phần mềm tự tìm trong cơ sở dữ liệu, phỏng đoán máy hỏng do đâu và ghi mỗi nguyên nhân bao nhiêu phần trăm. Phần mềm xét ba nhóm:
+
+| Nhóm | Ví dụ thông tin cần xét **[ĐOÁN]** |
+|---|---|
+| Tình trạng vận hành | Mã lỗi, tiếng động, dòng điện, bước máy dừng lại |
+| Cách sử dụng | Tuổi máy, tần suất dùng, quá tải, lần vệ sinh gần nhất |
+| Môi trường | Độ ẩm, bụi, nguồn điện chập chờn, nước cứng, cách lắp đặt |
+
+Ví dụ với máy giặt không xả nước (**số phần trăm chỉ để minh họa**): nghẹt lưới lọc bơm xả 55%, bơm xả hỏng 25%, ống xả bị gập 15%, nguyên nhân khác 5%.
+
+**Xong bước này khi** **[ĐOÁN]**:
+
+- Các nguyên nhân được xếp từ cao xuống thấp, tổng là 100%, luôn có mục "nguyên nhân khác".
+- Mỗi nguyên nhân kèm lý do và cách kiểm tra để xác nhận hoặc loại trừ. Phần trăm được tính lại sau mỗi lần kiểm tra.
+- Nguyên nhân đúng nằm trong ba nguyên nhân đầu ở ít nhất 8 trên 10 ca.
+
+**Lưu ý:** phần trăm chỉ đáng tin khi có đủ ca sửa thật để đối chiếu. Vì vậy thợ cần ghi lại nguyên nhân thật sau mỗi ca. Khi dữ liệu còn ít, kính nên ghi rõ đây là ước lượng.
+
 ## Câu hỏi cho chủ dự án
 
-1. Bạn đã có tài liệu kỹ thuật, ảnh nhãn máy hoặc dữ liệu sửa chữa nào chưa?
+1. Bạn đã có tài liệu kỹ thuật, ảnh nhãn máy hoặc hồ sơ các ca sửa trước đây chưa?
 2. Tên riêng của kính là gì?
