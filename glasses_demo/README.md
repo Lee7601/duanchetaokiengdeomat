@@ -1,43 +1,46 @@
-# Simulated glasses and sensor demo
+# Bản mô phỏng kính và cảm biến
 
-A pretend sensor takes one room temperature reading and shows it on a pretend
-glasses display. Nothing real is connected, and the temperature is made up.
+Một cảm biến giả lập đo nhiệt độ phòng một lần, rồi kính giả lập đọc số đo đó cho
+người đeo nghe. Chưa có thiết bị thật nào được kết nối, và nhiệt độ là số ngẫu
+nhiên.
 
-*Tiếng Việt: cảm biến giả lập gửi một số đo nhiệt độ phòng đến màn hình kính
-giả lập. Không cần thiết bị thật.*
+Mẫu kính được chọn là **Ray-Ban Meta (Gen 3)**. Thông số hãng công bố có
+[loa mở tai và 6 micro](https://india.ray-ban.com/discover-ray-ban-meta), không
+nêu màn hình nào, nên bản mô phỏng dùng giọng nói thay vì hiện chữ.
 
-## Run it
+## Cách chạy
 
-You need Python 3.9 or newer and nothing else. From the repository root:
+Chỉ cần Python 3.9 trở lên. Tại thư mục gốc của kho mã, chạy:
 
 ```bash
 python glasses_demo/demo.py
 ```
 
-On Mac or Linux, use `python3` if `python` is not found. You should see something
-like this:
+Trên Mac hoặc Linux, dùng `python3` nếu máy không tìm thấy `python`. Kết quả sẽ
+gần giống như sau (kết quả in ra chữ, không phát âm thanh):
 
 ```text
-Simulated demo: no real sensor or glasses are connected.
-+--------------------------+
-|     Room temperature     |
-|          25.3 C          |
-|       at 14:05:09        |
-+--------------------------+
+Bản mô phỏng: chưa kết nối cảm biến hay kính thật.
+[Loa kính] "Nhiệt độ phòng là 25,7 độ C."
 ```
 
-To run the tests: `python glasses_demo/test_demo.py`
+Chạy kiểm thử: `python glasses_demo/test_demo.py`
 
-## Guesses to confirm
+## Những chỗ còn đoán
 
-| Topic | What the demo assumes | What we need to know |
+| Mục | Bản mô phỏng đang giả định | Cần xác nhận |
 | --- | --- | --- |
-| Glasses | Text only, 3 lines of 24 characters | Which model, and does it let other programs show text? |
-| Device | One room temperature sensor, in Celsius | Which sensor or IoT device? |
-| Protocol | A direct function call, with no network | Bluetooth, Wi-Fi, MQTT or something else? |
+| Thiết bị | Một cảm biến nhiệt độ phòng, đơn vị độ C | Cảm biến hoặc thiết bị IoT nào? |
+| Ngôn ngữ | Kính đọc tiếng Việt | Bạn muốn nghe tiếng Việt hay tiếng Anh? |
+| Kết nối | Gọi hàm trực tiếp, chưa có mạng | Nhiều khả năng là cảm biến → ứng dụng điện thoại → kính |
 
-## Using real devices later
+## Khi dùng thiết bị thật
 
-In `demo.py`, write a class with a `read()` method for the real sensor and one
-with a `show(lines)` method for the real glasses. Pass them to `send_reading`
-in place of the simulated ones.
+Bộ công cụ của Meta cho ứng dụng điện thoại (Device Access Toolkit) chạy trên iOS
+và Android. Khi kiểm tra ngày 26/12/2026,
+[trang hỏi đáp của Meta](https://developers.meta.com/wearables/faq/) mới nêu tên
+Ray-Ban Meta Gen 1 và Gen 2, chưa nêu Gen 3. Hãy kiểm tra lại trước khi mua kính
+hoặc viết ứng dụng.
+
+Trong `demo.py`, viết một lớp có hàm `read()` cho cảm biến thật và một lớp có hàm
+`speak(text)` cho kính thật, rồi truyền chúng vào `send_reading`.

@@ -1,13 +1,15 @@
-"""A simulated sensor sends one reading to a simulated glasses display.
+"""A simulated sensor sends one reading to simulated glasses, which speak it.
 
 Run from the repository root:  python glasses_demo/demo.py
 
-Lines marked GUESS are assumptions to confirm before using real hardware.
+The glasses are modelled on the Ray-Ban Meta (Gen 3), which has open-ear
+speakers and no display. Lines marked GUESS are assumptions to confirm before
+using real hardware.
 """
 
 import random
+import sys
 from dataclasses import dataclass
-from datetime import datetime
 from typing import Protocol
 
 
@@ -16,7 +18,6 @@ class Reading:
     name: str
     value: float
     unit: str
-    taken_at: datetime
 
 
 class Sensor(Protocol):
@@ -25,48 +26,42 @@ class Sensor(Protocol):
     def read(self) -> Reading: ...
 
 
-class GlassesDisplay(Protocol):
-    """Any glasses that can show a few short lines of text."""
+class Glasses(Protocol):
+    """Any glasses that can speak a short sentence to the wearer."""
 
-    def show(self, lines: list[str]) -> None: ...
+    def speak(self, text: str) -> None: ...
 
 
 class SimulatedTemperatureSensor:
     # GUESS: the IoT device is a room temperature sensor reporting Celsius.
     def read(self) -> Reading:
         value = round(random.uniform(20.0, 32.0), 1)
-        return Reading("Room temperature", value, "C", datetime.now())
+        return Reading("Nhiệt độ phòng", value, "độ C")
 
 
 class SimulatedGlasses:
-    # GUESS: the glasses show text only, 3 lines of 24 characters.
-    WIDTH = 24
-    HEIGHT = 3
-
-    def show(self, lines: list[str]) -> None:
-        # Plain ASCII, so the frame also prints on older Windows consoles.
-        border = "+" + "-" * (self.WIDTH + 2) + "+"
-        print(border)
-        for line in lines[: self.HEIGHT]:
-            print(f"| {line[: self.WIDTH]:^{self.WIDTH}} |")
-        print(border)
+    def speak(self, text: str) -> None:
+        # Prints what the wearer would hear. No sound is played.
+        print(f'[Loa kính] "{text}"')
 
 
-def send_reading(sensor: Sensor, glasses: GlassesDisplay) -> Reading:
-    """Take one reading and show it on the glasses."""
-    # GUESS: a direct function call stands in for the real link, which could be
-    # Bluetooth, Wi-Fi or MQTT. No network is used here.
+def to_sentence(reading: Reading) -> str:
+    # GUESS: the wearer wants to hear Vietnamese, which uses a decimal comma.
+    value = f"{reading.value:.1f}".replace(".", ",")
+    return f"{reading.name} là {value} {reading.unit}."
+
+
+def send_reading(sensor: Sensor, glasses: Glasses) -> Reading:
+    """Take one reading and speak it through the glasses."""
+    # GUESS: a direct function call stands in for the real link, which would
+    # probably be sensor -> phone app -> glasses. No network is used here.
     reading = sensor.read()
-    glasses.show(
-        [
-            reading.name,
-            f"{reading.value:.1f} {reading.unit}",
-            f"at {reading.taken_at:%H:%M:%S}",
-        ]
-    )
+    glasses.speak(to_sentence(reading))
     return reading
 
 
 if __name__ == "__main__":
-    print("Simulated demo: no real sensor or glasses are connected.")
+    # Lets Vietnamese text print when Windows output is sent to a file.
+    sys.stdout.reconfigure(encoding="utf-8")
+    print("Bản mô phỏng: chưa kết nối cảm biến hay kính thật.")
     send_reading(SimulatedTemperatureSensor(), SimulatedGlasses())
