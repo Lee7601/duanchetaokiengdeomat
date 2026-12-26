@@ -1,11 +1,11 @@
-"""Simulated glasses with one shared platform and a replaceable AI per industry.
+"""Simulated glasses that identify an appliance, then guide a technician.
 
-Run from the repository root:  python glasses_demo/demo.py [industry]
+Run from the repository root:  python glasses_demo/demo.py [scene]
 
-The glasses, the display and ask_about_view() are the shared platform. Each
-folder in industries/ is one industry: a made-up scene and a small made-up
-database. Nothing here recognises images: the simulated AI is told what is in
-the scene, then looks the answer up in its industry's database.
+Glasses, cards and look_and_help() are the shared platform. Each folder in
+industries/ is one industry: a small sample database and some drawn scenes.
+Nothing here recognises images: the simulated AI is told what each scene holds,
+then looks the fix up in its industry's database.
 
 The platform is our own and uses nothing from Meta. The Meta Ray-Ban Display is
 only a reference for the interface: a camera and a 600x600 pixel display on the
@@ -18,7 +18,7 @@ import sys
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
-from typing import Protocol
+from typing import Optional, Protocol
 
 INDUSTRIES = Path(__file__).with_name("industries")
 VIEW_FILE = Path(__file__).with_name("wearer_view.html")
@@ -30,10 +30,26 @@ class Picture:
 
 
 @dataclass(frozen=True)
-class Answer:
-    seen: str
-    solution: list[str]
+class Identity:
+    """What the first step finds out. None means it could not be read."""
+
+    item: str
+    brand: Optional[str]
+    model: Optional[str]
+    fault_part: str  # "Phần cứng", "Phần mềm" or "Phần cứng và phần mềm"
+    fault_sign: str  # "vận hành" (how it runs) or "thương tổn" (visible damage)
+    fault: str
+
+
+@dataclass(frozen=True)
+class Card:
+    """One screen on the glasses display."""
+
+    title: str
     picture: Picture
+    text: str
+    items: list[str]
+    numbered: bool
 
 
 class Glasses(Protocol):
@@ -43,19 +59,34 @@ class Glasses(Protocol):
 
     def listen(self) -> str: ...
 
-    def show(self, answer: Answer) -> None: ...
+    def show(self, card: Card) -> None: ...
 
 
 class Database(Protocol):
-    """Any industry database that can look up what was recognised."""
+    """Any industry database that can look up a fix. None means not found."""
 
-    def find(self, key: str) -> dict: ...
+    def find(self, identity: Identity) -> Optional[dict]: ...
 
 
 class IndustryAI(Protocol):
-    """An AI for one industry that answers a question about a picture."""
+    """An AI for one industry."""
 
-    def answer(self, picture: Picture, question: str) -> Answer: ...
+    def identify(self, picture: Picture) -> Identity: ...
+
+    def solve(self, picture: Picture, identity: Identity, question: str) -> Card: ...
+
+
+STYLE = """
+body { margin: 0; background: #fff; color: #1c2430; font: 24px/1.35 system-ui, sans-serif }
+.view { position: relative; width: 1400px; height: 720px; overflow: hidden }
+.view > svg { position: absolute; left: -140px; top: 0; height: 640px; overflow: visible }
+.display { position: absolute; right: 40px; top: 60px; width: 600px; height: 600px;
+           box-sizing: border-box; padding: 24px; overflow: hidden;
+           border-radius: 28px; background: #10151ce6; color: #fff }
+.display svg { display: block; height: 230px; margin: 12px auto 0; border-radius: 16px }
+.display p { margin: 12px 0 4px } .display ol, .display ul { margin: 0; padding-left: 32px }
+.note { margin: 16px 40px }
+"""
 
 
 class SimulatedGlasses:
@@ -65,6 +96,7 @@ class SimulatedGlasses:
         self.view = view
         self.question = question
         self.path = path
+        self.frames: list[str] = []
 
     def take_picture(self) -> Picture:
         return self.view
@@ -73,94 +105,129 @@ class SimulatedGlasses:
         # GUESS: the question is asked by voice, in Vietnamese.
         return self.question
 
-    def show(self, answer: Answer) -> None:
-        steps = "".join(f"<li>{escape(step)}</li>" for step in answer.solution)
+    def show(self, card: Card) -> None:
+        tag = "ol" if card.numbered else "ul"
+        items = "".join(f"<li>{escape(item)}</li>" for item in card.items)
         # GUESS: where the display floats in the wearer's view, and how large.
+        self.frames.append(
+            f"""<div class="view">{self.view.svg}
+<div class="display"><b>{escape(card.title)}</b>
+{card.picture.svg}
+<p>{escape(card.text)}</p>
+<{tag}>{items}</{tag}>
+</div></div>
+"""
+        )
         self.path.write_text(
             f"""<!DOCTYPE html>
 <html lang="vi"><meta charset="utf-8">
 <title>Hình người đeo kính nhìn thấy (mô phỏng)</title>
-<style>
-body {{ margin: 0; background: #fff; color: #1c2430; font: 24px/1.35 system-ui, sans-serif }}
-.view {{ position: relative; width: 1400px; height: 720px; overflow: hidden; background: #e8edf2 }}
-.view > svg {{ position: absolute; left: -140px; top: 0; height: 640px; overflow: visible }}
-.display {{ position: absolute; right: 40px; top: 60px; width: 600px; height: 600px;
-            box-sizing: border-box; padding: 24px; overflow: hidden;
-            border-radius: 28px; background: #10151ce6; color: #fff }}
-.display svg {{ display: block; height: 250px; margin: 0 auto; border-radius: 16px }}
-.display p {{ margin: 16px 0 8px }} .display ol {{ margin: 0; padding-left: 32px }}
-.note {{ margin: 16px 40px }}
-</style>
-<div class="view">{self.view.svg}
-<div class="display">{answer.picture.svg}
-<p>{escape(answer.seen)}</p>
-<b>Cách xử lý</b>
-<ol>{steps}</ol>
-</div></div>
+<style>{STYLE}</style>
 <p class="note">Bản mô phỏng: dữ liệu mẫu tự soạn, chưa nhận dạng ảnh thật.</p>
+{"<br>".join(self.frames)}
 </html>
 """,
             encoding="utf-8",
         )
-        print(f"[Trên kính] {answer.seen}")
-        for number, step in enumerate(answer.solution, 1):
-            print(f"            {number}. {step}")
-        print(f"Mở tệp này để xem hình trước mắt người đeo: {self.path}")
+        print(f"[Trên kính] {card.title}: {card.text}")
+        for number, item in enumerate(card.items, 1):
+            print(f"            {f'{number}.' if card.numbered else '-'} {item}")
 
 
 class SampleDatabase:
     # GUESS: a real industry database would be reached over the network.
-    def __init__(self, records: dict[str, dict]) -> None:
+    def __init__(self, records: list[dict]) -> None:
         self.records = records
 
-    def find(self, key: str) -> dict:
-        return self.records[key]
+    def find(self, identity: Identity) -> Optional[dict]:
+        for record in self.records:
+            # A record without a brand or model applies to all of them.
+            if (
+                record["item"] == identity.item
+                and record["fault"] == identity.fault
+                and record.get("brand") in (None, identity.brand)
+                and record.get("model") in (None, identity.model)
+            ):
+                return record
+        return None
 
 
 class SimulatedIndustryAI:
     # GUESS: the real one would be an online AI model that can read images.
-    def __init__(self, database: Database, recognised_as: str, mark: dict) -> None:
+    def __init__(self, database: Database, recognised: Identity, mark: dict) -> None:
         self.database = database
-        self.recognised_as = recognised_as
+        self.recognised = recognised
         self.mark = mark
 
-    def answer(self, picture: Picture, question: str) -> Answer:
-        record = self.database.find(self.recognised_as)
+    def identify(self, picture: Picture) -> Identity:
+        return self.recognised
+
+    def solve(self, picture: Picture, identity: Identity, question: str) -> Card:
         ring = (
             f'<circle cx="{self.mark["x"]}" cy="{self.mark["y"]}" '
             f'r="{self.mark["radius"]}" fill="none" stroke="#ff9500" stroke-width="5"/>'
         )
         marked = Picture(picture.svg.replace("<!--mark-->", ring))
-        return Answer(record["seen"], record["solution"], marked)
+        record = self.database.find(identity)
+        if record is None:
+            text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
+            return Card("Bước 2: Cách xử lý", marked, text, [], True)
+        return Card("Bước 2: Cách xử lý", marked, record["cause"], record["steps"], True)
 
 
-def load_industry(folder: Path) -> tuple[str, SimulatedGlasses, SimulatedIndustryAI]:
-    """Read one industry folder: its name, its sample scene and its AI."""
-    data = json.loads((folder / "data.json").read_text(encoding="utf-8"))
-    view = Picture((folder / "view.svg").read_text(encoding="utf-8"))
-    ai = SimulatedIndustryAI(
-        SampleDatabase(data["records"]), data["recognised_as"], data["mark"]
+def identity_card(picture: Picture, identity: Identity) -> Card:
+    unread = "chưa đọc được, hãy nhìn vào tem máy"
+    return Card(
+        "Bước 1: Nhận diện",
+        picture,
+        identity.item,
+        [
+            f"Thương hiệu: {identity.brand or unread}",
+            f"Đời máy: {identity.model or unread}",
+            f"Loại lỗi: {identity.fault_part}",
+            f"Dấu hiệu: {identity.fault_sign}, {identity.fault}",
+        ],
+        False,
     )
-    return data["industry"], SimulatedGlasses(view, data["question"]), ai
 
 
-def ask_about_view(glasses: Glasses, ai: IndustryAI) -> None:
-    """Answer one question about what the glasses see."""
+def look_and_help(glasses: Glasses, ai: IndustryAI) -> None:
+    """Identify what the glasses see, then answer one question about it."""
     # GUESS: direct function calls stand in for the real links, probably
     # glasses -> phone app -> AI service and back. No network is used here.
     picture = glasses.take_picture()
+    identity = ai.identify(picture)
+    glasses.show(identity_card(picture, identity))
     question = glasses.listen()
     print(f"[Câu hỏi]   {question}")
-    glasses.show(ai.answer(picture, question))
+    glasses.show(ai.solve(picture, identity, question))
+
+
+def find_scenes() -> dict[str, Path]:
+    return {path.stem: path for path in sorted(INDUSTRIES.glob("*/scenes/*.json"))}
+
+
+def load_scene(path: Path) -> tuple[str, SimulatedGlasses, SimulatedIndustryAI]:
+    """Read one scene and its industry's name and database."""
+    scene = json.loads(path.read_text(encoding="utf-8"))
+    view = Picture(path.with_suffix(".svg").read_text(encoding="utf-8"))
+    data = json.loads((path.parents[1] / "database.json").read_text(encoding="utf-8"))
+    ai = SimulatedIndustryAI(
+        SampleDatabase(data["records"]),
+        Identity(**scene["recognised"]),
+        scene["fault_mark"],
+    )
+    return data["industry"], SimulatedGlasses(view, scene["question"]), ai
 
 
 if __name__ == "__main__":
     # Lets Vietnamese text print when Windows output is sent to a file.
     sys.stdout.reconfigure(encoding="utf-8")
-    names = sorted(folder.name for folder in INDUSTRIES.iterdir() if folder.is_dir())
+    scenes = find_scenes()
     parser = argparse.ArgumentParser()
-    parser.add_argument("industry", nargs="?", choices=names, default="appliances")
-    industry, glasses, ai = load_industry(INDUSTRIES / parser.parse_args().industry)
+    parser.add_argument("scene", nargs="?", choices=list(scenes), default="may-giat")
+    industry, glasses, ai = load_scene(scenes[parser.parse_args().scene])
     print("Bản mô phỏng: chưa có kính thật và chưa nhận dạng ảnh thật.")
     print(f"[Ngành]     {industry}")
-    ask_about_view(glasses, ai)
+    look_and_help(glasses, ai)
+    print(f"Mở tệp này để xem hình trước mắt người đeo: {glasses.path}")

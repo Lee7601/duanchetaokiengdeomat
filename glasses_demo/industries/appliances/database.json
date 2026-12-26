@@ -1,0 +1,51 @@
+{
+  "industry": "Sửa chữa thiết bị gia dụng",
+  "records": [
+    {
+      "item": "Máy giặt cửa trước",
+      "fault": "không xả nước",
+      "brand": "Hãng mẫu A",
+      "model": "MG-100",
+      "cause": "Nghi tắc bộ lọc, kẹt hoặc hỏng bơm xả.",
+      "steps": [
+        "Ngắt điện, xả nước, làm sạch bộ lọc.",
+        "Xem cánh bơm có kẹt không, quay thử.",
+        "Đo điện trở cuộn bơm, so tài liệu hãng.",
+        "Cuộn bơm đạt: kiểm tra dây và bo mạch."
+      ]
+    },
+    {
+      "item": "Tủ lạnh",
+      "fault": "kém lạnh, báo lỗi cảm biến",
+      "cause": "Nghi cảm biến nhiệt sai lệch hoặc bo mạch đọc sai.",
+      "steps": [
+        "Đọc mã lỗi, tra theo đúng đời máy.",
+        "Ngắt điện, đo điện trở cảm biến, so bảng.",
+        "Kiểm tra giắc cắm và dây về bo mạch.",
+        "Thay phần lỗi, xóa mã, theo dõi nhiệt độ."
+      ]
+    },
+    {
+      "item": "Tivi",
+      "fault": "khởi động lại liên tục",
+      "cause": "Nghi lỗi phần mềm hệ thống.",
+      "steps": [
+        "Rút hết thiết bị ngoài, khởi động lại.",
+        "Khôi phục cài đặt gốc nếu vào được menu.",
+        "Nạp phần mềm hãng, đúng đời máy.",
+        "Vẫn lỗi: kiểm tra nguồn và bo mạch."
+      ]
+    },
+    {
+      "item": "Quạt điện",
+      "fault": "dây nguồn nứt vỏ",
+      "cause": "Nguy cơ điện giật, chập và cháy.",
+      "steps": [
+        "Rút phích cắm, thử lại là đã hết điện.",
+        "Thay cả dây, đúng loại và tiết diện.",
+        "Kẹp chặt dây, nối chắc các đầu.",
+        "Đo thông mạch, cách điện rồi mới cấp điện."
+      ]
+    }
+  ]
+}

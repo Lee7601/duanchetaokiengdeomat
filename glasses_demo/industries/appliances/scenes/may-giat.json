@@ -1,0 +1,16 @@
+{
+  "question": "Kiểm tra bơm xả thế nào?",
+  "recognised": {
+    "item": "Máy giặt cửa trước",
+    "brand": "Hãng mẫu A",
+    "model": "MG-100",
+    "fault_part": "Phần cứng",
+    "fault_sign": "vận hành",
+    "fault": "không xả nước"
+  },
+  "fault_mark": {
+    "x": 210,
+    "y": 163,
+    "radius": 24
+  }
+}

@@ -1,16 +1,21 @@
-# Bản mô phỏng kính với AI theo từng ngành
+# Bản mô phỏng kính cho thợ sửa thiết bị gia dụng
 
-Người đeo nhìn vào một đồ vật và đặt câu hỏi. AI của ngành đang dùng tra cơ sở dữ
-liệu của ngành đó, rồi kính hiện ngay trước mắt một hình ảnh có đánh dấu, thông
-tin và hướng giải quyết.
+Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt hai bước:
+
+1. **Nhận diện:** thương hiệu, đời máy và tình trạng hỏng. Tình trạng gồm *loại lỗi*
+   (phần cứng, phần mềm, hoặc cả hai) và *dấu hiệu* (vận hành sai, hoặc thương tổn
+   nhìn thấy được). Nếu chưa đọc được thương hiệu hay đời máy, kính nhắc nhìn vào
+   tem máy.
+2. **Cách xử lý:** AI tra cơ sở dữ liệu theo kết quả bước 1, khoanh chỗ cần kiểm
+   tra và hiện các bước kỹ thuật cho thợ. Nếu không có hướng dẫn, kính nhắc tra tài
+   liệu của hãng.
 
 **Đây mới là mô phỏng.** Chưa có kính thật, chưa nhận dạng ảnh thật và chưa nối
-với cơ sở dữ liệu thật. Mọi hình ảnh, câu hỏi và câu trả lời đều là dữ liệu mẫu tự
-soạn, không dùng thay cho sách hướng dẫn của máy.
+với cơ sở dữ liệu thật. Thương hiệu và đời máy là tên bịa.
 
-Ngành đầu tiên là **sửa chữa thiết bị gia dụng**. Tình huống mẫu là máy giặt cửa
-trước không xả nước; các bước được tóm tắt từ
-[hướng dẫn của Samsung](https://www.samsung.com/vn/support/home-appliances/how-to-drain-the-washing-machine-in-emergency-cases/).
+**Các bước sửa là dữ liệu mẫu, chưa được thợ chuyên môn kiểm tra.** Chúng viết cho
+thợ có tay nghề, không dành cho người dùng tại nhà. Khi sửa thật, hãy theo tài liệu
+kỹ thuật của hãng.
 
 Đây là nền tảng riêng, không dùng phần mềm hay nền tảng của Meta. Giao diện chỉ
 tham khảo **Meta Ray-Ban Display**, mẫu kính có
@@ -24,11 +29,14 @@ Chỉ cần Python 3.9 trở lên. Tại thư mục gốc của kho mã, chạy:
 python glasses_demo/demo.py
 ```
 
-Để thấy cùng nền tảng đó chạy với ngành khác, ví dụ nông nghiệp:
+Lệnh trên chạy tình huống máy giặt. Thêm tên để xem tình huống khác:
 
-```bash
-python glasses_demo/demo.py farming
-```
+| Lệnh | Tình huống |
+| --- | --- |
+| `python glasses_demo/demo.py may-giat` | Máy giặt không xả nước: phần cứng, vận hành |
+| `python glasses_demo/demo.py tivi` | Tivi khởi động lại liên tục: phần mềm, vận hành |
+| `python glasses_demo/demo.py tu-lanh` | Tủ lạnh kém lạnh, báo lỗi cảm biến: cả hai, vận hành |
+| `python glasses_demo/demo.py quat-dien` | Quạt nứt vỏ dây nguồn: phần cứng, thương tổn, chưa đọc được đời máy |
 
 Trên Mac hoặc Linux, dùng `python3` nếu máy không tìm thấy `python`. Sau mỗi lần
 chạy, mở tệp `glasses_demo/wearer_view.html` bằng trình duyệt trên máy tính để
@@ -36,23 +44,24 @@ xem hình trước mắt người đeo.
 
 Chạy kiểm thử: `python glasses_demo/test_demo.py`
 
-## Nền tảng chung và phần của từng ngành
+## Thêm thiết bị hoặc ngành mới
 
-- **Nền tảng chung** (`demo.py`): kính, màn hình và luồng nhìn, hỏi, trả lời. Phần
-  này không đổi khi đổi ngành.
-- **Phần của từng ngành** (`industries/<tên ngành>/`): `data.json` là cơ sở dữ
-  liệu mẫu và `view.svg` là cảnh mẫu. Thêm một thư mục như vậy là có ngành mới,
-  không cần sửa `demo.py`.
+Không cần sửa `demo.py`:
+
+- **Thiết bị mới:** thêm hướng dẫn vào `industries/appliances/database.json`, rồi
+  thêm cảnh mẫu (`.json` và `.svg`) vào `industries/appliances/scenes/`. Hướng dẫn
+  không ghi `brand` hoặc `model` sẽ áp dụng cho mọi hãng hoặc mọi đời máy.
+- **Ngành mới:** thêm một thư mục trong `industries/` có cùng cấu trúc.
 
 Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `listen`,
-`show`), AI của ngành (`answer`) và cơ sở dữ liệu (`find`).
+`show`), AI của ngành (`identify`, `solve`) và cơ sở dữ liệu (`find`).
 
 ## Những chỗ còn đoán
 
 | Mục | Bản mô phỏng đang giả định |
 | --- | --- |
-| Tình huống đầu tiên | Máy giặt cửa trước không xả nước |
 | Phần cứng kính | Mẫu có sẵn, đặt làm theo thương hiệu riêng, có camera, micro và màn hình |
+| Cách đọc đời máy | Đọc chữ trên tem máy |
 | Cách hỏi | Bằng giọng nói, tiếng Việt |
 | Vị trí và độ lớn của màn hình | Nằm bên phải tầm nhìn; hình chỉ để minh họa |
 | Nhận dạng ảnh | Một mô hình AI trực tuyến đọc được hình ảnh |
