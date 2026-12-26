@@ -79,6 +79,16 @@ Thợ chỉ cần nhìn vào máy và nói "khám". Kính tự chụp, tự gử
 
 Theo [Qualcomm](https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/snapdragon-ar1-plus-gen-1-platform), chip AR1+ chạy được mô hình AI nhỏ ngay trên kính mà không cần điện thoại, và hỗ trợ camera 12 MP cùng Wi-Fi. Việc nhận dạng hỏng hóc ở mức của thợ có lẽ vẫn cần AI lớn hơn trên nền tảng **[ĐOÁN]**.
 
+### Nơi đặt thử (tra ngày 26/12/2026)
+
+Giá và tồn kho có thể đổi. Chưa đặt mua và chưa liên hệ nơi nào.
+
+| Nơi | Loại | Giá hoặc số lượng tối thiểu | Lưu ý |
+|---|---|---|---|
+| [Rokid Úc](https://rokidstore.com.au/products/rokid-glasses) | Mua lẻ để thử phần mềm | 699 AUD, gửi từ Sydney | Camera 12 MP, 49 g, [cho cài phần mềm riêng](https://extentos.com/docs/ecosystem/platforms/rokid). Màn hình chỉ có màu xanh lá |
+| RayNeo X3 Pro, [Mobileciti bán qua Kmart](https://www.kmart.com.au/product/rayneo-x3-pro-ai-+-ar-smart-glasses-(32gb4gb-microled-display)-black-110237152/) | Mua lẻ để thử hình màu | 1.698 AUD (trang lưu tháng 10/2026) | [Camera 12 MP, màn hình màu, 76 g](https://www.rayneo.com/products/x3-pro-ai-display-glasses). [Phải mở khóa mới cài được phần mềm riêng](https://extentos.com/docs/ecosystem/platforms/rayneo) |
+| [AmByte Tech](https://ambytetech.com/), Quảng Châu | Làm kính mang tên riêng | Mẫu M12: từ 200 chiếc, bán mẫu thử | M12 có camera và màn hình một mắt. Thông tin do công ty tự công bố |
+
 **Chưa rõ, cần hỏi nhà sản xuất:** START có nhận dự án nhỏ không, số lượng tối thiểu, giá, và có cho cài phần mềm riêng cùng dùng camera trực tiếp không.
 
 **Giới hạn:** camera chỉ thấy bề mặt. Hỏng bên trong vẫn cần lời khách kể và số đo.
