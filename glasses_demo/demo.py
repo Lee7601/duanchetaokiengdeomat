@@ -49,6 +49,7 @@ class Cause:
     name: str
     group: str  # "vận hành", "sử dụng" or "môi trường"
     percent: int
+    solution: str
 
 
 @dataclass(frozen=True)
@@ -85,7 +86,9 @@ class IndustryAI(Protocol):
 
     def diagnose(self, exam: Examination) -> list[Cause]: ...
 
-    def solve(self, picture: Picture, exam: Examination, question: str) -> Card: ...
+    def solve(
+        self, picture: Picture, exam: Examination, question: str
+    ) -> list[Card]: ...
 
 
 STYLE = """
@@ -181,7 +184,10 @@ def estimate_causes(causes: list[dict], findings: list[str]) -> list[Cause]:
     by_remainder = sorted(range(len(exact)), key=lambda i: percents[i] - exact[i])
     for index in by_remainder[: 100 - sum(percents)]:
         percents[index] += 1
-    result = [Cause(c["cause"], c["group"], p) for c, p in zip(causes, percents)]
+    result = [
+        Cause(cause["cause"], cause["group"], percent, cause["solution"])
+        for cause, percent in zip(causes, percents)
+    ]
     return sorted(result, key=lambda cause: -cause.percent)
 
 
@@ -199,19 +205,36 @@ class SimulatedIndustryAI:
         record = self.database.find(exam)
         return estimate_causes(record["causes"], exam.findings) if record else []
 
-    def solve(self, picture: Picture, exam: Examination, question: str) -> Card:
+    def solve(
+        self, picture: Picture, exam: Examination, question: str
+    ) -> list[Card]:
         ring = (
             f'<circle cx="{self.mark["x"]}" cy="{self.mark["y"]}" '
             f'r="{self.mark["radius"]}" fill="none" stroke="#ff9500" stroke-width="5"/>'
         )
         marked = Picture(picture.svg.replace("<!--mark-->", ring))
         record = self.database.find(exam)
-        text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
-        steps = []
-        if record:
-            text = f"Nghi nhất: {self.diagnose(exam)[0].name}."
-            steps = record["steps"]
-        return Card("Bước 3: Kiểm tra và sửa", marked, text, steps, True)
+        if record is None:
+            text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
+            return [Card("Bước 3: Giải pháp", marked, text, [], True)]
+        causes = self.diagnose(exam)
+        solutions = [f"{cause.solution} ({cause.percent}%)" for cause in causes]
+        return [
+            Card(
+                "Bước 3: Giải pháp",
+                marked,
+                "Theo thứ tự nguyên nhân nghi nhất:",
+                solutions,
+                True,
+            ),
+            Card(
+                "Bước 4: Các bước thực hiện",
+                marked,
+                f"Nghi nhất: {causes[0].name}.",
+                record["steps"],
+                True,
+            ),
+        ]
 
 
 def examination_card(picture: Picture, exam: Examination) -> Card:
@@ -253,7 +276,8 @@ def look_and_help(glasses: Glasses, ai: IndustryAI) -> None:
     glasses.show(diagnosis_card(picture, ai.diagnose(exam)))
     question = glasses.listen()
     print(f"[Câu hỏi]   {question}")
-    glasses.show(ai.solve(picture, exam, question))
+    for card in ai.solve(picture, exam, question):
+        glasses.show(card)
 
 
 def find_scenes() -> dict[str, Path]:

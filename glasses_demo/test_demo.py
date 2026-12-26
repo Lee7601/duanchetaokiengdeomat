@@ -43,11 +43,11 @@ class FakeAI:
         return FAN
 
     def diagnose(self, exam):
-        return [Cause("Bent cord", "use", 100)]
+        return [Cause("Bent cord", "use", 100, "Replace cord")]
 
     def solve(self, picture, exam, question):
         self.received = (picture, exam, question)
-        return self.reply
+        return [self.reply]
 
 
 class DemoTest(unittest.TestCase):
@@ -74,16 +74,22 @@ class DemoTest(unittest.TestCase):
 
     def test_unknown_fault_points_to_the_maker_documents(self):
         ai = SimulatedIndustryAI(SampleDatabase([]), FAN, {"x": 1, "y": 1, "radius": 1})
-        card = ai.solve(VIEW, FAN, "?")
+        [card] = ai.solve(VIEW, FAN, "?")
         self.assertIn("tài liệu của hãng", card.text)
         self.assertEqual(card.items, [])
         self.assertEqual(ai.diagnose(FAN), [])
 
     def test_findings_change_the_estimate_and_it_adds_up_to_100(self):
         causes = [
-            {"cause": "A", "group": "use", "weight": 1},
-            {"cause": "B", "group": "use", "weight": 1, "findings": {"Dry": 4}},
-            {"cause": "C", "group": "use", "weight": 1},
+            {"cause": "A", "solution": "", "group": "use", "weight": 1},
+            {
+                "cause": "B",
+                "solution": "",
+                "group": "use",
+                "weight": 1,
+                "findings": {"Dry": 4},
+            },
+            {"cause": "C", "solution": "", "group": "use", "weight": 1},
         ]
         before = estimate_causes(causes, [])
         after = estimate_causes(causes, ["Dry"])
@@ -102,8 +108,11 @@ class DemoTest(unittest.TestCase):
                 record = ai.database.find(ai.recognised)
                 self.assertIsNotNone(record)
                 causes = [cause["cause"] for cause in record["causes"]]
-                for text in [ai.recognised.fault, *causes, *record["steps"]]:
+                solutions = [cause["solution"] for cause in record["causes"]]
+                expected = [ai.recognised.fault, *causes, *solutions, *record["steps"]]
+                for text in expected:
                     self.assertIn(escape(text), page)
+                self.assertLess(page.index("Bước 3: Giải pháp"), page.index("Bước 4: "))
                 self.assertIn('stroke="#ff9500"', page)
                 # A misspelt finding would silently leave the estimate unchanged.
                 used = {f for cause in record["causes"] for f in cause.get("findings", {})}

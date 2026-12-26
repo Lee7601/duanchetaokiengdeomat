@@ -1,14 +1,16 @@
 # Bản mô phỏng kính cho thợ sửa thiết bị gia dụng
 
-Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt ba bước:
+Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt bốn bước:
 
 1. **Khám ban đầu:** thương hiệu, đời máy, loại lỗi (phần cứng, phần mềm, hoặc cả
    hai), dấu hiệu (vận hành sai, hoặc thương tổn nhìn thấy được) và các kết quả
    khám. Nếu chưa đọc được thương hiệu hay đời máy, kính nhắc xem tem máy.
 2. **Phỏng đoán nguyên nhân:** AI tra cơ sở dữ liệu và xếp các nguyên nhân theo phần
    trăm. Mỗi nguyên nhân thuộc một nhóm: vận hành, sử dụng, hoặc môi trường.
-3. **Kiểm tra và sửa:** hình khoanh chỗ cần kiểm tra và các bước kỹ thuật cho thợ.
-   Nếu không có hướng dẫn, kính nhắc tra tài liệu của hãng.
+3. **Giải pháp:** mỗi nguyên nhân có một giải pháp, xếp từ khả năng cao xuống thấp,
+   kèm hình khoanh chỗ cần kiểm tra. Nếu chưa có dữ liệu, kính nhắc tra tài liệu
+   của hãng.
+4. **Các bước thực hiện:** các bước kiểm tra và sửa cho thợ làm theo.
 
 **Đây mới là mô phỏng.** Chưa có kính thật, chưa nhận dạng ảnh thật và chưa nối
 với cơ sở dữ liệu thật. Thương hiệu và đời máy là tên bịa.
