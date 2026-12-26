@@ -26,6 +26,8 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Ngành đầu tiên:** sửa chữa thiết bị gia dụng, hướng tới **tất cả thiết bị trong một gia đình**.
 
+**Người đeo:** thợ sửa chữa. Nguyên tắc là kiến thức phải ở mức sâu nhất, dành cho thợ: sơ đồ mạch, thông số đo, mã lỗi, quy trình tháo lắp và mã linh kiện **[ĐOÁN danh mục]**.
+
 **Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Hướng dẫn sửa từng bước là phần tiếp theo.
 
 **Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng. Kính Meta chỉ để tham khảo trải nghiệm.
@@ -38,7 +40,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 | Điện thoại **[ĐOÁN]** | Chuyển ảnh, câu hỏi và câu trả lời giữa kính và nền tảng |
 | Nền tảng chung | Chọn đúng AI của ngành, quản lý việc cài thêm ngành mới |
 | AI từng ngành | Nhận dạng vật, trả lời và đề xuất hướng giải quyết |
-| Cơ sở dữ liệu ngành | Với đồ gia dụng: tài liệu sửa chữa theo hãng và mẫu máy, mã lỗi, ảnh linh kiện **[ĐOÁN]** |
+| Cơ sở dữ liệu ngành | Với đồ gia dụng: tài liệu kỹ thuật cho thợ theo hãng và đời máy, sơ đồ mạch, mã lỗi, ảnh và mã linh kiện **[ĐOÁN]** |
 | Kết nối IoT | Lấy thêm số đo từ thiết bị, ví dụ ổ cắm thông minh đo dòng điện của máy **[ĐOÁN]** |
 
 ## Bản vẽ
@@ -91,11 +93,11 @@ Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong 
 - Nêu được dấu hiệu khi vận hành, thương tổn nhìn thấy, và loại hỏng: phần cứng, phần mềm hoặc cả hai.
 - Kết quả hiện trước mắt trong vòng 10 giây.
 - Khi không chắc, kính nói rõ và hỏi thêm thay vì đoán.
-- **An toàn:** nhắc ngắt điện, nước hoặc gas trước khi chạm vào máy. Việc nguy hiểm, như phần điện áp cao của lò vi sóng hoặc đường gas, thì kính khuyên gọi thợ chuyên môn.
+- **An toàn:** nhắc ngắt điện, nước hoặc gas và đo lại cho chắc trước khi tháo máy. Với phần điện áp cao, đường gas hoặc môi chất lạnh, kính cảnh báo rõ và nhắc rằng việc đó có thể cần chứng chỉ riêng.
 
 Đích đến là mọi thiết bị trong nhà. Để thử sớm, nên bắt đầu với vài loại phổ biến như máy giặt, tủ lạnh và máy lạnh, rồi thêm dần **[ĐOÁN]**.
 
 ## Câu hỏi cho chủ dự án
 
-1. Ai sẽ đeo kính: thợ sửa chữa hay người dùng tại nhà?
-2. Bạn đã có tài liệu sửa chữa, ảnh nhãn máy hoặc dữ liệu nào chưa?
+1. Bạn đã có tài liệu kỹ thuật, ảnh nhãn máy hoặc dữ liệu sửa chữa nào chưa?
+2. Tên riêng của kính là gì?
