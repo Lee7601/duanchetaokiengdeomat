@@ -32,6 +32,16 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 | Thiết bị IoT | Bo mạch ESP32 và cảm biến nhiệt độ BME280 **[ĐOÁN]** | Có [hướng dẫn từng bước](https://randomnerdtutorials.com/esp32-web-server-with-bme280/) để xem số đo qua Wi-Fi |
 | Cầu nối | Ứng dụng chạy trên điện thoại | Với kính G2, ứng dụng chạy trên điện thoại, còn kính là màn hình |
 
+## Bản vẽ
+
+![Bản vẽ 2D: sơ đồ kết nối, mặt trước và mặt bên của kính](docs/ban-ve/ban-ve-2d.svg)
+
+![Phối cảnh 3D: cảm biến gửi nhiệt độ qua điện thoại sang kính](docs/ban-ve/phoi-canh-3d.png)
+
+Mở [mô hình 3D](docs/ban-ve/mo-hinh-3d.stl) ngay trên GitHub để xoay và phóng to.
+
+Cỡ kính lấy theo [số đo hãng công bố cho G2 B](https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specs). Mẫu kính, dáng gọng, điện thoại và bo mạch là **[ĐOÁN]**. Chữ trên tròng kính vẽ hướng ra ngoài cho dễ thấy; thực tế người đeo mới là người đọc.
+
 ## Cách kết nối
 
 ```text

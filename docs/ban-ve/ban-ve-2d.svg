@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#8a2f1d"/></marker><marker id="W" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1769aa"/></marker><marker id="B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a8f3c"/></marker></defs><rect width="1200" height="640" fill="#fff"/><text x="600" y="42" font-size="26" text-anchor="middle" fill="#1d2730" font-weight="bold">Bản vẽ 2D: kính hiện nhiệt độ phòng</text>
+<text x="40" y="88" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">A. Sơ đồ kết nối</text>
+<rect x="60" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="195" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Cảm biến + ESP32</text>
+<text x="195" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >đo nhiệt độ phòng</text>
+<text x="195" y="206" font-size="16" text-anchor="middle" fill="#46525d" >[ĐOÁN thiết bị]</text>
+<rect x="465" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="600" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Điện thoại</text>
+<text x="600" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >ứng dụng cầu nối</text>
+<text x="600" y="206" font-size="16" text-anchor="middle" fill="#46525d" >lấy số đo, gửi sang kính</text>
+<rect x="870" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="1005" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Kính</text>
+<text x="1005" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >hiện “27,5 °C”</text>
+<text x="1005" y="206" font-size="16" text-anchor="middle" fill="#46525d" >[ĐOÁN mẫu kính]</text>
+<line x1="338" y1="170" x2="452" y2="170" stroke="#1769aa" stroke-width="4" marker-end="url(#W)"/>
+<text x="397" y="155" font-size="17" text-anchor="middle" fill="#1769aa" font-weight="bold">Wi-Fi</text>
+<line x1="743" y1="170" x2="857" y2="170" stroke="#0a8f3c" stroke-width="4" marker-end="url(#B)"/>
+<text x="802" y="155" font-size="17" text-anchor="middle" fill="#0a8f3c" font-weight="bold">Bluetooth</text>
+<text x="397" y="200" font-size="15" text-anchor="middle" fill="#46525d" >[ĐOÁN]</text>
+<text x="40" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">B. Mặt trước (mm)</text>
+<rect x="129.45" y="379.81" width="141.70000000000002" height="120.38" rx="42" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<rect x="135.95" y="386.31" width="128.70000000000002" height="107.38" rx="36" fill="#e6f3f8" stroke="#1d2730" stroke-width="2"/>
+<rect x="117.35999999999999" y="402" width="14.090000000000003" height="24" rx="3" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<text x="200.3" y="432" font-size="13" text-anchor="middle" fill="#08722f" >Phòng khách</text>
+<text x="200.3" y="458" font-size="21" text-anchor="middle" fill="#08722f" font-weight="bold">27,5 °C</text>
+<rect x="308.84999999999997" y="379.81" width="141.70000000000002" height="120.38" rx="42" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<rect x="315.34999999999997" y="386.31" width="128.70000000000002" height="107.38" rx="36" fill="#e6f3f8" stroke="#1d2730" stroke-width="2"/>
+<rect x="448.55" y="402" width="14.090000000000003" height="24" rx="3" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<text x="379.7" y="432" font-size="13" text-anchor="middle" fill="#08722f" >Phòng khách</text>
+<text x="379.7" y="458" font-size="21" text-anchor="middle" fill="#08722f" font-weight="bold">27,5 °C</text>
+<rect x="271.15" y="415" width="37.7" height="12" rx="3" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<line x1="117.35999999999999" y1="400" x2="117.35999999999999" y2="341.81" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="462.64" y1="400" x2="462.64" y2="341.81" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="117.35999999999999" y1="347.81" x2="462.64" y2="347.81" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="290" y="339.81" font-size="16" text-anchor="middle" fill="#8a2f1d" >132,8 (bản lề đến bản lề)</text>
+<line x1="135.95" y1="450" x2="135.95" y2="531.69" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="264.65000000000003" y1="450" x2="264.65000000000003" y2="531.69" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="315.34999999999997" y1="450" x2="315.34999999999997" y2="531.69" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="135.95" y1="525.69" x2="264.65000000000003" y2="525.69" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="200.3" y="547.69" font-size="16" text-anchor="middle" fill="#8a2f1d" >49,5</text>
+<line x1="264.65000000000003" y1="525.69" x2="315.34999999999997" y2="525.69" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="290" y="547.69" font-size="16" text-anchor="middle" fill="#8a2f1d" >19,5</text>
+<line x1="379.7" y1="386.31" x2="494.64" y2="386.31" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="379.7" y1="493.69" x2="494.64" y2="493.69" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="488.64" y1="386.31" x2="488.64" y2="493.69" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="496.64" y="446" font-size="16" text-anchor="start" fill="#8a2f1d" >41,3</text>
+<text x="650" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">C. Mặt bên (mm)</text>
+<rect x="700" y="379.81" width="14" height="120.38" rx="6" fill="#39414b" stroke="#1d2730" stroke-width="2"/>
+<path d="M710 405 H965 Q995 406 1010 426 L1071.14 486 L1057.14 494 L993 438 Q980 423 960 423 H710 Z" fill="#39414b"/>
+<line x1="710" y1="402" x2="710" y2="341.81" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="1071.14" y1="482" x2="1071.14" y2="341.81" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="710" y1="347.81" x2="1071.14" y2="347.81" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="890.57" y="339.81" font-size="16" text-anchor="middle" fill="#8a2f1d" >138,9 (càng kính)</text>
+<text x="40" y="610" font-size="16" text-anchor="start" fill="#46525d" >Số đo: Even Realities công bố cho kính G2 B. Mẫu kính là [ĐOÁN]; dáng gọng, độ dày và vị trí chữ chỉ để minh họa.</text></svg>
