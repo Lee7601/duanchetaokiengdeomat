@@ -95,11 +95,17 @@ Theo [Qualcomm](https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/sna
 | Khối lượng | 49 g | 76 g |
 | Màn hình | Chỉ màu xanh lá, 480 x 400 | Nhiều màu, 640 x 480 |
 
-Rokid được chọn vì pin, khối lượng và giá. Điểm yếu là không hiện được màu, nên màu dây điện phải ghi bằng chữ, và ảnh y khoa phải xem trên màn hình khác. Cả hai mẫu đều chưa đạt mức 600 x 600 điểm ảnh, và pin khi dùng liên tục chưa đạt 4 giờ, theo bảng tiêu chuẩn bên dưới.
+**Màu trên màn hình, theo ý chủ dự án:** phần nhận diện hiện được nhiều màu, phần đề xuất dùng màu xanh lá để dễ nhìn ngoài trời.
+
+- Camera luôn chụp ảnh màu, nên AI vẫn phân biệt được màu dây, vết cháy hay rỉ sét, kể cả khi màn hình chỉ có màu xanh lá.
+- Cảnh báo phải có chữ "CHÚ Ý", không chỉ dựa vào màu.
+- Ngoài trời, độ sáng của màn hình cũng quan trọng như màu chữ. Phải thử dưới nắng.
+
+Rokid được chọn để thử vì pin, khối lượng và giá, và màn hình xanh lá của mẫu này thử được ngay phần đề xuất. Mẫu này không hiện được phần nhận diện nhiều màu, nên kính đặt làm riêng phải có màn hình màu. Cả hai mẫu đều chưa đạt mức 600 x 600 điểm ảnh, và pin khi dùng liên tục chưa đạt 4 giờ, theo bảng tiêu chuẩn bên dưới.
 
 **Cách dùng cơ sở dữ liệu:** kính gửi câu hỏi đến nền tảng chung, nền tảng kiểm tra quyền rồi mới lấy dữ liệu của ngành. Kính không giữ khóa vào cơ sở dữ liệu. Nhờ vậy, khi chuyển sang kính mang tên riêng, dữ liệu và phần mềm ngành vẫn giữ nguyên, chỉ phải chỉnh phần chạy trên kính.
 
-**Phải thử trước khi mua thêm:** phần mềm trên kính Rokid tự gọi được nền tảng qua Wi-Fi hay phải qua điện thoại, camera có đọc rõ nhãn máy ở 20 đến 50 cm không, và pin được bao lâu khi khám liên tục.
+**Phải thử trước khi mua thêm:** phần mềm trên kính Rokid tự gọi được nền tảng qua Wi-Fi hay phải qua điện thoại, camera có đọc rõ nhãn máy ở 20 đến 50 cm không, pin được bao lâu khi khám liên tục, và chữ xanh lá có đọc được dưới nắng không.
 
 ### Nơi đặt thử (tra ngày 26/12/2026)
 
@@ -122,7 +128,8 @@ Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
 | Hạng mục | Yêu cầu đề xuất |
 |---|---|
 | Quyền cài phần mềm | Được cài phần mềm riêng, được dùng camera, micro và màn hình. **Đây là điều kiện bắt buộc** |
-| Màn hình | Hiện được hình màu và chữ, ít nhất 600 x 600 điểm ảnh |
+| Màn hình | Hiện được nhiều màu cho phần nhận diện. Chữ và hình đề xuất dùng **màu xanh lá** để dễ nhìn ngoài trời. Ít nhất 600 x 600 điểm ảnh |
+| Độ sáng | Đọc được chữ dưới nắng, có tự chỉnh sáng. Con số cụ thể xác định sau khi thử ngoài trời |
 | Camera | Ít nhất 12 MP, chụp rõ ở khoảng cách 20 đến 50 cm để đọc được nhãn máy và mã lỗi, có đèn báo khi đang chụp |
 | Ánh sáng | Có đèn chiếu, chụp được ở góc tối phía sau hoặc bên trong máy |
 | Ra lệnh | Bằng giọng nói tiếng Việt, vì hai tay đang bận sửa. Có micro và loa |
