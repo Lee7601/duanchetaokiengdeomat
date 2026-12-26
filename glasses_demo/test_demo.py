@@ -7,17 +7,19 @@ from pathlib import Path
 
 from demo import (
     Card,
-    Identity,
+    Cause,
+    Examination,
     Picture,
     SampleDatabase,
     SimulatedIndustryAI,
+    estimate_causes,
     find_scenes,
     load_scene,
     look_and_help,
 )
 
 VIEW = Picture("<svg>view</svg>")
-FAN = Identity("Fan", "Brand", None, "Hardware", "damage", "cord")
+FAN = Examination("Fan", "Brand", None, "Hardware", "damage", "cord", ["Dry"])
 
 
 class FakeGlasses:
@@ -37,31 +39,36 @@ class FakeGlasses:
 class FakeAI:
     reply = Card("Fix", VIEW, "Cause", ["Step"], True)
 
-    def identify(self, picture):
+    def examine(self, picture):
         return FAN
 
-    def solve(self, picture, identity, question):
-        self.received = (picture, identity, question)
+    def diagnose(self, exam):
+        return [Cause("Bent cord", "use", 100)]
+
+    def solve(self, picture, exam, question):
+        self.received = (picture, exam, question)
         return self.reply
 
 
 class DemoTest(unittest.TestCase):
-    def test_identity_is_shown_before_the_fix(self):
+    def test_examination_and_causes_are_shown_before_the_fix(self):
         glasses, ai = FakeGlasses(), FakeAI()
         with contextlib.redirect_stdout(io.StringIO()):
             look_and_help(glasses, ai)
-        first, second = glasses.shown
+        first, second, third = glasses.shown
         self.assertIn("Thương hiệu: Brand", first.items)
-        self.assertIn("Đời máy: chưa đọc được, hãy nhìn vào tem máy", first.items)
+        self.assertIn("Đời máy: chưa đọc được, xem tem máy", first.items)
         self.assertIn("Loại lỗi: Hardware", first.items)
         self.assertIn("Dấu hiệu: damage, cord", first.items)
-        self.assertEqual(second, FakeAI.reply)
+        self.assertIn("Khám: Dry", first.items)
+        self.assertEqual(second.items, ["100% Bent cord (use)"])
+        self.assertEqual(third, FakeAI.reply)
         self.assertEqual(ai.received, (VIEW, FAN, "What is this?"))
 
     def test_record_for_one_model_is_not_used_for_another(self):
         record = {"item": "Fan", "fault": "cord", "brand": "Brand", "model": "X1"}
         database = SampleDatabase([record])
-        right_model = Identity("Fan", "Brand", "X1", "Hardware", "damage", "cord")
+        right_model = Examination("Fan", "Brand", "X1", "Hardware", "damage", "cord", ["Dry"])
         self.assertIs(database.find(right_model), record)
         self.assertIsNone(database.find(FAN))
 
@@ -70,6 +77,19 @@ class DemoTest(unittest.TestCase):
         card = ai.solve(VIEW, FAN, "?")
         self.assertIn("tài liệu của hãng", card.text)
         self.assertEqual(card.items, [])
+        self.assertEqual(ai.diagnose(FAN), [])
+
+    def test_findings_change_the_estimate_and_it_adds_up_to_100(self):
+        causes = [
+            {"cause": "A", "group": "use", "weight": 1},
+            {"cause": "B", "group": "use", "weight": 1, "findings": {"Dry": 4}},
+            {"cause": "C", "group": "use", "weight": 1},
+        ]
+        before = estimate_causes(causes, [])
+        after = estimate_causes(causes, ["Dry"])
+        self.assertEqual([cause.percent for cause in before], [34, 33, 33])
+        self.assertEqual((after[0].name, after[0].percent), ("B", 67))
+        self.assertEqual(sum(cause.percent for cause in after), 100)
 
     def test_every_scene_has_a_fix_in_its_own_database(self):
         for name, scene in find_scenes().items():
@@ -81,9 +101,13 @@ class DemoTest(unittest.TestCase):
                 page = glasses.path.read_text(encoding="utf-8")
                 record = ai.database.find(ai.recognised)
                 self.assertIsNotNone(record)
-                for text in [ai.recognised.fault, record["cause"], *record["steps"]]:
+                causes = [cause["cause"] for cause in record["causes"]]
+                for text in [ai.recognised.fault, *causes, *record["steps"]]:
                     self.assertIn(escape(text), page)
                 self.assertIn('stroke="#ff9500"', page)
+                # A misspelt finding would silently leave the estimate unchanged.
+                used = {f for cause in record["causes"] for f in cause.get("findings", {})}
+                self.assertEqual(used, set(ai.recognised.findings))
 
     def test_scenes_cover_hardware_software_and_both(self):
         parts = {load_scene(s)[2].recognised.fault_part for s in find_scenes().values()}

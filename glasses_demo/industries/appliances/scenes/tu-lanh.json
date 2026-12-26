@@ -6,7 +6,11 @@
     "model": "TL-250",
     "fault_part": "Phần cứng và phần mềm",
     "fault_sign": "vận hành",
-    "fault": "kém lạnh, báo lỗi cảm biến"
+    "fault": "kém lạnh, báo lỗi cảm biến",
+    "findings": [
+      "Điện trở cảm biến lệch bảng",
+      "Chỗ đặt tủ ẩm"
+    ]
   },
   "fault_mark": {
     "x": 191,

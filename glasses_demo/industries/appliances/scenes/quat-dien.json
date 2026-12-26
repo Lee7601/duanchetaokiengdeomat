@@ -6,7 +6,11 @@
     "model": null,
     "fault_part": "Phần cứng",
     "fault_sign": "thương tổn",
-    "fault": "dây nguồn nứt vỏ"
+    "fault": "dây nguồn nứt vỏ",
+    "findings": [
+      "Nứt ở chỗ dây hay gập",
+      "Vỏ dây khô, giòn"
+    ]
   },
   "fault_mark": {
     "x": 232,

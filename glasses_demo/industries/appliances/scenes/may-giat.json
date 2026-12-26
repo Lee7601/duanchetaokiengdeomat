@@ -6,7 +6,11 @@
     "model": "MG-100",
     "fault_part": "Phần cứng",
     "fault_sign": "vận hành",
-    "fault": "không xả nước"
+    "fault": "không xả nước",
+    "findings": [
+      "Bơm kêu ù, không đẩy nước",
+      "Nắp lọc nhiều xơ vải"
+    ]
   },
   "fault_mark": {
     "x": 210,

@@ -6,7 +6,11 @@
     "model": "TV-43",
     "fault_part": "Phần mềm",
     "fault_sign": "vận hành",
-    "fault": "khởi động lại liên tục"
+    "fault": "khởi động lại liên tục",
+    "findings": [
+      "Lỗi có sau khi cập nhật",
+      "Điện áp nguồn ổn định"
+    ]
   },
   "fault_mark": {
     "x": 162,

@@ -1,11 +1,12 @@
-"""Simulated glasses that identify an appliance, then guide a technician.
+"""Simulated glasses that examine an appliance, estimate causes, then guide the fix.
 
 Run from the repository root:  python glasses_demo/demo.py [scene]
 
 Glasses, cards and look_and_help() are the shared platform. Each folder in
 industries/ is one industry: a small sample database and some drawn scenes.
 Nothing here recognises images: the simulated AI is told what each scene holds,
-then looks the fix up in its industry's database.
+then works from its industry's database. The percentages come from made-up
+weights, not from real repair records.
 
 The platform is our own and uses nothing from Meta. The Meta Ray-Ban Display is
 only a reference for the interface: a camera and a 600x600 pixel display on the
@@ -30,7 +31,7 @@ class Picture:
 
 
 @dataclass(frozen=True)
-class Identity:
+class Examination:
     """What the first step finds out. None means it could not be read."""
 
     item: str
@@ -39,6 +40,15 @@ class Identity:
     fault_part: str  # "Phần cứng", "Phần mềm" or "Phần cứng và phần mềm"
     fault_sign: str  # "vận hành" (how it runs) or "thương tổn" (visible damage)
     fault: str
+    # GUESS: the technician's measurements and observations, spoken or typed in.
+    findings: list[str]
+
+
+@dataclass(frozen=True)
+class Cause:
+    name: str
+    group: str  # "vận hành", "sử dụng" or "môi trường"
+    percent: int
 
 
 @dataclass(frozen=True)
@@ -65,15 +75,17 @@ class Glasses(Protocol):
 class Database(Protocol):
     """Any industry database that can look up a fix. None means not found."""
 
-    def find(self, identity: Identity) -> Optional[dict]: ...
+    def find(self, exam: Examination) -> Optional[dict]: ...
 
 
 class IndustryAI(Protocol):
     """An AI for one industry."""
 
-    def identify(self, picture: Picture) -> Identity: ...
+    def examine(self, picture: Picture) -> Examination: ...
 
-    def solve(self, picture: Picture, identity: Identity, question: str) -> Card: ...
+    def diagnose(self, exam: Examination) -> list[Cause]: ...
+
+    def solve(self, picture: Picture, exam: Examination, question: str) -> Card: ...
 
 
 STYLE = """
@@ -81,10 +93,10 @@ body { margin: 0; background: #fff; color: #1c2430; font: 24px/1.35 system-ui, s
 .view { position: relative; width: 1400px; height: 720px; overflow: hidden }
 .view > svg { position: absolute; left: -140px; top: 0; height: 640px; overflow: visible }
 .display { position: absolute; right: 40px; top: 60px; width: 600px; height: 600px;
-           box-sizing: border-box; padding: 24px; overflow: hidden;
+           box-sizing: border-box; padding: 20px 24px; overflow: hidden;
            border-radius: 28px; background: #10151ce6; color: #fff }
-.display svg { display: block; height: 230px; margin: 12px auto 0; border-radius: 16px }
-.display p { margin: 12px 0 4px } .display ol, .display ul { margin: 0; padding-left: 32px }
+.display svg { display: block; height: 190px; margin: 10px auto 0; border-radius: 16px }
+.display p { margin: 10px 0 4px } .display ol, .display ul { margin: 0; padding-left: 32px }
 .note { margin: 16px 40px }
 """
 
@@ -139,68 +151,109 @@ class SampleDatabase:
     def __init__(self, records: list[dict]) -> None:
         self.records = records
 
-    def find(self, identity: Identity) -> Optional[dict]:
+    def find(self, exam: Examination) -> Optional[dict]:
         for record in self.records:
             # A record without a brand or model applies to all of them.
             if (
-                record["item"] == identity.item
-                and record["fault"] == identity.fault
-                and record.get("brand") in (None, identity.brand)
-                and record.get("model") in (None, identity.model)
+                record["item"] == exam.item
+                and record["fault"] == exam.fault
+                and record.get("brand") in (None, exam.brand)
+                and record.get("model") in (None, exam.model)
             ):
                 return record
         return None
 
 
+def estimate_causes(causes: list[dict], findings: list[str]) -> list[Cause]:
+    """Turn weights into percentages that add up to 100, most likely first.
+
+    Each finding multiplies the weight of the causes it speaks for or against.
+    """
+    scores = []
+    for cause in causes:
+        score = cause["weight"]
+        for finding in findings:
+            score *= cause.get("findings", {}).get(finding, 1)
+        scores.append(score)
+    exact = [100 * score / sum(scores) for score in scores]
+    percents = [int(value) for value in exact]
+    # Rounding down loses a few points; give them to the largest remainders.
+    by_remainder = sorted(range(len(exact)), key=lambda i: percents[i] - exact[i])
+    for index in by_remainder[: 100 - sum(percents)]:
+        percents[index] += 1
+    result = [Cause(c["cause"], c["group"], p) for c, p in zip(causes, percents)]
+    return sorted(result, key=lambda cause: -cause.percent)
+
+
 class SimulatedIndustryAI:
     # GUESS: the real one would be an online AI model that can read images.
-    def __init__(self, database: Database, recognised: Identity, mark: dict) -> None:
+    def __init__(self, database: Database, recognised: Examination, mark: dict) -> None:
         self.database = database
         self.recognised = recognised
         self.mark = mark
 
-    def identify(self, picture: Picture) -> Identity:
+    def examine(self, picture: Picture) -> Examination:
         return self.recognised
 
-    def solve(self, picture: Picture, identity: Identity, question: str) -> Card:
+    def diagnose(self, exam: Examination) -> list[Cause]:
+        record = self.database.find(exam)
+        return estimate_causes(record["causes"], exam.findings) if record else []
+
+    def solve(self, picture: Picture, exam: Examination, question: str) -> Card:
         ring = (
             f'<circle cx="{self.mark["x"]}" cy="{self.mark["y"]}" '
             f'r="{self.mark["radius"]}" fill="none" stroke="#ff9500" stroke-width="5"/>'
         )
         marked = Picture(picture.svg.replace("<!--mark-->", ring))
-        record = self.database.find(identity)
-        if record is None:
-            text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
-            return Card("Bước 2: Cách xử lý", marked, text, [], True)
-        return Card("Bước 2: Cách xử lý", marked, record["cause"], record["steps"], True)
+        record = self.database.find(exam)
+        text = "Chưa có hướng dẫn cho lỗi này. Hãy tra tài liệu của hãng."
+        steps = []
+        if record:
+            text = f"Nghi nhất: {self.diagnose(exam)[0].name}."
+            steps = record["steps"]
+        return Card("Bước 3: Kiểm tra và sửa", marked, text, steps, True)
 
 
-def identity_card(picture: Picture, identity: Identity) -> Card:
-    unread = "chưa đọc được, hãy nhìn vào tem máy"
+def examination_card(picture: Picture, exam: Examination) -> Card:
+    unread = "chưa đọc được, xem tem máy"
     return Card(
-        "Bước 1: Nhận diện",
+        "Bước 1: Khám ban đầu",
         picture,
-        identity.item,
+        exam.item,
         [
-            f"Thương hiệu: {identity.brand or unread}",
-            f"Đời máy: {identity.model or unread}",
-            f"Loại lỗi: {identity.fault_part}",
-            f"Dấu hiệu: {identity.fault_sign}, {identity.fault}",
+            f"Thương hiệu: {exam.brand or unread}",
+            f"Đời máy: {exam.model or unread}",
+            f"Loại lỗi: {exam.fault_part}",
+            f"Dấu hiệu: {exam.fault_sign}, {exam.fault}",
+            *(f"Khám: {finding}" for finding in exam.findings),
         ],
         False,
     )
 
 
+def diagnosis_card(picture: Picture, causes: list[Cause]) -> Card:
+    return Card(
+        "Bước 2: Phỏng đoán nguyên nhân",
+        picture,
+        "Phần trăm là số mẫu, chưa có số liệu thật."
+        if causes
+        else "Chưa đủ dữ liệu để phỏng đoán.",
+        [f"{cause.percent}% {cause.name} ({cause.group})" for cause in causes],
+        False,
+    )
+
+
 def look_and_help(glasses: Glasses, ai: IndustryAI) -> None:
-    """Identify what the glasses see, then answer one question about it."""
+    """Examine what the glasses see, estimate causes, then answer a question."""
     # GUESS: direct function calls stand in for the real links, probably
     # glasses -> phone app -> AI service and back. No network is used here.
     picture = glasses.take_picture()
-    identity = ai.identify(picture)
-    glasses.show(identity_card(picture, identity))
+    exam = ai.examine(picture)
+    glasses.show(examination_card(picture, exam))
+    glasses.show(diagnosis_card(picture, ai.diagnose(exam)))
     question = glasses.listen()
     print(f"[Câu hỏi]   {question}")
-    glasses.show(ai.solve(picture, identity, question))
+    glasses.show(ai.solve(picture, exam, question))
 
 
 def find_scenes() -> dict[str, Path]:
@@ -214,7 +267,7 @@ def load_scene(path: Path) -> tuple[str, SimulatedGlasses, SimulatedIndustryAI]:
     data = json.loads((path.parents[1] / "database.json").read_text(encoding="utf-8"))
     ai = SimulatedIndustryAI(
         SampleDatabase(data["records"]),
-        Identity(**scene["recognised"]),
+        Examination(**scene["recognised"]),
         scene["fault_mark"],
     )
     return data["industry"], SimulatedGlasses(view, scene["question"]), ai

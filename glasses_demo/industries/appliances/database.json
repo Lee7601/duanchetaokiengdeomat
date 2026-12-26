@@ -1,12 +1,40 @@
 {
   "industry": "Sửa chữa thiết bị gia dụng",
+  "note": "Dữ liệu mẫu. Trọng số (weight, findings) là số bịa, chưa dựa trên số liệu sửa chữa thật.",
   "records": [
     {
       "item": "Máy giặt cửa trước",
       "fault": "không xả nước",
       "brand": "Hãng mẫu A",
       "model": "MG-100",
-      "cause": "Nghi tắc bộ lọc, kẹt hoặc hỏng bơm xả.",
+      "causes": [
+        {
+          "cause": "Bộ lọc bơm xả tắc xơ vải",
+          "group": "sử dụng",
+          "weight": 4,
+          "findings": {
+            "Nắp lọc nhiều xơ vải": 3
+          }
+        },
+        {
+          "cause": "Vật lạ kẹt cánh bơm",
+          "group": "sử dụng",
+          "weight": 2,
+          "findings": {
+            "Bơm kêu ù, không đẩy nước": 3
+          }
+        },
+        {
+          "cause": "Cuộn bơm xả hỏng",
+          "group": "vận hành",
+          "weight": 2
+        },
+        {
+          "cause": "Ống xả gập, đặt sai",
+          "group": "môi trường",
+          "weight": 2
+        }
+      ],
       "steps": [
         "Ngắt điện, xả nước, làm sạch bộ lọc.",
         "Xem cánh bơm có kẹt không, quay thử.",
@@ -17,7 +45,34 @@
     {
       "item": "Tủ lạnh",
       "fault": "kém lạnh, báo lỗi cảm biến",
-      "cause": "Nghi cảm biến nhiệt sai lệch hoặc bo mạch đọc sai.",
+      "causes": [
+        {
+          "cause": "Cảm biến nhiệt sai lệch",
+          "group": "vận hành",
+          "weight": 3,
+          "findings": {
+            "Điện trở cảm biến lệch bảng": 4
+          }
+        },
+        {
+          "cause": "Giắc cắm bị oxy hóa",
+          "group": "môi trường",
+          "weight": 2,
+          "findings": {
+            "Chỗ đặt tủ ẩm": 2
+          }
+        },
+        {
+          "cause": "Phần mềm bo mạch lỗi",
+          "group": "vận hành",
+          "weight": 2
+        },
+        {
+          "cause": "Cửa mở nhiều",
+          "group": "sử dụng",
+          "weight": 2
+        }
+      ],
       "steps": [
         "Đọc mã lỗi, tra theo đúng đời máy.",
         "Ngắt điện, đo điện trở cảm biến, so bảng.",
@@ -28,7 +83,37 @@
     {
       "item": "Tivi",
       "fault": "khởi động lại liên tục",
-      "cause": "Nghi lỗi phần mềm hệ thống.",
+      "causes": [
+        {
+          "cause": "Bản cập nhật bị lỗi",
+          "group": "vận hành",
+          "weight": 3,
+          "findings": {
+            "Lỗi có sau khi cập nhật": 4
+          }
+        },
+        {
+          "cause": "Bộ nhớ đầy, ứng dụng lỗi",
+          "group": "sử dụng",
+          "weight": 3
+        },
+        {
+          "cause": "Bo nguồn suy yếu",
+          "group": "vận hành",
+          "weight": 3,
+          "findings": {
+            "Điện áp nguồn ổn định": 0.5
+          }
+        },
+        {
+          "cause": "Điện lưới chập chờn",
+          "group": "môi trường",
+          "weight": 2,
+          "findings": {
+            "Điện áp nguồn ổn định": 0.5
+          }
+        }
+      ],
       "steps": [
         "Rút hết thiết bị ngoài, khởi động lại.",
         "Khôi phục cài đặt gốc nếu vào được menu.",
@@ -39,7 +124,29 @@
     {
       "item": "Quạt điện",
       "fault": "dây nguồn nứt vỏ",
-      "cause": "Nguy cơ điện giật, chập và cháy.",
+      "causes": [
+        {
+          "cause": "Dây bị gập, kéo nhiều lần",
+          "group": "sử dụng",
+          "weight": 3,
+          "findings": {
+            "Nứt ở chỗ dây hay gập": 3
+          }
+        },
+        {
+          "cause": "Vỏ dây lão hóa vì nóng",
+          "group": "môi trường",
+          "weight": 3,
+          "findings": {
+            "Vỏ dây khô, giòn": 2
+          }
+        },
+        {
+          "cause": "Dây cọ vào vỏ quạt",
+          "group": "vận hành",
+          "weight": 2
+        }
+      ],
       "steps": [
         "Rút phích cắm, thử lại là đã hết điện.",
         "Thay cả dây, đúng loại và tiết diện.",

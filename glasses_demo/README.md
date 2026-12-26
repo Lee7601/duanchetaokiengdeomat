@@ -1,17 +1,22 @@
 # Bản mô phỏng kính cho thợ sửa thiết bị gia dụng
 
-Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt hai bước:
+Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay trước mắt ba bước:
 
-1. **Nhận diện:** thương hiệu, đời máy và tình trạng hỏng. Tình trạng gồm *loại lỗi*
-   (phần cứng, phần mềm, hoặc cả hai) và *dấu hiệu* (vận hành sai, hoặc thương tổn
-   nhìn thấy được). Nếu chưa đọc được thương hiệu hay đời máy, kính nhắc nhìn vào
-   tem máy.
-2. **Cách xử lý:** AI tra cơ sở dữ liệu theo kết quả bước 1, khoanh chỗ cần kiểm
-   tra và hiện các bước kỹ thuật cho thợ. Nếu không có hướng dẫn, kính nhắc tra tài
-   liệu của hãng.
+1. **Khám ban đầu:** thương hiệu, đời máy, loại lỗi (phần cứng, phần mềm, hoặc cả
+   hai), dấu hiệu (vận hành sai, hoặc thương tổn nhìn thấy được) và các kết quả
+   khám. Nếu chưa đọc được thương hiệu hay đời máy, kính nhắc xem tem máy.
+2. **Phỏng đoán nguyên nhân:** AI tra cơ sở dữ liệu và xếp các nguyên nhân theo phần
+   trăm. Mỗi nguyên nhân thuộc một nhóm: vận hành, sử dụng, hoặc môi trường.
+3. **Kiểm tra và sửa:** hình khoanh chỗ cần kiểm tra và các bước kỹ thuật cho thợ.
+   Nếu không có hướng dẫn, kính nhắc tra tài liệu của hãng.
 
 **Đây mới là mô phỏng.** Chưa có kính thật, chưa nhận dạng ảnh thật và chưa nối
 với cơ sở dữ liệu thật. Thương hiệu và đời máy là tên bịa.
+
+**Các con số phần trăm là số bịa.** Mỗi nguyên nhân có một trọng số mẫu (`weight`),
+và mỗi kết quả khám nhân trọng số đó lên hoặc xuống (`findings`). Chương trình rồi
+quy ra phần trăm, tổng là 100. Muốn phần trăm có ý nghĩa thì cần số liệu sửa chữa
+thật để thay các trọng số này.
 
 **Các bước sửa là dữ liệu mẫu, chưa được thợ chuyên môn kiểm tra.** Chúng viết cho
 thợ có tay nghề, không dành cho người dùng tại nhà. Khi sửa thật, hãy theo tài liệu
@@ -54,7 +59,8 @@ Không cần sửa `demo.py`:
 - **Ngành mới:** thêm một thư mục trong `industries/` có cùng cấu trúc.
 
 Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `listen`,
-`show`), AI của ngành (`identify`, `solve`) và cơ sở dữ liệu (`find`).
+`show`), AI của ngành (`examine`, `diagnose`,
+`solve`) và cơ sở dữ liệu (`find`).
 
 ## Những chỗ còn đoán
 
@@ -62,6 +68,7 @@ Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `l
 | --- | --- |
 | Phần cứng kính | Mẫu có sẵn, đặt làm theo thương hiệu riêng, có camera, micro và màn hình |
 | Cách đọc đời máy | Đọc chữ trên tem máy |
+| Kết quả khám | Do thợ đo hoặc quan sát rồi đọc cho kính |
 | Cách hỏi | Bằng giọng nói, tiếng Việt |
 | Vị trí và độ lớn của màn hình | Nằm bên phải tầm nhìn; hình chỉ để minh họa |
 | Nhận dạng ảnh | Một mô hình AI trực tuyến đọc được hình ảnh |
