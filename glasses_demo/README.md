@@ -30,6 +30,9 @@ thật để thay các trọng số này.
 thợ có tay nghề, không dành cho người dùng tại nhà. Khi sửa thật, hãy theo tài liệu
 kỹ thuật của hãng.
 
+Chữ hướng dẫn và vòng khoanh có màu xanh lá để dễ nhìn ngoài trời. Hình nhận diện
+vẫn hiện đủ màu. Độ dễ nhìn thật phải thử trên kính thật, dưới nắng.
+
 Đây là nền tảng riêng, không dùng phần mềm hay nền tảng của Meta. Giao diện chỉ
 tham khảo **Meta Ray-Ban Display**, mẫu kính có
 [camera và màn hình màu 600x600 trong tròng kính phải](https://www.meta.com/ai-glasses/meta-ray-ban-display/).

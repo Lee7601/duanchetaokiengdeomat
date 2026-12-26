@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 from demo import (
+    GREEN,
     Card,
     Cause,
     Examination,
@@ -157,7 +158,7 @@ class DemoTest(unittest.TestCase):
                     self.assertIn(escape(text), page)
                 self.assertLess(page.index("Bước 3: Giải pháp"), page.index("Bước 4: "))
                 self.assertIn("Bước 5: Thao tác", page)
-                self.assertIn('stroke="#ff9500"', page)
+                self.assertIn(f'stroke="{GREEN}"', page)
                 # A misspelt finding would silently leave the estimate unchanged.
                 used = {f for cause in record["causes"] for f in cause.get("findings", {})}
                 self.assertEqual(used, set(ai.recognised.findings))

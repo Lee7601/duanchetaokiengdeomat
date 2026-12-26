@@ -97,13 +97,16 @@ class IndustryAI(Protocol):
     def guide(self, picture: Picture, exam: Examination, cause: Cause) -> list[Card]: ...
 
 
+# Guidance is green so it stays readable outdoors; pictures keep their colours.
+GREEN = "#4dff88"
+
 STYLE = """
 body { margin: 0; background: #fff; color: #1c2430; font: 24px/1.35 system-ui, sans-serif }
 .view { position: relative; width: 1400px; height: 720px; overflow: hidden }
 .view > svg { position: absolute; left: -140px; top: 0; height: 640px; overflow: visible }
 .display { position: absolute; right: 40px; top: 60px; width: 600px; height: 600px;
            box-sizing: border-box; padding: 20px 24px; overflow: hidden;
-           border-radius: 28px; background: #10151ce6; color: #fff }
+           border-radius: 28px; background: #10151ce6; color: GREEN }
 .display svg { display: block; height: 190px; margin: 10px auto 0; border-radius: 16px }
 .display p { margin: 10px 0 4px } .display ol, .display ul { margin: 0; padding-left: 32px }
 .note { margin: 16px 40px }
@@ -148,7 +151,7 @@ class SimulatedGlasses:
             f"""<!DOCTYPE html>
 <html lang="vi"><meta charset="utf-8">
 <title>Hình người đeo kính nhìn thấy (mô phỏng)</title>
-<style>{STYLE}</style>
+<style>{STYLE.replace("GREEN", GREEN)}</style>
 <p class="note">Bản mô phỏng: dữ liệu mẫu tự soạn, chưa nhận dạng ảnh thật.</p>
 {"<br>".join(self.frames)}
 </html>
@@ -217,9 +220,14 @@ class SimulatedIndustryAI:
         return estimate_causes(record["causes"], exam.findings) if record else []
 
     def marked(self, picture: Picture) -> Picture:
-        ring = (
+        circle = (
             f'<circle cx="{self.mark["x"]}" cy="{self.mark["y"]}" '
-            f'r="{self.mark["radius"]}" fill="none" stroke="#ff9500" stroke-width="5"/>'
+            f'r="{self.mark["radius"]}" fill="none" '
+        )
+        # The dark outline keeps the green ring visible on light pictures.
+        ring = (
+            f'{circle}stroke="#10151c" stroke-width="9"/>'
+            f'{circle}stroke="{GREEN}" stroke-width="5"/>'
         )
         return Picture(picture.svg.replace("<!--mark-->", ring))
 
