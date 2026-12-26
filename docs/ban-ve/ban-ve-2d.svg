@@ -31,9 +31,9 @@
 <line x1="988" y1="142" x2="1010" y2="142" stroke="#46525d" stroke-width="3"/><path d="M1014 123v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="123" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
 <text x="1080" y="150" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu gia dụng</text>
 <rect x="846" y="184" width="136" height="52" rx="8" fill="#2f7547" stroke="#2f7547" stroke-width="2"/>
-<text x="914" y="216" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI ngành 2</text>
+<text x="914" y="216" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI y sinh</text>
 <line x1="988" y1="210" x2="1010" y2="210" stroke="#46525d" stroke-width="3"/><path d="M1014 191v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="191" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
-<text x="1080" y="218" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu ngành 2</text>
+<text x="1080" y="218" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu y sinh</text>
 <rect x="846" y="252" width="136" height="52" rx="8" fill="#96601f" stroke="#96601f" stroke-width="2"/>
 <text x="914" y="284" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI ngành khác</text>
 <line x1="988" y1="278" x2="1010" y2="278" stroke="#46525d" stroke-width="3"/><path d="M1014 259v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="259" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
@@ -164,6 +164,6 @@
 <text x="630" y="1353" font-size="15" text-anchor="start" fill="#1d2730" >8. Lắp bơm mới: vít, ống, kẹp, giắc điện như ảnh</text>
 <text x="630" y="1376" font-size="15" text-anchor="start" fill="#1d2730" >9. Đóng máy, chạy xả, xem rò nước, ghi mã bơm</text>
 <text x="40" y="1430" font-size="16" text-anchor="start" fill="#46525d" >Kính đặt làm riêng, vẽ để minh họa, không theo mẫu của hãng nào. Mọi số đo, vị trí camera và màn hình là [ĐOÁN].</text>
-<text x="40" y="1454" font-size="16" text-anchor="start" fill="#46525d" >Nội dung hình D, F, G là ví dụ. Ngành đầu tiên là sửa chữa thiết bị gia dụng, các ngành khác cài thêm sau.</text>
+<text x="40" y="1454" font-size="16" text-anchor="start" fill="#46525d" >Nội dung hình D, F, G là ví dụ. Ngành đầu tiên là sửa chữa thiết bị gia dụng, ngành y sinh và các ngành khác cài thêm sau.</text>
 </g>
 </g></svg>

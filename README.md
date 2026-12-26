@@ -26,7 +26,9 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Ngành đầu tiên:** sửa chữa thiết bị gia dụng, hướng tới **tất cả thiết bị trong một gia đình**.
 
-**Người đeo:** thợ sửa chữa. Nguyên tắc là kiến thức phải ở mức sâu nhất, dành cho thợ: sơ đồ mạch, thông số đo, mã lỗi, quy trình tháo lắp và mã linh kiện **[ĐOÁN danh mục]**.
+**Ngành y sinh:** đề án ban đầu gồm cả hai việc: sửa chữa thiết bị y tế và hỗ trợ bác sĩ với bệnh nhân. Xem [phần y sinh](#ngành-y-sinh-sửa-thiết-bị-y-tế-và-hỗ-trợ-bác-sĩ).
+
+**Người đeo:** với đồ gia dụng là thợ sửa chữa. Nguyên tắc là kiến thức phải ở mức sâu nhất, dành cho thợ: sơ đồ mạch, thông số đo, mã lỗi, quy trình tháo lắp và mã linh kiện **[ĐOÁN danh mục]**.
 
 **Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Tiếp theo là ba bước: nguyên nhân có thể (theo phần trăm), giải pháp và bước thực hiện.
 
@@ -226,7 +228,49 @@ Nếu máy chưa hết lỗi, phần mềm tính lại phần trăm và chuyển
 
 Nội dung trên là hướng dẫn chung, **chưa được thợ kiểm tra**. Bản dùng thật phải lấy từ tài liệu của hãng cho đúng đời máy.
 
+## Ngành y sinh: sửa thiết bị y tế và hỗ trợ bác sĩ
+
+Hai nhánh dùng chung kính, nền tảng và bốn bước ở trên, nhưng khác người đeo, dữ liệu và mức an toàn. Chủ dự án chọn hai việc này. Chi tiết bên dưới là đề xuất **[ĐOÁN]**, chưa được bác sĩ, kỹ thuật viên hay chuyên gia pháp lý kiểm tra.
+
+![Bản vẽ 2D: bốn bước cho nhánh sửa thiết bị y tế và nhánh hỗ trợ bác sĩ, cùng ba mức mở nhánh bác sĩ](docs/ban-ve/y-sinh-2d.svg)
+
+![Phối cảnh 3D: một kính nhìn máy theo dõi bệnh nhân và nhìn người bệnh trên giường](docs/ban-ve/y-sinh-3d.png)
+
+| Bước | A. Sửa thiết bị y tế | B. Hỗ trợ bác sĩ với bệnh nhân |
+|---|---|---|
+| Người đeo | Kỹ thuật viên thiết bị y tế | Bác sĩ |
+| 1. Khám | Nghe điều dưỡng kể, nhìn máy và mã lỗi, đo bằng máy chuyên dụng | Nghe bệnh nhân kể, bác sĩ nhìn và khám, xem số đo và kết quả đã có |
+| 2. Nguyên nhân | Xếp theo phần trăm khi có đủ hồ sơ sửa | Gợi ý các khả năng cần xét, kèm lý do và nguồn. Không ghi phần trăm khi chưa có thử nghiệm lâm sàng |
+| 3. Giải pháp | Theo tài liệu và linh kiện hãng cho phép, sửa hay thay | Theo hướng dẫn chuyên môn, nhắc dị ứng và thuốc đang dùng |
+| 4. Thực hiện | Từng thao tác, kiểm tra an toàn, ghi hồ sơ, ký rồi mới dùng lại | Bác sĩ quyết định và làm. Kính chỉ nhắc bước và ghi bệnh án khi được đồng ý |
+| Dữ liệu | Tài liệu của hãng, lịch sử bảo trì, cảnh báo thu hồi | Hồ sơ bệnh án, hướng dẫn chuyên môn, thông tin thuốc |
+
+### Quy tắc riêng của nhánh A
+
+- Nếu máy đang gắn với bệnh nhân, báo điều dưỡng đổi máy trước, rồi mới sửa.
+- Sau khi sửa phải kiểm tra an toàn điện. Chuẩn quốc tế [IEC 62353](https://webstore.iec.ch/en/publication/6913) áp dụng cho việc kiểm tra khi bảo trì và sau khi sửa thiết bị điện y tế.
+- Bắt đầu với máy ít rủi ro như giường điện, máy đo huyết áp. Để máy thở và máy gây mê sau cùng.
+
+### Nhánh B nên mở theo ba mức
+
+| Mức | Kính làm gì | Quản lý |
+|---|---|---|
+| 1. Xem thông tin | Hiện hồ sơ, dị ứng, kết quả đã có, gọi chuyên gia từ xa cùng nhìn | Nhẹ nhất trong ba mức, vẫn phải hỏi cơ quan quản lý |
+| 2. Gợi ý cho bác sĩ | Nêu khả năng cần xét từ hồ sơ và lời kể, kèm lý do | Có thể được miễn một phần nếu đủ điều kiện |
+| 3. Camera xem người bệnh | Phân tích hình, ví dụ vết thương | Thường phải đăng ký như thiết bị y tế |
+
+Ranh giới giữa mức 2 và mức 3 là việc phân tích hình:
+
+- **Úc:** theo [cơ quan quản lý TGA](https://www.tga.gov.au/node/452893), phần mềm hỗ trợ quyết định chỉ được miễn đăng ký khi đủ năm điều kiện. Một điều kiện là không xử lý hình ảnh y tế hay tín hiệu từ thiết bị y tế khác. Phần mềm được miễn vẫn là thiết bị y tế, và phải báo cho TGA trong 20 ngày làm việc kể từ khi cung cấp.
+- **Mỹ:** theo [bản tóm tắt hướng dẫn của FDA](https://www.dlapiper.com/en-au/insights/publications/2026/01/fda-updates-its-clinical-decision-support-and-general-wellness-guidances-key-points), phần mềm phân tích hình ảnh y tế không thuộc nhóm được miễn, và bác sĩ phải tự xem lại được cơ sở của gợi ý.
+
+**Quy tắc chung:** người bệnh đồng ý trước khi ghi hình hoặc ghi âm, dữ liệu nằm trong hệ thống bệnh viện, kính lau khử khuẩn được, và bác sĩ luôn là người quyết định.
+
+Kính thông minh đã được thử trong y khoa. [Một tổng quan năm 2023](https://medinform.jmir.org/2023/1/e44161/) gồm 21 nghiên cứu ghi nhận lợi ích rảnh tay và hội chẩn từ xa. Các hạn chế gồm pin nhanh hết khi truyền hình, hình bị lóa, mạng không ổn định và lo ngại về riêng tư.
+
 ## Câu hỏi cho chủ dự án
 
 1. Bạn đã có tài liệu kỹ thuật, ảnh nhãn máy hoặc hồ sơ các ca sửa trước đây chưa?
 2. Tên riêng của kính là gì?
+3. Ngành y sinh dùng ở nước nào trước? Quy định của mỗi nước khác nhau.
+4. Bạn có thể gửi bản đề án ban đầu không, để đối chiếu với bản mô tả này?
