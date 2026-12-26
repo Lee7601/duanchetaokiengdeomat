@@ -75,18 +75,18 @@ Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray
 |---|---|
 | Thương hiệu | Đọc logo và kiểu dáng máy |
 | Đời máy | Đọc chữ trên nhãn máy. Nhãn thường ở mặt sau hoặc bên trong cửa, nên kính chỉ chỗ cần nhìn |
-| Hỏng khi vận hành | Kết hợp nhìn, đo và nghe. Một tấm ảnh thường không đủ |
+| Hỏng khi vận hành | Kết hợp lời khách kể, mắt nhìn và số đo. Một tấm ảnh thường không đủ |
 | Thương tổn nhìn thấy | Tìm vết nứt, cháy, rỉ sét, rò nước hoặc dây đứt trên ảnh |
 
 Thông tin khám đến từ ba nguồn:
 
 | Nguồn | Kính nhận gì | Cách nhận **[ĐOÁN]** |
 |---|---|---|
+| **Tai nghe** | Lời khách gọi sửa kể về tình trạng máy: hỏng gì, từ khi nào, có tiếng lạ hay mã lỗi không, trước đó đã làm gì | Micro trên kính ghi lại khi khách đồng ý, hoặc thợ nói lại |
 | **Mắt nhìn** | Hiện trạng, vết cháy, rò nước, mã lỗi, nhãn máy | Camera trên kính |
 | **Thiết bị đo** | Điện áp, điện trở, dòng điện, nhiệt độ | Đồng hồ đo có Bluetooth, hoặc camera đọc mặt đồng hồ |
-| **Tai nghe** | Tiếng ù, tiếng gõ, tiếng rít hoặc im lặng | Micro trên kính và lời thợ mô tả |
 
-Kính ghép ba nguồn này, báo lại kết quả khám, rồi chuyển sang tìm nguyên nhân. Nếu thiếu số đo, kính nói rõ cần đo chỗ nào và bằng gì.
+Kính ghép ba nguồn này, báo lại kết quả khám, rồi chuyển sang tìm nguyên nhân. Nếu thiếu thông tin, kính gợi ý câu cần hỏi khách, hoặc nói rõ cần đo chỗ nào và bằng gì. Khi lời khách không khớp với hiện trạng hoặc số đo, kính báo cho thợ biết.
 
 Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong các loại:
 
@@ -109,7 +109,7 @@ Từ các dấu hiệu trên, kính xếp tình trạng hỏng vào một trong 
 
 ## Bước hai: phỏng đoán nguyên nhân
 
-Sau khi có kết quả nhìn, đo và nghe, phần mềm tự tìm trong cơ sở dữ liệu, phỏng đoán máy hỏng do đâu và ghi mỗi nguyên nhân bao nhiêu phần trăm. Phần mềm xét ba nhóm:
+Sau khi có lời khách kể, hiện trạng và số đo, phần mềm tự tìm trong cơ sở dữ liệu, phỏng đoán máy hỏng do đâu và ghi mỗi nguyên nhân bao nhiêu phần trăm. Phần mềm xét ba nhóm:
 
 | Nhóm | Ví dụ thông tin cần xét **[ĐOÁN]** |
 |---|---|

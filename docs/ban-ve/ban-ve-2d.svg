@@ -84,21 +84,21 @@
 <text x="866" y="474" font-size="14.5" text-anchor="start" fill="#7fd6ff" font-weight="bold">Kết quả khám</text>
 <text x="866" y="495" font-size="14" text-anchor="start" fill="#fff" >Nhìn: nước còn trong lồng</text>
 <text x="866" y="514" font-size="14" text-anchor="start" fill="#fff" >Đo: bơm đúng chuẩn</text>
-<text x="866" y="533" font-size="14" text-anchor="start" fill="#fff" >Nghe: bơm kêu ù, không xả</text>
+<text x="866" y="533" font-size="14" text-anchor="start" fill="#fff" >Khách kể: máy kêu ù, không xả</text>
 <text x="866" y="558" font-size="13" text-anchor="start" fill="#ffd27a" font-weight="bold">Trước khi sửa: rút điện, khóa nước</text>
 <text x="40" y="625" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">E. Quy trình khám và sửa</text>
 <text x="165" y="655" font-size="18" text-anchor="middle" fill="#1d2730" font-weight="bold">1. Khám ban đầu</text>
 <rect x="40" y="667" width="250" height="44" rx="8" fill="#fdf3ea" stroke="#c2571a" stroke-width="1.5"/>
-<text x="165" y="686" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Mắt nhìn</text>
-<text x="165" y="703" font-size="13" text-anchor="middle" fill="#1d2730" >hiện trạng, vết hỏng, mã lỗi</text>
+<text x="165" y="686" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Tai nghe</text>
+<text x="165" y="703" font-size="13" text-anchor="middle" fill="#1d2730" >lời khách kể về máy hỏng</text>
 <path d="M294 689H308V739" fill="none" stroke="#c2571a" stroke-width="2.5"/>
 <rect x="40" y="717" width="250" height="44" rx="8" fill="#fdf3ea" stroke="#c2571a" stroke-width="1.5"/>
-<text x="165" y="736" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Thiết bị đo</text>
-<text x="165" y="753" font-size="13" text-anchor="middle" fill="#1d2730" >điện áp, điện trở, dòng điện</text>
+<text x="165" y="736" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Mắt nhìn</text>
+<text x="165" y="753" font-size="13" text-anchor="middle" fill="#1d2730" >hiện trạng, vết hỏng, mã lỗi</text>
 <path d="M294 739H308V739" fill="none" stroke="#c2571a" stroke-width="2.5"/>
 <rect x="40" y="767" width="250" height="44" rx="8" fill="#fdf3ea" stroke="#c2571a" stroke-width="1.5"/>
-<text x="165" y="786" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Tai nghe</text>
-<text x="165" y="803" font-size="13" text-anchor="middle" fill="#1d2730" >tiếng ù, tiếng gõ, im lặng</text>
+<text x="165" y="786" font-size="15" text-anchor="middle" fill="#8f3d10" font-weight="bold">Thiết bị đo</text>
+<text x="165" y="803" font-size="13" text-anchor="middle" fill="#1d2730" >điện áp, điện trở, dòng điện</text>
 <path d="M294 789H308V739" fill="none" stroke="#c2571a" stroke-width="2.5"/>
 <line x1="308" y1="739" x2="336" y2="739" stroke="#c2571a" stroke-width="4" marker-end="url(#O)"/>
 <rect x="342" y="691" width="235" height="96" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
