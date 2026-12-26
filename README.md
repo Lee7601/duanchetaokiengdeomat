@@ -16,59 +16,62 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 ---
 
-# 🎯 Mục tiêu dự án: kết nối kính với IoT
+# 🎯 Mục tiêu dự án: nền tảng kính AI cho từng ngành, kết nối với IoT
 
-> **Bản nháp thứ hai.** Chủ dự án đã chọn kính Meta Gen 3. Chỗ nào ghi **[ĐOÁN]** là giả định, chưa được xác nhận.
+> **Bản nháp.** Chỗ nào ghi **[ĐOÁN]** là giả định, chưa được chủ dự án xác nhận.
 
-**Mục tiêu:** đeo kính và biết được thông tin từ một thiết bị IoT trong nhà mà không cần cầm điện thoại lên.
+**Mục tiêu:** người đeo nhìn vào một vật, ra lệnh hoặc đặt câu hỏi. Kính nhận dạng vật đó, rồi hiện hình ảnh, thông tin và hướng giải quyết ngay trước mắt.
 
-**Việc đầu tiên cần làm được:** kính đọc nhiệt độ phòng qua loa, ví dụ "Phòng khách, 27,5 độ". **[ĐOÁN]**
+**Điểm khác biệt:** một nền tảng chung, cài được AI riêng cho từng ngành. Mỗi AI làm việc với cơ sở dữ liệu của ngành đó.
+
+**Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng **[ĐOÁN cách hiểu]**. Kính Meta chỉ để tham khảo trải nghiệm.
 
 ## Các thành phần
 
-| Thành phần | Lựa chọn | Lý do |
-|---|---|---|
-| Kính | [Ray-Ban Meta (Gen 3)](https://www.meta.com/blog/ray-ban-meta-audio-and-deepest-ai-glasses-lineup/), kiểu Wayfarer cỡ Standard **[ĐOÁN kiểu và cỡ]** | Có loa, micro và camera. Kính **không có màn hình**, nên thông tin được đọc lên thay vì hiện chữ |
-| Thiết bị IoT | Bo mạch ESP32 và cảm biến nhiệt độ BME280 **[ĐOÁN]** | Có [hướng dẫn từng bước](https://randomnerdtutorials.com/esp32-web-server-with-bme280/) để xem số đo qua Wi-Fi |
-| Cầu nối | Ứng dụng riêng trên điện thoại | Ứng dụng nối với kính bằng [bộ công cụ của Meta](https://wearables.developer.meta.com/docs/develop/dat/build-overview/) và phát tiếng ra loa kính qua Bluetooth |
+| Thành phần | Việc phải làm |
+|---|---|
+| Kính | Chụp ảnh vật trước mắt, nhận câu hỏi, hiện câu trả lời trên tròng |
+| Điện thoại **[ĐOÁN]** | Chuyển ảnh, câu hỏi và câu trả lời giữa kính và nền tảng |
+| Nền tảng chung | Chọn đúng AI của ngành, quản lý việc cài thêm ngành mới |
+| AI từng ngành | Nhận dạng vật, trả lời và đề xuất hướng giải quyết |
+| Cơ sở dữ liệu ngành | Tài liệu, hướng dẫn, số đo từ thiết bị IoT của ngành đó **[ĐOÁN]** |
 
 ## Bản vẽ
 
-![Bản vẽ 2D: sơ đồ kết nối, mặt trước và mặt bên của kính](docs/ban-ve/ban-ve-2d.svg)
+![Bản vẽ 2D: sơ đồ kết nối, mặt trước, mặt bên của kính và hình người đeo thấy](docs/ban-ve/ban-ve-2d.svg)
 
-![Phối cảnh 3D: cảm biến gửi nhiệt độ qua điện thoại, kính đọc lên](docs/ban-ve/phoi-canh-3d.png)
+![Phối cảnh 3D: kính nhìn vật, gửi qua điện thoại đến nền tảng có AI từng ngành](docs/ban-ve/phoi-canh-3d.png)
 
-Mở [mô hình 3D](docs/ban-ve/mo-hinh-3d.stl) ngay trên GitHub để xoay và phóng to.
+Mở [mô hình 3D](docs/ban-ve/mo-hinh-3d.stl) ngay trên GitHub để xoay và phóng to. Dáng và số đo của kính đều là **[ĐOÁN]**, chưa dùng để chế tạo được.
 
-Cỡ kính lấy theo [số đo Meta công bố](https://www.meta.com/is/ai-glasses/ray-ban-meta-gen-3-wayfarer/). Dáng gọng, độ dày, vị trí loa và camera, điện thoại và bo mạch chỉ vẽ gần đúng để minh họa.
+## Tiêu chuẩn khi đặt làm kính
 
-## Cách kết nối
+Các con số là **[ĐOÁN]**, cần chỉnh theo ngành đầu tiên và hỏi lại nhà sản xuất.
 
-```text
-Cảm biến + ESP32  --Wi-Fi-->  Điện thoại  --Bluetooth-->  Loa trên kính
-```
+| Hạng mục | Yêu cầu đề xuất |
+|---|---|
+| Quyền cài phần mềm | Được cài phần mềm riêng, được dùng camera, micro và màn hình. **Đây là điều kiện bắt buộc** |
+| Màn hình | Hiện được hình màu và chữ, ít nhất 600 x 600 điểm ảnh |
+| Camera | Ít nhất 12 MP, có đèn báo khi đang chụp |
+| Âm thanh | Có micro và loa, nghe được câu hỏi ở nơi ồn |
+| Kết nối | Bluetooth và Wi-Fi |
+| Pin | Dùng được 4 giờ làm việc |
+| Khối lượng | Không quá 70 g |
+| Theo ngành | Chống bụi, chống nước hoặc đạt chuẩn kính bảo hộ nếu ngành đó cần |
 
-1. Người đeo nói "Hey Meta, start" và tên ứng dụng.
-2. Ứng dụng trên điện thoại lấy số đo mới nhất từ ESP32 qua Wi-Fi trong nhà. **[ĐOÁN]**
-3. Điện thoại đổi số đo thành giọng nói tiếng Việt **[ĐOÁN]** và phát qua loa kính.
+Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray-Ban Display](https://www.meta.com/ai-glasses/meta-ray-ban-display-shiny-black-transitions-and-neural-band-charcoal-black/), để có một mốc so sánh.
 
 ## Thế nào là xong bước đầu
 
-Các điều kiện dưới đây đều là **[ĐOÁN]**:
+Bước đầu chỉ cần **một ngành** và **một loại vật** **[ĐOÁN]**:
 
-- Kính đọc đúng nhiệt độ mà cảm biến đo được.
-- Số đo được đọc không cũ quá 60 giây.
-- Khi mất kết nối với cảm biến, kính đọc "Mất kết nối" thay vì đọc số cũ.
-
-Chưa làm ở bước này: điều khiển thiết bị (bật tắt đèn, quạt), dùng camera, nhiều cảm biến.
-
-## Cần kiểm tra sớm
-
-- **Phiên bản:** theo [người phụ trách bộ công cụ của Meta](https://github.com/meta/meta-wearables-dat-ios/issues/316), Gen 3 được hỗ trợ khi phần mềm kính từ v128 và ứng dụng Meta AI từ v290 trở lên. Trang hỏi đáp của Meta chưa ghi Gen 3.
-- **Mở ứng dụng từ kính:** cũng theo nguồn trên, hiện chỉ mở được bằng giọng nói, chưa dùng được nút bấm. Tên ứng dụng phải được nói đúng.
-- **Quốc gia và phát hành:** [Meta](https://developers.meta.com/wearables/faq/) chỉ mở đầy đủ bộ công cụ ở các nước có hỗ trợ kính AI, và chưa nhận ứng dụng để phát hành rộng rãi.
+- Nhìn vào vật và hỏi, kính nhận dạng đúng ít nhất 8 trên 10 lần.
+- Câu trả lời có hình, thông tin và hướng giải quyết, lấy từ cơ sở dữ liệu của ngành.
+- Câu trả lời hiện trong vòng 10 giây.
+- Khi không chắc, kính nói rõ là không chắc thay vì đoán.
 
 ## Câu hỏi cho chủ dự án
 
-1. Bạn muốn kính đọc thông tin từ thiết bị nào, hoặc điều khiển thiết bị nào?
-2. Bạn đã có kính chưa, và là kiểu và cỡ nào?
+1. Ngành đầu tiên là ngành nào, và người dùng sẽ nhìn vào vật gì?
+2. Ngành đó đã có sẵn dữ liệu chưa, đang lưu ở đâu?
+3. Tên riêng của kính là gì?

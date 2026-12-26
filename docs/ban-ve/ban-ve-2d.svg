@@ -1,58 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#8a2f1d"/></marker><marker id="W" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1769aa"/></marker><marker id="B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a8f3c"/></marker></defs><rect width="1200" height="650" fill="#fff"/><text x="600" y="42" font-size="26" text-anchor="middle" fill="#1d2730" font-weight="bold">Bản vẽ 2D: kính đọc nhiệt độ phòng</text>
-<text x="40" y="88" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">A. Sơ đồ kết nối</text>
-<rect x="60" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
-<text x="195" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Cảm biến + ESP32</text>
-<text x="195" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >đo nhiệt độ phòng</text>
-<text x="195" y="206" font-size="16" text-anchor="middle" fill="#46525d" >[ĐOÁN thiết bị]</text>
-<rect x="465" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
-<text x="600" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Điện thoại</text>
-<text x="600" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >ứng dụng cầu nối</text>
-<text x="600" y="206" font-size="16" text-anchor="middle" fill="#46525d" >lấy số đo, gửi sang kính</text>
-<rect x="870" y="110" width="270" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
-<text x="1005" y="147" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Kính</text>
-<text x="1005" y="178" font-size="17" text-anchor="middle" fill="#1d2730" >loa đọc “27,5 độ”</text>
-<text x="1005" y="206" font-size="16" text-anchor="middle" fill="#46525d" >Ray-Ban Meta (Gen 3)</text>
-<line x1="338" y1="170" x2="452" y2="170" stroke="#1769aa" stroke-width="4" marker-end="url(#W)"/>
-<text x="397" y="155" font-size="17" text-anchor="middle" fill="#1769aa" font-weight="bold">Wi-Fi</text>
-<line x1="743" y1="170" x2="857" y2="170" stroke="#0a8f3c" stroke-width="4" marker-end="url(#B)"/>
-<text x="802" y="155" font-size="17" text-anchor="middle" fill="#0a8f3c" font-weight="bold">Bluetooth</text>
-<text x="397" y="200" font-size="15" text-anchor="middle" fill="#46525d" >[ĐOÁN]</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 745" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5z" fill="#8a2f1d"/></marker><marker id="O" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2571a"/></marker><marker id="W" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1769aa"/></marker><marker id="B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a8f3c"/></marker></defs><rect width="1200" height="745" fill="#fff"/><text x="600" y="40" font-size="25" text-anchor="middle" fill="#1d2730" font-weight="bold">Bản vẽ 2D: kính AI trên nền tảng riêng, mỗi ngành một AI</text>
+<text x="40" y="84" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">A. Sơ đồ kết nối</text>
+<rect x="40" y="150" width="170" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="125" y="186" font-size="19" text-anchor="middle" fill="#1d2730" font-weight="bold">Vật trước mắt</text>
+<text x="125" y="218" font-size="15" text-anchor="middle" fill="#1d2730" >ví dụ: máy móc,</text>
+<text x="125" y="244" font-size="15" text-anchor="middle" fill="#1d2730" >thiết bị IoT [ĐOÁN]</text>
+<rect x="300" y="150" width="180" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="390" y="186" font-size="19" text-anchor="middle" fill="#1d2730" font-weight="bold">Kính</text>
+<text x="390" y="218" font-size="15" text-anchor="middle" fill="#1d2730" >camera, micro</text>
+<text x="390" y="244" font-size="15" text-anchor="middle" fill="#1d2730" >màn hình trên tròng</text>
+<rect x="570" y="150" width="170" height="120" rx="12" fill="#f3f6f8" stroke="#1d2730" stroke-width="2"/>
+<text x="655" y="186" font-size="19" text-anchor="middle" fill="#1d2730" font-weight="bold">Điện thoại</text>
+<text x="655" y="218" font-size="15" text-anchor="middle" fill="#1d2730" >chuyển ảnh và</text>
+<text x="655" y="244" font-size="15" text-anchor="middle" fill="#1d2730" >câu trả lời [ĐOÁN]</text>
+<line x1="216" y1="210" x2="292" y2="210" stroke="#c2571a" stroke-width="4" marker-end="url(#O)"/>
+<text x="254" y="192" font-size="14" text-anchor="middle" fill="#8f3d10" font-weight="bold">camera</text>
+<line x1="486" y1="192" x2="562" y2="192" stroke="#1769aa" stroke-width="4" marker-end="url(#W)"/>
+<line x1="562" y1="230" x2="486" y2="230" stroke="#0a8f3c" stroke-width="4" marker-end="url(#B)"/>
+<text x="524" y="160" font-size="13" text-anchor="middle" fill="#125a93" font-weight="bold">ảnh,</text>
+<text x="524" y="177" font-size="13" text-anchor="middle" fill="#125a93" font-weight="bold">câu hỏi</text>
+<text x="524" y="254" font-size="13" text-anchor="middle" fill="#08722f" font-weight="bold">trả lời</text>
+<line x1="746" y1="192" x2="822" y2="192" stroke="#1769aa" stroke-width="4" marker-end="url(#W)"/>
+<line x1="822" y1="230" x2="746" y2="230" stroke="#0a8f3c" stroke-width="4" marker-end="url(#B)"/>
+<text x="784" y="160" font-size="13" text-anchor="middle" fill="#125a93" font-weight="bold">ảnh,</text>
+<text x="784" y="177" font-size="13" text-anchor="middle" fill="#125a93" font-weight="bold">câu hỏi</text>
+<text x="784" y="254" font-size="13" text-anchor="middle" fill="#08722f" font-weight="bold">trả lời</text>
+<rect x="830" y="72" width="330" height="256" rx="14" fill="#e9edf1" stroke="#5b6b7a" stroke-width="2"/>
+<text x="995" y="100" font-size="20" text-anchor="middle" fill="#1d2730" font-weight="bold">Nền tảng chung</text>
+<rect x="846" y="116" width="136" height="52" rx="8" fill="#2a7f9e" stroke="#2a7f9e" stroke-width="2"/>
+<text x="914" y="148" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI ngành 1</text>
+<line x1="988" y1="142" x2="1010" y2="142" stroke="#46525d" stroke-width="3"/><path d="M1014 123v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="123" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="1080" y="150" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu ngành 1</text>
+<rect x="846" y="184" width="136" height="52" rx="8" fill="#2f7547" stroke="#2f7547" stroke-width="2"/>
+<text x="914" y="216" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI ngành 2</text>
+<line x1="988" y1="210" x2="1010" y2="210" stroke="#46525d" stroke-width="3"/><path d="M1014 191v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="191" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="1080" y="218" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu ngành 2</text>
+<rect x="846" y="252" width="136" height="52" rx="8" fill="#96601f" stroke="#96601f" stroke-width="2"/>
+<text x="914" y="284" font-size="15" text-anchor="middle" fill="#fff" font-weight="bold">AI ngành khác</text>
+<line x1="988" y1="278" x2="1010" y2="278" stroke="#46525d" stroke-width="3"/><path d="M1014 259v38a66 7 0 0 0 132 0v-38" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1080" cy="259" rx="66" ry="7" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="1080" y="286" font-size="14" text-anchor="middle" fill="#1d2730" >Dữ liệu ngành đó</text>
+<g transform="translate(0,95)">
 <text x="40" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">B. Mặt trước (mm)</text>
-<text x="600" y="258" font-size="16" text-anchor="middle" fill="#46525d" >Bắt đầu bằng giọng nói: “Hey Meta, start + tên ứng dụng”</text>
-<rect x="265.4" y="406" width="49.2" height="18.2" rx="4" fill="#23272d" stroke="#23272d" stroke-width="2"/>
-<path d="M240.5 382.6L146.5 382.6Q122.9 382.6 122.9 402.6C122.9 438.8 137.6 476.2 155.3 494.9Q167.0 507.4 192.0 507.4L211.1 507.4Q237.5 507.4 250.8 487.4C264.0 463.7 269.9 432.5 269.9 407.6Q269.9 382.6 240.5 382.6Z" fill="#23272d"/>
-<path d="M235.4 391.7L152.2 391.7Q131.4 391.7 131.4 408.8C131.4 439.7 144.4 471.6 160.0 487.6Q170.4 498.3 192.5 498.3L209.4 498.3Q232.8 498.3 244.5 481.2C256.2 461.0 261.4 434.3 261.4 413.0Q261.4 391.7 235.4 391.7Z" fill="#e6f3f8"/>
-<rect x="122.29999999999998" y="387.8" width="23.400000000000002" height="33.800000000000004" rx="5" fill="#23272d" stroke="#23272d" stroke-width="2"/>
-<circle cx="133.99999999999997" cy="403.4" r="7" fill="#e8edf0" stroke="#8b949e" stroke-width="2"/>
-<path d="M339.5 382.6L433.5 382.6Q457.1 382.6 457.1 402.6C457.1 438.8 442.4 476.2 424.7 494.9Q413.0 507.4 388.0 507.4L368.9 507.4Q342.5 507.4 329.2 487.4C316.0 463.7 310.1 432.5 310.1 407.6Q310.1 382.6 339.5 382.6Z" fill="#23272d"/>
-<path d="M344.6 391.7L427.8 391.7Q448.6 391.7 448.6 408.8C448.6 439.7 435.6 471.6 420.0 487.6Q409.6 498.3 387.5 498.3L370.6 498.3Q347.2 498.3 335.5 481.2C323.8 461.0 318.6 434.3 318.6 413.0Q318.6 391.7 344.6 391.7Z" fill="#e6f3f8"/>
-<rect x="434.30000000000007" y="387.8" width="23.400000000000002" height="33.800000000000004" rx="5" fill="#23272d" stroke="#23272d" stroke-width="2"/>
-<circle cx="446" cy="403.4" r="7" fill="#05070a" stroke="#8b949e" stroke-width="2"/>
-<line x1="122.29999999999998" y1="385.2" x2="122.29999999999998" y2="352.6" stroke="#8a2f1d" stroke-width="1.3" />
-<line x1="457.70000000000005" y1="385.2" x2="457.70000000000005" y2="352.6" stroke="#8a2f1d" stroke-width="1.3" />
-<line x1="122.29999999999998" y1="358.6" x2="457.70000000000005" y2="358.6" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="290" y="350.6" font-size="16" text-anchor="middle" fill="#8a2f1d" >129 (bản lề đến bản lề)</text>
-<line x1="131.39999999999998" y1="424.2" x2="131.39999999999998" y2="542.3" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="261.4" y1="424.2" x2="261.4" y2="542.3" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="318.6" y1="424.2" x2="318.6" y2="542.3" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="131.39999999999998" y1="536.3" x2="261.4" y2="536.3" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="196.39999999999998" y="558.3" font-size="16" text-anchor="middle" fill="#8a2f1d" >50</text>
-<line x1="261.4" y1="536.3" x2="318.6" y2="536.3" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="290" y="558.3" font-size="16" text-anchor="middle" fill="#8a2f1d" >22</text>
-<line x1="383.6" y1="391.7" x2="493.70000000000005" y2="391.7" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="383.6" y1="498.3" x2="493.70000000000005" y2="498.3" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="487.70000000000005" y1="391.7" x2="487.70000000000005" y2="498.3" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="495.70000000000005" y="451" font-size="16" text-anchor="start" fill="#8a2f1d" >41</text>
-<text x="650" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">C. Mặt bên (mm)</text>
-<rect x="686" y="382.6" width="16" height="124.80000000000001" rx="6" fill="#23272d" stroke="#23272d" stroke-width="2"/>
-<path d="M700 389 L972 395 Q1002 396 1018 418 L1087.4 480 L1070.4 490 L998 433 Q984 417 964 417 L700 422 Z" fill="#23272d"/>
-<line x1="700" y1="386" x2="700" y2="352.6" stroke="#8a2f1d" stroke-width="1.3" />
-<line x1="1087.4" y1="476" x2="1087.4" y2="352.6" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
-<line x1="700" y1="358.6" x2="1087.4" y2="358.6" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="893.7" y="350.6" font-size="16" text-anchor="middle" fill="#8a2f1d" >149 (càng kính)</text>
-<path d="M925.4 433.2A12 12 0 0 0 944.6 433.2" fill="none" stroke="#c2571a" stroke-width="3"/>
-<path d="M917.4 439.2A22 22 0 0 0 952.6 439.2" fill="none" stroke="#c2571a" stroke-width="3"/>
-<path d="M909.4 445.2A32 32 0 0 0 960.6 445.2" fill="none" stroke="#c2571a" stroke-width="3"/>
-<text x="925" y="498" font-size="16" text-anchor="middle" fill="#8f3d10" font-weight="bold">loa phát tiếng</text>
-<text x="40" y="606" font-size="16" text-anchor="start" fill="#46525d" >Số đo do Meta công bố cho Ray-Ban Meta (Gen 3) Wayfarer, cỡ Standard. Kiểu Wayfarer và cỡ Standard là [ĐOÁN].</text>
-<text x="40" y="630" font-size="16" text-anchor="start" fill="#46525d" >Dáng gọng, độ dày, vị trí loa, camera và đèn báo chỉ vẽ gần đúng để minh họa.</text></svg>
+<rect x="58.79999999999998" y="409.2" width="28.6" height="22" rx="4" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<rect x="80.79999999999998" y="391.59999999999997" width="118.80000000000001" height="96.80000000000001" rx="38" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<rect x="87.39999999999998" y="398.2" width="105.60000000000001" height="83.60000000000001" rx="34" fill="#e6f3f8" stroke="#23272d" stroke-width="1"/>
+<rect x="342.6" y="409.2" width="28.6" height="22" rx="4" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<rect x="230.4" y="391.59999999999997" width="118.80000000000001" height="96.80000000000001" rx="38" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<rect x="237" y="398.2" width="105.60000000000001" height="83.60000000000001" rx="34" fill="#e6f3f8" stroke="#23272d" stroke-width="1"/>
+<rect x="193" y="410.3" width="44" height="19.8" rx="4" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<circle cx="215" cy="420.2" r="6.5" fill="#05070a" stroke="#8b949e" stroke-width="2"/><circle cx="229" cy="420.2" r="2.5" fill="#e8edf0"/>
+<rect x="118.19999999999999" y="418" width="44" height="44" rx="3" fill="#0d141b" stroke="#1769aa" stroke-width="2"/>
+<text x="140.2" y="445" font-size="14" text-anchor="middle" fill="#fff" >hình</text>
+<line x1="58.79999999999998" y1="409.2" x2="58.79999999999998" y2="361.6" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="371.20000000000005" y1="409.2" x2="371.20000000000005" y2="361.6" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="58.79999999999998" y1="367.6" x2="371.20000000000005" y2="367.6" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="215" y="359.6" font-size="16" text-anchor="middle" fill="#8a2f1d" >142 (bản lề đến bản lề)</text>
+<line x1="87.39999999999998" y1="435.6" x2="87.39999999999998" y2="525.8" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="193" y1="435.6" x2="193" y2="525.8" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="237" y1="435.6" x2="237" y2="525.8" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="87.39999999999998" y1="519.8" x2="193" y2="519.8" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="140.2" y="541.8" font-size="16" text-anchor="middle" fill="#8a2f1d" >48</text>
+<line x1="193" y1="519.8" x2="237" y2="519.8" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="215" y="541.8" font-size="16" text-anchor="middle" fill="#8a2f1d" >20</text>
+<line x1="289.8" y1="398.2" x2="399.20000000000005" y2="398.2" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="289.8" y1="481.8" x2="399.20000000000005" y2="481.8" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="393.20000000000005" y1="398.2" x2="393.20000000000005" y2="481.8" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="401.20000000000005" y="446" font-size="16" text-anchor="start" fill="#8a2f1d" >38</text>
+<text x="470" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">C. Mặt bên (mm)</text>
+<rect x="486" y="391.6" width="16" height="96.80000000000001" rx="6" fill="#23272d" stroke="#23272d" stroke-width="2"/>
+<path d="M500 405.2 L720 409.2 Q744 410.2 758 430.2 L812.4000000000001 478.2 L797.4000000000001 487.2 L740 444.2 Q728 430.2 712 430.2 L500 434.2 Z" fill="#23272d"/>
+<line x1="500" y1="402.2" x2="500" y2="361.6" stroke="#8a2f1d" stroke-width="1.3" />
+<line x1="812.4000000000001" y1="474.2" x2="812.4000000000001" y2="361.6" stroke="#8a2f1d" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="500" y1="367.6" x2="812.4000000000001" y2="367.6" stroke="#8a2f1d" stroke-width="1.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="656.2" y="359.6" font-size="16" text-anchor="middle" fill="#8a2f1d" >142 (càng kính)</text>
+<text x="850" y="290" font-size="20" text-anchor="start" fill="#1d2730" font-weight="bold">D. Hình người đeo thấy</text>
+<rect x="850" y="308" width="290" height="262" rx="12" fill="#0d141b" stroke="#1d2730" stroke-width="2"/>
+<rect x="866" y="322" width="258" height="104" rx="4" fill="#dfe7ec" stroke="#dfe7ec" stroke-width="2"/>
+<rect x="890" y="382" width="210" height="24" rx="3" fill="#fff" stroke="#b8c2ca" stroke-width="1"/>
+<rect x="904" y="362" width="110" height="20" rx="3" fill="#23272d" stroke="#1d2730" stroke-width="2"/>
+<rect x="912" y="356" width="30" height="16" rx="2" fill="#c4c9cd" stroke="#c4c9cd" stroke-width="2"/>
+<rect x="1050" y="364" width="32" height="18" rx="3" fill="#6a3fa0" stroke="#6a3fa0" stroke-width="2"/>
+<path d="M1060 364C1060 334 990 334 990 362" fill="none" stroke="#222" stroke-width="2.5"/>
+<path d="M1067 364C1067 328 982 328 982 362" fill="none" stroke="#e0b020" stroke-width="2.5"/>
+<path d="M1074 364C1074 322 974 322 974 362" fill="none" stroke="#2f7fd0" stroke-width="2.5"/>
+<path d="M1000 362C1000 345 1025 342 1034 352" fill="none" stroke="#d23c3c" stroke-width="3"/>
+<text x="866" y="454" font-size="17" text-anchor="start" fill="#fff" font-weight="bold">Bo mạch ESP32 và</text>
+<text x="866" y="476" font-size="17" text-anchor="start" fill="#fff" font-weight="bold">cảm biến nhiệt độ</text>
+<text x="866" y="506" font-size="15" text-anchor="start" fill="#7fd6ff" font-weight="bold">Hướng giải quyết</text>
+<text x="866" y="528" font-size="15" text-anchor="start" fill="#fff" >Dây đỏ (nguồn) bị tuột.</text>
+<text x="866" y="549" font-size="15" text-anchor="start" fill="#fff" >Cắm lại vào cảm biến.</text>
+<text x="40" y="606" font-size="16" text-anchor="start" fill="#46525d" >Kính đặt làm riêng, vẽ để minh họa, không theo mẫu của hãng nào. Mọi số đo, vị trí camera và màn hình là [ĐOÁN].</text>
+<text x="40" y="630" font-size="16" text-anchor="start" fill="#46525d" >Nội dung ở hình D là ví dụ. Chưa chọn ngành đầu tiên nên sơ đồ ghi "ngành 1", "ngành 2".</text>
+</g></svg>
