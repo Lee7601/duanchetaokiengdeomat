@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 615" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#46525d"/></marker></defs><rect width="1200" height="615" fill="#fff"/><text x="600" y="40" font-size="25" text-anchor="middle" fill="#1d2730" font-weight="bold">Bản vẽ 2D: một phần cứng chung, phần mềm riêng cho từng ngành</text>
+<text x="40" y="112" font-size="17" text-anchor="start" fill="#1d2730" font-weight="bold">Cơ sở dữ liệu</text>
+<text x="40" y="136" font-size="14" text-anchor="start" fill="#46525d">mỗi ngành một kho riêng</text>
+<text x="40" y="232" font-size="17" text-anchor="start" fill="#1d2730" font-weight="bold">Phần mềm ngành</text>
+<text x="40" y="256" font-size="14" text-anchor="start" fill="#46525d">cài thêm hoặc gỡ ra</text>
+<text x="40" y="352" font-size="17" text-anchor="start" fill="#1d2730" font-weight="bold">Nền tảng chung</text>
+<text x="40" y="376" font-size="14" text-anchor="start" fill="#46525d">giữ khóa vào dữ liệu</text>
+<text x="40" y="492" font-size="17" text-anchor="start" fill="#1d2730" font-weight="bold">Phần cứng chung</text>
+<text x="40" y="516" font-size="14" text-anchor="start" fill="#46525d">cùng một mẫu kính</text>
+<path d="M312 88v52a115 11 0 0 0 230 0v-52" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="427" cy="88" rx="115" ry="11" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="427" y="126" font-size="15" text-anchor="middle" fill="#1d2730">Tài liệu máy, ca sửa</text>
+<line x1="427" y1="157" x2="427" y2="203" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<rect x="290" y="208" width="274" height="56" rx="10" fill="#2a6f8b" stroke="#2a6f8b" stroke-width="2"/>
+<text x="427" y="242" font-size="17" text-anchor="middle" fill="#fff" font-weight="bold">AI gia dụng</text>
+<line x1="427" y1="269" x2="427" y2="315" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<path d="M607 88v52a115 11 0 0 0 230 0v-52" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="722" cy="88" rx="115" ry="11" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="722" y="126" font-size="15" text-anchor="middle" fill="#1d2730">Tài liệu hãng, bảo trì</text>
+<line x1="722" y1="157" x2="722" y2="203" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<rect x="585" y="208" width="274" height="56" rx="10" fill="#2f7547" stroke="#2f7547" stroke-width="2"/>
+<text x="722" y="242" font-size="17" text-anchor="middle" fill="#fff" font-weight="bold">AI sửa thiết bị y tế</text>
+<line x1="722" y1="269" x2="722" y2="315" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<path d="M902 88v52a115 11 0 0 0 230 0v-52" fill="#fff" stroke="#46525d" stroke-width="2"/><ellipse cx="1017" cy="88" rx="115" ry="11" fill="#dfe5ea" stroke="#46525d" stroke-width="2"/>
+<text x="1017" y="126" font-size="15" text-anchor="middle" fill="#1d2730">Bệnh án, hướng dẫn</text>
+<line x1="1017" y1="157" x2="1017" y2="203" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<rect x="880" y="208" width="274" height="56" rx="10" fill="#6a47a3" stroke="#6a47a3" stroke-width="2"/>
+<text x="1017" y="242" font-size="17" text-anchor="middle" fill="#fff" font-weight="bold">AI hỗ trợ bác sĩ</text>
+<line x1="1017" y1="269" x2="1017" y2="315" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<rect x="290" y="320" width="864" height="84" rx="10" fill="#e9edf1" stroke="#5b6b7a" stroke-width="2"/>
+<text x="722" y="354" font-size="17" text-anchor="middle" fill="#1d2730" font-weight="bold">Đăng nhập, chọn phần mềm ngành, kiểm tra quyền, ghi nhật ký</text>
+<text x="722" y="382" font-size="15" text-anchor="middle" fill="#1d2730">kính không vào thẳng cơ sở dữ liệu, nên đổi mẫu kính không phải làm lại dữ liệu</text>
+<line x1="722" y1="409" x2="722" y2="455" stroke="#46525d" stroke-width="3" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="740" y="438" font-size="14" text-anchor="start" fill="#46525d">Wi-Fi, hoặc điện thoại trong túi</text>
+<rect x="290" y="460" width="864" height="84" rx="10" fill="#fdf3ea" stroke="#c2701a" stroke-width="2"/>
+<text x="722" y="494" font-size="17" text-anchor="middle" fill="#1d2730" font-weight="bold">Một mẫu kính cho mọi ngành</text>
+<text x="722" y="522" font-size="15" text-anchor="middle" fill="#1d2730">camera, micro, loa, màn hình, ứng dụng riêng của dự án</text>
+<text x="40" y="592" font-size="15" text-anchor="start" fill="#46525d">Tên phần mềm và loại dữ liệu là ví dụ. Dữ liệu bệnh nhân phải tách riêng khỏi dữ liệu sửa chữa.</text></svg>

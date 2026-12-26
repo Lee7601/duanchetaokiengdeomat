@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 615" font-family="DejaVu Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8790"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1769aa"/></marker></defs><rect width="1200" height="615" fill="#fff"/><text x="600" y="40" font-size="25" text-anchor="middle" fill="#1d2730" font-weight='bold'>Bản vẽ 2D: từ lấy điện thoại chụp đến chỉ cần nhìn</text>
+<text x="40" y="88" font-size="20" text-anchor="start" fill="#1d2730" font-weight='bold'>Cách cũ: dùng điện thoại</text>
+<rect x="40" y="106" width="190" height="84" rx="10" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="135.0" y="142" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Dừng tay</text>
+<text x="135.0" y="167" font-size="14" text-anchor="middle" fill="#46525d">lau tay</text>
+<line x1="234" y1="148" x2="266" y2="148" stroke="#7d8790" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="272" y="106" width="190" height="84" rx="10" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="367.0" y="142" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Lấy điện thoại</text>
+<text x="367.0" y="167" font-size="14" text-anchor="middle" fill="#46525d">mở ứng dụng</text>
+<line x1="466" y1="148" x2="498" y2="148" stroke="#7d8790" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="504" y="106" width="190" height="84" rx="10" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="599.0" y="142" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Chụp ảnh</text>
+<text x="599.0" y="167" font-size="14" text-anchor="middle" fill="#46525d">ngắm, chụp lại</text>
+<line x1="698" y1="148" x2="730" y2="148" stroke="#7d8790" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="736" y="106" width="190" height="84" rx="10" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="831.0" y="142" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Gửi cho AI</text>
+<text x="831.0" y="167" font-size="14" text-anchor="middle" fill="#46525d">gõ câu hỏi</text>
+<line x1="930" y1="148" x2="962" y2="148" stroke="#7d8790" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="968" y="106" width="190" height="84" rx="10" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="1063.0" y="142" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Đọc trả lời</text>
+<text x="1063.0" y="167" font-size="14" text-anchor="middle" fill="#46525d">nhìn sang máy khác</text>
+<text x="40" y="240" font-size="20" text-anchor="start" fill="#1d2730" font-weight='bold'>Cách mới: hai tay vẫn làm việc</text>
+<rect x="40" y="258" width="190" height="84" rx="10" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="135.0" y="294" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Nhìn vào máy</text>
+<text x="135.0" y="319" font-size="14" text-anchor="middle" fill="#46525d">nói “khám”</text>
+<line x1="234" y1="300" x2="266" y2="300" stroke="#1769aa" stroke-width="3.5" marker-end="url(#b)"/>
+<rect x="272" y="258" width="190" height="84" rx="10" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="367.0" y="294" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Kính tự chụp</text>
+<text x="367.0" y="319" font-size="14" text-anchor="middle" fill="#46525d">chọn ảnh rõ nhất</text>
+<line x1="466" y1="300" x2="498" y2="300" stroke="#1769aa" stroke-width="3.5" marker-end="url(#b)"/>
+<rect x="504" y="258" width="190" height="84" rx="10" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="599.0" y="294" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Kính tự gửi</text>
+<text x="599.0" y="319" font-size="14" text-anchor="middle" fill="#46525d">Wi-Fi hoặc 4G</text>
+<line x1="698" y1="300" x2="730" y2="300" stroke="#1769aa" stroke-width="3.5" marker-end="url(#b)"/>
+<rect x="736" y="258" width="190" height="84" rx="10" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="831.0" y="294" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>AI nhận dạng</text>
+<text x="831.0" y="319" font-size="14" text-anchor="middle" fill="#46525d">so với dữ liệu ngành</text>
+<line x1="930" y1="300" x2="962" y2="300" stroke="#1769aa" stroke-width="3.5" marker-end="url(#b)"/>
+<rect x="968" y="258" width="190" height="84" rx="10" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="1063.0" y="294" font-size="16" text-anchor="middle" fill="#1d2730" font-weight='bold'>Hiện trên tròng</text>
+<text x="1063.0" y="319" font-size="14" text-anchor="middle" fill="#46525d">kết quả, thao tác</text>
+<text x="40" y="396" font-size="20" text-anchor="start" fill="#1d2730" font-weight='bold'>Việc nào làm ở đâu</text>
+<rect x="40" y="414" width="360" height="142" rx="12" fill="#dcebf5" stroke="#1769aa" stroke-width="2"/>
+<text x="220" y="446" font-size="18" text-anchor="middle" fill="#1d2730" font-weight='bold'>Ngay trên kính</text>
+<text x="220" y="476" font-size="15" text-anchor="middle" fill="#1d2730">Nghe lệnh, chụp nhiều ảnh</text>
+<text x="220" y="502" font-size="15" text-anchor="middle" fill="#1d2730">Bỏ ảnh mờ, ảnh tối</text>
+<text x="220" y="528" font-size="15" text-anchor="middle" fill="#1d2730">Cắt vùng cần xem, đọc nhãn máy</text>
+<rect x="420" y="414" width="360" height="142" rx="12" fill="#f1f3f5" stroke="#7d8790" stroke-width="2"/>
+<text x="600" y="446" font-size="18" text-anchor="middle" fill="#1d2730" font-weight='bold'>Nối mạng</text>
+<text x="600" y="476" font-size="15" text-anchor="middle" fill="#1d2730">Wi-Fi tại nhà khách, hoặc</text>
+<text x="600" y="502" font-size="15" text-anchor="middle" fill="#1d2730">điện thoại nằm yên trong túi, hoặc</text>
+<text x="600" y="528" font-size="15" text-anchor="middle" fill="#1d2730">bộ phát 4G đeo ở thắt lưng</text>
+<rect x="800" y="414" width="360" height="142" rx="12" fill="#eef7f0" stroke="#2f7547" stroke-width="2"/>
+<text x="980" y="446" font-size="18" text-anchor="middle" fill="#1d2730" font-weight='bold'>Trên nền tảng chung</text>
+<text x="980" y="476" font-size="15" text-anchor="middle" fill="#1d2730">Nhận dạng hỏng hóc</text>
+<text x="980" y="502" font-size="15" text-anchor="middle" fill="#1d2730">Tra dữ liệu, tính phần trăm</text>
+<text x="980" y="528" font-size="15" text-anchor="middle" fill="#1d2730">Trả giải pháp và thao tác</text>
+<text x="40" y="592" font-size="15" text-anchor="start" fill="#46525d">Mạng yếu: kính lưu ảnh và gửi sau, đồng thời báo rõ là chưa có kết quả. Cách chia việc là [ĐOÁN].</text></svg>
