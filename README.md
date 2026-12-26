@@ -37,7 +37,7 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 | Thành phần | Việc phải làm |
 |---|---|
 | Kính | Chụp ảnh vật trước mắt, nhận câu hỏi, hiện câu trả lời trên tròng |
-| Điện thoại **[ĐOÁN]** | Chuyển ảnh, câu hỏi và câu trả lời giữa kính và nền tảng |
+| Nối mạng **[ĐOÁN]** | Wi-Fi trên kính, hoặc điện thoại nằm trong túi. Thợ không phải lấy điện thoại ra |
 | Nền tảng chung | Chọn đúng AI của ngành, quản lý việc cài thêm ngành mới |
 | AI từng ngành | Nhận dạng vật, trả lời và đề xuất hướng giải quyết |
 | Cơ sở dữ liệu ngành | Với đồ gia dụng: tài liệu kỹ thuật cho thợ theo hãng và đời máy, sơ đồ mạch, mã lỗi, ảnh và mã linh kiện **[ĐOÁN]** |
@@ -51,6 +51,36 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 Mở [mô hình 3D](docs/ban-ve/mo-hinh-3d.stl) ngay trên GitHub để xoay và phóng to. Dáng và số đo của kính đều là **[ĐOÁN]**, chưa dùng để chế tạo được.
 
+## Chế tạo kính thế nào để không phải lấy điện thoại ra chụp
+
+Thợ chỉ cần nhìn vào máy và nói "khám". Kính tự chụp, tự gửi và hiện kết quả trước mắt.
+
+![Bản vẽ 2D: so cách dùng điện thoại với cách chỉ cần nhìn qua kính](docs/ban-ve/luong-khong-dien-thoai-2d.svg)
+
+![Hình 3D: camera, đèn, micro, chip, pin, loa và màn hình bên trong kính](docs/ban-ve/cau-tao-kinh-3d.png)
+
+| Bộ phận | Vì sao cần cho việc nhận dạng hỏng hóc |
+|---|---|
+| Camera giữa hai tròng, lấy nét gần | Thấy đúng chỗ thợ đang nhìn, đọc được nhãn máy và mã lỗi |
+| Đèn chiếu sáng | Soi góc tối phía sau và bên trong máy |
+| Chip xử lý AI | Chọn ảnh rõ, đọc nhãn ngay trên kính, giảm lượng ảnh phải gửi |
+| Micro và loa | Ra lệnh rảnh tay, ghi lời khách kể khi khách đồng ý |
+| Màn hình trên tròng | Hiện kết quả khám, nguyên nhân và từng thao tác |
+| Wi-Fi và Bluetooth | Gửi ảnh đến nền tảng, nhận số đo từ đồng hồ |
+| Pin ở hai càng | Chia đều sức nặng, dễ đeo lâu |
+
+**Hướng chế tạo đề xuất [ĐOÁN]:**
+
+1. **Thử phần mềm trước** trên một mẫu kính có sẵn camera và màn hình, với vài loại máy.
+2. **Đặt làm kính mang tên riêng** từ bộ thiết kế mẫu. Một ứng viên là [bộ START của Qualcomm](https://thenextweb.com/news/qualcomm-snapdragon-reality-elite-start-ai-wearables-post-smartphone): bộ dành cho hãng kính gắn tên riêng, gồm chip AR1+, phần mềm, ứng dụng điện thoại và ba thiết kế mẫu, trong đó hai mẫu có màn hình. [Vuzix](https://www.vuzix.com/oem) cũng nhận làm kính cho hãng khác, nhưng trang của họ không nói đến camera.
+3. **Chỉnh cho nghề sửa chữa:** thêm đèn, camera lấy nét gần, độ bền và pin.
+
+Theo [Qualcomm](https://www.qualcomm.com/products/mobile/snapdragon/xr-vr-ar/snapdragon-ar1-plus-gen-1-platform), chip AR1+ chạy được mô hình AI nhỏ ngay trên kính mà không cần điện thoại, và hỗ trợ camera 12 MP cùng Wi-Fi. Việc nhận dạng hỏng hóc ở mức của thợ có lẽ vẫn cần AI lớn hơn trên nền tảng **[ĐOÁN]**.
+
+**Chưa rõ, cần hỏi nhà sản xuất:** START có nhận dự án nhỏ không, số lượng tối thiểu, giá, và có cho cài phần mềm riêng cùng dùng camera trực tiếp không.
+
+**Giới hạn:** camera chỉ thấy bề mặt. Hỏng bên trong vẫn cần lời khách kể và số đo.
+
 ## Tiêu chuẩn khi đặt làm kính
 
 Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
@@ -60,7 +90,7 @@ Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
 | Quyền cài phần mềm | Được cài phần mềm riêng, được dùng camera, micro và màn hình. **Đây là điều kiện bắt buộc** |
 | Màn hình | Hiện được hình màu và chữ, ít nhất 600 x 600 điểm ảnh |
 | Camera | Ít nhất 12 MP, chụp rõ ở khoảng cách 20 đến 50 cm để đọc được nhãn máy và mã lỗi, có đèn báo khi đang chụp |
-| Ánh sáng | Chụp được ở góc tối phía sau hoặc bên trong máy |
+| Ánh sáng | Có đèn chiếu, chụp được ở góc tối phía sau hoặc bên trong máy |
 | Ra lệnh | Bằng giọng nói tiếng Việt, vì hai tay đang bận sửa. Có micro và loa |
 | Kết nối | Bluetooth và Wi-Fi, nối được với đồng hồ đo |
 | Pin | Dùng được 4 giờ làm việc |
