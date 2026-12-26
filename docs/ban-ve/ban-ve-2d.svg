@@ -80,12 +80,12 @@
 <rect x="988" y="337" width="16" height="7" rx="1" fill="#10202b" stroke="#10202b" stroke-width="1"/>
 <circle cx="1015" cy="340.500" r="4" fill="#aab3ba"/><circle cx="995" cy="381" r="22" fill="#26323b" stroke="#aeb6bd" stroke-width="5"/><path d="M976 384A19 19 0 0 0 1014 384Z" fill="#3f9fd0"/>
 <rect x="1008" y="408" width="14" height="8" rx="1" fill="#c3cad0" stroke="#c3cad0" stroke-width="1"/>
-<text x="866" y="450" font-size="17" text-anchor="start" fill="#fff" font-weight="bold">Máy giặt không xả nước</text>
-<text x="866" y="471" font-size="14" text-anchor="start" fill="#fff" >Có thể nghẹt lưới lọc bơm xả</text>
-<text x="866" y="497" font-size="15" text-anchor="start" fill="#7fd6ff" font-weight="bold">Hướng giải quyết</text>
-<text x="866" y="518" font-size="14.5" text-anchor="start" fill="#ffd27a" font-weight="bold">1. Rút điện, khóa vòi nước</text>
-<text x="866" y="538" font-size="14.5" text-anchor="start" fill="#fff" >2. Hứng nước, mở nắp lưới lọc</text>
-<text x="866" y="558" font-size="14.5" text-anchor="start" fill="#fff" >3. Rửa sạch, lắp lại, thử xả</text>
+<text x="866" y="451" font-size="17" text-anchor="start" fill="#fff" font-weight="bold">Máy giặt, hãng A</text>
+<text x="866" y="473" font-size="15" text-anchor="start" fill="#fff" >Đời máy: A-123</text>
+<text x="866" y="499" font-size="15" text-anchor="start" fill="#7fd6ff" font-weight="bold">Tình trạng</text>
+<text x="866" y="520" font-size="14.5" text-anchor="start" fill="#fff" >Vận hành: không xả nước</text>
+<text x="866" y="539" font-size="14.5" text-anchor="start" fill="#fff" >Thương tổn: không thấy</text>
+<text x="866" y="560" font-size="13" text-anchor="start" fill="#ffd27a" font-weight="bold">Trước khi sửa: rút điện, khóa nước</text>
 <text x="40" y="606" font-size="16" text-anchor="start" fill="#46525d" >Kính đặt làm riêng, vẽ để minh họa, không theo mẫu của hãng nào. Mọi số đo, vị trí camera và màn hình là [ĐOÁN].</text>
-<text x="40" y="630" font-size="16" text-anchor="start" fill="#46525d" >Nội dung ở hình D là ví dụ. Ngành đầu tiên là sửa chữa thiết bị gia dụng, các ngành khác cài thêm sau.</text>
+<text x="40" y="630" font-size="16" text-anchor="start" fill="#46525d" >Hãng, đời máy và lỗi ở hình D là ví dụ. Ngành đầu tiên là sửa chữa thiết bị gia dụng, các ngành khác cài thêm sau.</text>
 </g></svg>

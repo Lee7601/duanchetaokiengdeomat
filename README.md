@@ -24,7 +24,9 @@ AI thường hướng dẫn sai, đưa ra các câu lệnh lỗi thời hoặc l
 
 **Điểm khác biệt:** một nền tảng chung, cài được AI riêng cho từng ngành. Mỗi AI làm việc với cơ sở dữ liệu của ngành đó.
 
-**Ngành đầu tiên:** sửa chữa thiết bị gia dụng. Ví dụ: nhìn vào máy giặt và hỏi "sao máy không xả nước?", kính hiện hình, nguyên nhân có thể và từng bước xử lý.
+**Ngành đầu tiên:** sửa chữa thiết bị gia dụng, hướng tới **tất cả thiết bị trong một gia đình**.
+
+**Bước đầu tiên:** nhìn vào một thiết bị, kính nhận diện thương hiệu, đời máy và tình trạng hỏng. Hướng dẫn sửa từng bước là phần tiếp theo.
 
 **Phần kính:** dựa trên một nền tảng kính có sẵn, đặt nhà sản xuất làm theo tiêu chuẩn của dự án và mang tên riêng. Kính Meta chỉ để tham khảo trải nghiệm.
 
@@ -65,18 +67,26 @@ Các con số là **[ĐOÁN]**, cần hỏi lại nhà sản xuất.
 
 Mức 600 x 600 điểm ảnh và khoảng 70 g lấy theo [thông số Meta Ray-Ban Display](https://www.meta.com/ai-glasses/meta-ray-ban-display-shiny-black-transitions-and-neural-band-charcoal-black/), để có một mốc so sánh.
 
-## Thế nào là xong bước đầu
+## Bước đầu tiên: nhận diện thiết bị
 
-Bước đầu chỉ cần **một loại máy**, ví dụ máy giặt, và **năm lỗi thường gặp** **[ĐOÁN]**:
+| Cần nhận diện | Cách làm đề xuất **[ĐOÁN]** |
+|---|---|
+| Thương hiệu | Đọc logo và kiểu dáng máy |
+| Đời máy | Đọc chữ trên nhãn máy. Nhãn thường ở mặt sau hoặc bên trong cửa, nên kính chỉ chỗ cần nhìn |
+| Hỏng khi vận hành | Hỏi người đeo, đọc mã lỗi trên máy, nghe tiếng máy hoặc lấy số đo IoT. Một tấm ảnh thường không đủ |
+| Thương tổn nhìn thấy | Tìm vết nứt, cháy, rỉ sét, rò nước hoặc dây đứt trên ảnh |
 
-- Nhìn vào máy và hỏi, kính nhận dạng đúng loại máy và lỗi ít nhất 8 trên 10 lần.
-- Câu trả lời có hình, thông tin và hướng giải quyết, lấy từ cơ sở dữ liệu của ngành.
-- Câu trả lời hiện trong vòng 10 giây.
-- Khi không chắc, kính nói rõ là không chắc thay vì đoán.
-- **An toàn:** bước ngắt điện, nước hoặc gas luôn hiện trước tiên. Việc nguy hiểm, như phần điện áp cao của lò vi sóng hoặc đường gas, thì kính khuyên gọi thợ chuyên môn.
+**Xong bước này khi** (các con số là **[ĐOÁN]**):
+
+- Đúng thương hiệu ít nhất 9 trên 10 lần, và đúng đời máy ít nhất 9 trên 10 lần khi nhìn rõ nhãn.
+- Nêu được tình trạng hỏng, tách riêng phần vận hành và phần thương tổn.
+- Kết quả hiện trước mắt trong vòng 10 giây.
+- Khi không chắc, kính nói rõ và hỏi thêm thay vì đoán.
+- **An toàn:** nhắc ngắt điện, nước hoặc gas trước khi chạm vào máy. Việc nguy hiểm, như phần điện áp cao của lò vi sóng hoặc đường gas, thì kính khuyên gọi thợ chuyên môn.
+
+Đích đến là mọi thiết bị trong nhà. Để thử sớm, nên bắt đầu với vài loại phổ biến như máy giặt, tủ lạnh và máy lạnh, rồi thêm dần **[ĐOÁN]**.
 
 ## Câu hỏi cho chủ dự án
 
 1. Ai sẽ đeo kính: thợ sửa chữa hay người dùng tại nhà?
-2. Loại máy đầu tiên nên là máy nào: máy giặt, tủ lạnh, máy lạnh hay loại khác?
-3. Bạn đã có tài liệu sửa chữa hoặc dữ liệu nào chưa?
+2. Bạn đã có tài liệu sửa chữa, ảnh nhãn máy hoặc dữ liệu nào chưa?
