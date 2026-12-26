@@ -6,7 +6,11 @@ tin và hướng giải quyết.
 
 **Đây mới là mô phỏng.** Chưa có kính thật, chưa nhận dạng ảnh thật và chưa nối
 với cơ sở dữ liệu thật. Mọi hình ảnh, câu hỏi và câu trả lời đều là dữ liệu mẫu tự
-soạn, không dùng làm lời khuyên.
+soạn, không dùng thay cho sách hướng dẫn của máy.
+
+Ngành đầu tiên là **sửa chữa thiết bị gia dụng**. Tình huống mẫu là máy giặt cửa
+trước không xả nước; các bước được tóm tắt từ
+[hướng dẫn của Samsung](https://www.samsung.com/vn/support/home-appliances/how-to-drain-the-washing-machine-in-emergency-cases/).
 
 Đây là nền tảng riêng, không dùng phần mềm hay nền tảng của Meta. Giao diện chỉ
 tham khảo **Meta Ray-Ban Display**, mẫu kính có
@@ -20,7 +24,7 @@ Chỉ cần Python 3.9 trở lên. Tại thư mục gốc của kho mã, chạy:
 python glasses_demo/demo.py
 ```
 
-Để đổi sang ngành mẫu thứ hai, nông nghiệp:
+Để thấy cùng nền tảng đó chạy với ngành khác, ví dụ nông nghiệp:
 
 ```bash
 python glasses_demo/demo.py farming
@@ -47,8 +51,8 @@ Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `l
 
 | Mục | Bản mô phỏng đang giả định |
 | --- | --- |
-| Ngành | Mạng Internet và nông nghiệp, chỉ để làm ví dụ |
-| Phần cứng kính | Có camera, micro và màn hình; chưa rõ tự làm hay mua sẵn |
+| Tình huống đầu tiên | Máy giặt cửa trước không xả nước |
+| Phần cứng kính | Mẫu có sẵn, đặt làm theo thương hiệu riêng, có camera, micro và màn hình |
 | Cách hỏi | Bằng giọng nói, tiếng Việt |
 | Vị trí và độ lớn của màn hình | Nằm bên phải tầm nhìn; hình chỉ để minh họa |
 | Nhận dạng ảnh | Một mô hình AI trực tuyến đọc được hình ảnh |

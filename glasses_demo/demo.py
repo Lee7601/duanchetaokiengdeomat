@@ -159,7 +159,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     names = sorted(folder.name for folder in INDUSTRIES.iterdir() if folder.is_dir())
     parser = argparse.ArgumentParser()
-    parser.add_argument("industry", nargs="?", choices=names, default="network")
+    parser.add_argument("industry", nargs="?", choices=names, default="appliances")
     industry, glasses, ai = load_industry(INDUSTRIES / parser.parse_args().industry)
     print("Bản mô phỏng: chưa có kính thật và chưa nhận dạng ảnh thật.")
     print(f"[Ngành]     {industry}")

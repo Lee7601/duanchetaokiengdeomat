@@ -1,0 +1,18 @@
+{
+  "industry": "Sửa chữa thiết bị gia dụng",
+  "question": "Máy giặt còn nước, không xả được. Sửa thế nào?",
+  "recognised_as": "washing-machine-not-draining",
+  "mark": {"x": 210, "y": 163, "radius": 24},
+  "records": {
+    "washing-machine-not-draining": {
+      "seen": "Máy giặt cửa trước, nước còn trong lồng. Có thể bộ lọc bơm xả bị tắc.",
+      "solution": [
+        "Rút phích cắm điện, chờ nước nguội.",
+        "Lót khăn, đặt thau, xả nước ở nắp lọc.",
+        "Xoay mở bộ lọc, chải sạch, lắp lại chặt.",
+        "Nếu vẫn không xả nước, gọi thợ."
+      ],
+      "source": "https://www.samsung.com/vn/support/home-appliances/how-to-drain-the-washing-machine-in-emergency-cases/"
+    }
+  }
+}
