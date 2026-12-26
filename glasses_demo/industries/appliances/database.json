@@ -44,7 +44,7 @@
           "group": "sử dụng",
           "weight": 2,
           "findings": {
-            "Tai nghe: bơm kêu ù, không đẩy nước": 3
+            "Khách kể: máy kêu ù, nước không ra": 3
           },
           "repair": {
             "when": "cánh bơm còn nguyên, quay trơn sau khi gỡ",
@@ -188,9 +188,6 @@
           "solution": "Nạp phần mềm hoặc thay bo mạch",
           "group": "vận hành",
           "weight": 2,
-          "findings": {
-            "Tai nghe: máy nén chạy đều": 0.5
-          },
           "repair": {
             "when": "bo mạch còn tốt, hãng có bản phần mềm",
             "steps": [
@@ -234,6 +231,9 @@
               "Lắp gioăng mới, thử kín bằng tờ giấy.",
               "Cấp điện, theo dõi nhiệt độ một ngày."
             ]
+          },
+          "findings": {
+            "Khách kể: nhà ít mở tủ": 0.5
           }
         }
       ]
@@ -248,7 +248,7 @@
           "group": "vận hành",
           "weight": 3,
           "findings": {
-            "Mắt nhìn: tắt ngay sau khi cập nhật": 4
+            "Khách kể: hỏng ngay sau khi cập nhật": 4
           },
           "repair": {
             "when": "còn nạp lại được phần mềm, nguồn ổn định",
@@ -303,7 +303,7 @@
           "group": "vận hành",
           "weight": 3,
           "findings": {
-            "Tai nghe: nguồn không có tiếng rè": 0.5,
+            "Mắt nhìn: logo hiện rồi tắt, lặp lại": 0.5,
             "Đo: điện áp nguồn ổn định": 0.5
           },
           "repair": {
@@ -367,7 +367,7 @@
           "weight": 3,
           "findings": {
             "Mắt nhìn: nứt ở chỗ dây hay gập": 3,
-            "Tai nghe: tiếng lẹt xẹt ở dây": 2
+            "Khách kể: dây hay bị kéo, gập": 2
           },
           "repair": {
             "when": "vỏ dây còn nguyên, chỉ kẹp giữ bị lỏng",
@@ -382,7 +382,6 @@
             "when": "vỏ dây nứt, giòn hoặc hở lõi, không vá để dùng",
             "findings": [
               "Mắt nhìn: nứt ở chỗ dây hay gập",
-              "Tai nghe: tiếng lẹt xẹt ở dây",
               "Đo: cách điện của dây dưới chuẩn"
             ],
             "steps": [
@@ -414,7 +413,6 @@
             "when": "vỏ dây giòn, nứt hoặc cách điện kém",
             "findings": [
               "Mắt nhìn: nứt ở chỗ dây hay gập",
-              "Tai nghe: tiếng lẹt xẹt ở dây",
               "Đo: cách điện của dây dưới chuẩn"
             ],
             "steps": [
@@ -443,7 +441,6 @@
             "when": "vỏ dây xước sâu, nứt hoặc hở lõi",
             "findings": [
               "Mắt nhìn: nứt ở chỗ dây hay gập",
-              "Tai nghe: tiếng lẹt xẹt ở dây",
               "Đo: cách điện của dây dưới chuẩn"
             ],
             "steps": [

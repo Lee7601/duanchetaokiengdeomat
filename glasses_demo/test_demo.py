@@ -133,12 +133,12 @@ class DemoTest(unittest.TestCase):
                     known.add("Nạp phần mềm không thành công")
                     self.assertLessEqual(set(cause["replace"]["findings"]), known)
 
-    def test_every_examination_uses_eyes_ears_and_instruments(self):
+    def test_every_examination_uses_eyes_customer_and_instruments(self):
         for name, scene in find_scenes().items():
             with self.subTest(name):
                 findings = load_scene(scene)[2].recognised.findings
                 sources = {finding.split(":")[0] for finding in findings}
-                self.assertEqual(sources, {"Mắt nhìn", "Tai nghe", "Đo"})
+                self.assertEqual(sources, {"Mắt nhìn", "Khách kể", "Đo"})
 
     def test_every_scene_has_a_fix_in_its_own_database(self):
         for name, scene in find_scenes().items():

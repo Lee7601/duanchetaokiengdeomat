@@ -4,7 +4,8 @@ Người thợ đeo kính và nhìn vào một thiết bị. Kính hiện ngay t
 
 1. **Khám ban đầu:** thương hiệu, đời máy, loại lỗi (phần cứng, phần mềm, hoặc cả
    hai), dấu hiệu (vận hành sai, hoặc thương tổn nhìn thấy được) và kết quả khám từ
-   ba nguồn: *mắt nhìn* hiện trạng, *tai nghe* tiếng máy, và *đo* bằng thiết bị. Nếu
+   ba nguồn: *mắt nhìn* hiện trạng, *tai nghe* lời khách kể về tình trạng máy (ghi là
+   "Khách kể"), và *đo* bằng thiết bị. Nếu
    chưa đọc được thương hiệu hay đời máy, kính nhắc xem tem máy.
 2. **Phỏng đoán nguyên nhân:** AI tra cơ sở dữ liệu và xếp các nguyên nhân theo phần
    trăm. Mỗi nguyên nhân thuộc một nhóm: vận hành, sử dụng, hoặc môi trường.
@@ -82,7 +83,7 @@ Khi dùng thật, có thể thay riêng từng phần: kính (`take_picture`, `l
 | --- | --- |
 | Phần cứng kính | Mẫu có sẵn, đặt làm theo thương hiệu riêng, có camera, micro và màn hình |
 | Cách đọc đời máy | Đọc chữ trên tem máy |
-| Kết quả khám | Camera nhìn hiện trạng; thợ đọc cho kính tiếng máy nghe được và số đo |
+| Kết quả khám | Camera nhìn hiện trạng; thợ đọc cho kính lời khách kể và số đo |
 | Chọn giải pháp | Thợ nói số của giải pháp |
 | Cách hỏi | Bằng giọng nói, tiếng Việt |
 | Vị trí và độ lớn của màn hình | Nằm bên phải tầm nhìn; hình chỉ để minh họa |

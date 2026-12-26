@@ -8,8 +8,8 @@
     "fault_sign": "vận hành",
     "fault": "khởi động lại liên tục",
     "findings": [
-      "Mắt nhìn: tắt ngay sau khi cập nhật",
-      "Tai nghe: nguồn không có tiếng rè",
+      "Mắt nhìn: logo hiện rồi tắt, lặp lại",
+      "Khách kể: hỏng ngay sau khi cập nhật",
       "Đo: điện áp nguồn ổn định"
     ]
   },

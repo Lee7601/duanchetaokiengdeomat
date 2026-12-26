@@ -40,7 +40,8 @@ class Examination:
     fault_part: str  # "Phần cứng", "Phần mềm" or "Phần cứng và phần mềm"
     fault_sign: str  # "vận hành" (how it runs) or "thương tổn" (visible damage)
     fault: str
-    # What is seen, heard from the machine, and measured, each with its source.
+    # What is seen, what the customer describes, and what is measured, each
+    # starting with its source.
     # GUESS: the technician speaks or types the last two.
     findings: list[str]
 
