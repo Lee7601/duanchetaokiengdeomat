@@ -1,0 +1,21 @@
+{
+  "question": "Kiểm tra cảm biến thế nào?",
+  "recognised": {
+    "item": "Tủ lạnh",
+    "brand": "Hãng mẫu B",
+    "model": "TL-250",
+    "fault_part": "Phần cứng và phần mềm",
+    "fault_sign": "vận hành",
+    "fault": "kém lạnh, báo lỗi",
+    "findings": [
+      "Mắt nhìn: chỗ đặt ẩm, giắc có gỉ",
+      "Khách kể: nhà ít mở tủ",
+      "Đo: điện trở cảm biến lệch bảng"
+    ]
+  },
+  "fault_mark": {
+    "x": 191,
+    "y": 28,
+    "radius": 20
+  }
+}

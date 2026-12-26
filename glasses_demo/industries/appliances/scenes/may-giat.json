@@ -1,0 +1,21 @@
+{
+  "question": "Kiểm tra bơm xả thế nào?",
+  "recognised": {
+    "item": "Máy giặt cửa trước",
+    "brand": "Hãng mẫu A",
+    "model": "MG-100",
+    "fault_part": "Phần cứng",
+    "fault_sign": "vận hành",
+    "fault": "không xả nước",
+    "findings": [
+      "Mắt nhìn: nắp lọc nhiều xơ vải",
+      "Khách kể: máy kêu ù, nước không ra",
+      "Đo: điện trở cuộn bơm đúng chuẩn"
+    ]
+  },
+  "fault_mark": {
+    "x": 210,
+    "y": 163,
+    "radius": 24
+  }
+}

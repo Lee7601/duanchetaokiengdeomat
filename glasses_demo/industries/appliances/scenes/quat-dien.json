@@ -1,0 +1,21 @@
+{
+  "question": "Thay dây nguồn thế nào?",
+  "recognised": {
+    "item": "Quạt điện",
+    "brand": "Hãng mẫu C",
+    "model": null,
+    "fault_part": "Phần cứng",
+    "fault_sign": "thương tổn",
+    "fault": "dây nguồn nứt vỏ",
+    "findings": [
+      "Mắt nhìn: nứt ở chỗ dây hay gập",
+      "Khách kể: dây hay bị kéo, gập",
+      "Đo: cách điện của dây dưới chuẩn"
+    ]
+  },
+  "fault_mark": {
+    "x": 232,
+    "y": 141,
+    "radius": 20
+  }
+}

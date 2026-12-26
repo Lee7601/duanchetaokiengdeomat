@@ -1,0 +1,21 @@
+{
+  "question": "Xử lý lỗi khởi động thế nào?",
+  "recognised": {
+    "item": "Tivi",
+    "brand": "Hãng mẫu D",
+    "model": "TV-43",
+    "fault_part": "Phần mềm",
+    "fault_sign": "vận hành",
+    "fault": "khởi động lại liên tục",
+    "findings": [
+      "Mắt nhìn: logo hiện rồi tắt, lặp lại",
+      "Khách kể: hỏng ngay sau khi cập nhật",
+      "Đo: điện áp nguồn ổn định"
+    ]
+  },
+  "fault_mark": {
+    "x": 162,
+    "y": 82,
+    "radius": 38
+  }
+}
