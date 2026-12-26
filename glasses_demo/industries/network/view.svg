@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<rect width="640" height="400" fill="#e8edf2"/>
+<rect y="150" width="640" height="250" fill="#c9a77c"/>
+<path d="M95 95V30M225 95V30" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+<rect x="60" y="90" width="200" height="65" rx="10" fill="#2f3640"/>
+<circle cx="110" cy="123" r="7" fill="#3ddc84"/>
+<circle cx="160" cy="123" r="7" fill="#3ddc84"/>
+<circle cx="210" cy="123" r="7" fill="#ff3b30"/>
+<!--mark-->
+</svg>
